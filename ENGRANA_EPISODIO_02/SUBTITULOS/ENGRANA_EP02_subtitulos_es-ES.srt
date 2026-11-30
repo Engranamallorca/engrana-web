@@ -1,0 +1,240 @@
+1
+00:00:01,940 --> 00:00:04,795
+Durante décadas, las cámaras
+han hecho prácticamente
+
+2
+00:00:04,815 --> 00:00:05,635
+lo mismo:
+
+3
+00:00:05,655 --> 00:00:07,183
+grabar lo que ocurre.
+
+4
+00:00:07,203 --> 00:00:10,533
+Pero imagina que una cámara pudiera
+entender lo que está viendo.
+
+5
+00:00:10,553 --> 00:00:14,506
+La inteligencia artificial
+está aprendiendo a interpretar imágenes.
+
+6
+00:00:14,526 --> 00:00:17,402
+Ya no se trata solo
+de reconocer una fotografía.
+
+7
+00:00:17,422 --> 00:00:19,548
+Se trata de identificar objetos,
+
+8
+00:00:19,568 --> 00:00:23,031
+comparar patrones, detectar
+anomalías y entender
+
+9
+00:00:23,051 --> 00:00:24,247
+situaciones.
+
+10
+00:00:24,267 --> 00:00:27,442
+Piensa en una fábrica
+que revisa miles de productos.
+
+11
+00:00:27,462 --> 00:00:32,562
+Una pequeña grieta, una pieza mal
+colocada o una conexión defectuosa
+
+12
+00:00:32,582 --> 00:00:34,497
+pueden pasar desapercibidas.
+
+13
+00:00:34,517 --> 00:00:37,295
+La inspección humana
+sigue siendo fundamental.
+
+14
+00:00:37,315 --> 00:00:39,440
+Pero en las tareas más repetitivas,
+
+15
+00:00:39,460 --> 00:00:43,177
+la inteligencia artificial
+puede ser una gran aliada.
+
+16
+00:00:43,197 --> 00:00:45,465
+Y esto ya se está probando.
+
+17
+00:00:45,485 --> 00:00:48,683
+Hitachi hizo una prueba
+de concepto con Google Cloud
+
+18
+00:00:48,703 --> 00:00:50,198
+en una fábrica de Japón,
+
+19
+00:00:50,218 --> 00:00:52,752
+para revisar las conexiones
+de los cables de sus
+
+20
+00:00:52,772 --> 00:00:54,102
+cuadros de control.
+
+21
+00:00:54,122 --> 00:00:57,385
+Entrenaron el modelo con unas
+cien imágenes de muestra.
+
+22
+00:00:57,405 --> 00:01:00,880
+Y fabricantes como LG
+ya utilizan la inspección
+
+23
+00:01:00,900 --> 00:01:04,706
+visual con inteligencia artificial
+en sus líneas de producción.
+
+24
+00:01:04,726 --> 00:01:07,459
+Ahora imagina esto en un almacén.
+
+25
+00:01:07,479 --> 00:01:10,301
+Un sistema que ayude
+a reconocer mercancía,
+
+26
+00:01:10,321 --> 00:01:13,519
+detectar embalajes dañados
+o señalar situaciones
+
+27
+00:01:13,539 --> 00:01:15,166
+que necesitan atención.
+
+28
+00:01:15,186 --> 00:01:18,063
+No basta con instalar
+una cámara y esperar magia.
+
+29
+00:01:18,083 --> 00:01:19,555
+Hay que combinar cámaras,
+
+30
+00:01:19,575 --> 00:01:23,028
+inteligencia artificial
+y los sistemas de la empresa,
+
+31
+00:01:23,048 --> 00:01:26,212
+para convertir imágenes
+en información útil.
+
+32
+00:01:26,232 --> 00:01:28,656
+Y aquí está lo más interesante.
+
+33
+00:01:28,676 --> 00:01:30,834
+Conectado con otras herramientas,
+
+34
+00:01:30,854 --> 00:01:34,054
+lo que ve una cámara
+puede desencadenar acciones:
+
+35
+00:01:34,074 --> 00:01:36,664
+una alerta, una incidencia,
+
+36
+00:01:36,684 --> 00:01:39,286
+o una tarea
+para la persona responsable.
+
+37
+00:01:39,306 --> 00:01:42,150
+La imagen deja de ser solo una imagen.
+
+38
+00:01:42,170 --> 00:01:44,251
+Se convierte en información.
+
+39
+00:01:44,271 --> 00:01:46,828
+Pero estos sistemas
+también se equivocan.
+
+40
+00:01:46,848 --> 00:01:51,804
+La luz, los ángulos, la calidad de imagen
+o los datos de entrenamiento
+
+41
+00:01:51,824 --> 00:01:53,907
+influyen en sus resultados.
+
+42
+00:01:53,927 --> 00:01:55,986
+Por eso hay que validarlos,
+
+43
+00:01:56,006 --> 00:01:59,369
+medir su fiabilidad y mantener
+la supervisión humana
+
+44
+00:01:59,389 --> 00:02:01,495
+cuando una decisión importa.
+
+45
+00:02:01,515 --> 00:02:03,993
+Durante mucho tiempo
+hemos llenado las empresas
+
+46
+00:02:04,013 --> 00:02:06,793
+de herramientas
+que registran información.
+
+47
+00:02:06,813 --> 00:02:09,911
+Ahora empezamos
+a tener sistemas que interpretan
+
+48
+00:02:09,931 --> 00:02:11,097
+lo que ocurre.
+
+49
+00:02:11,117 --> 00:02:13,241
+Y eso abre una pregunta:
+
+50
+00:02:13,261 --> 00:02:16,602
+¿Cuántas cosas pasan cada día
+en tu empresa que todavía
+
+51
+00:02:16,622 --> 00:02:17,919
+nadie está viendo?
+
+52
+00:02:17,939 --> 00:02:19,723
+Esto es Engrana.
+
+53
+00:02:19,743 --> 00:02:22,438
+Y esto es lo que está cambiando.
+

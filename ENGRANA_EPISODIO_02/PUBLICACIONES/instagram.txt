@@ -1,0 +1,26 @@
+INSTAGRAM — Reel (vertical 1080×1920) · portada: PORTADAS/portada_EP02_vertical_1080x1920.jpg
+Recorte de cuadrícula: PORTADAS/portada_EP02_feed_1080x1350.jpg
+
+──────────────── TEXTO ────────────────
+
+Durante décadas, las cámaras han hecho lo mismo: grabar.
+
+Ahora empiezan a entender lo que ven. 👁️
+
+La visión artificial ya permite identificar objetos, comparar patrones y detectar anomalías. No es ciencia ficción:
+🏭 Hitachi probó un sistema de inspección visual con Google Cloud para revisar las conexiones de los cables de sus cuadros de control (con unas 100 imágenes para entrenar el modelo).
+🔍 LG ya usa la inspección visual con IA en sus líneas de producción.
+
+Imagina esto en un almacén: mercancía que no coincide, embalajes dañados, situaciones que necesitan atención… y una alerta que llega a la persona responsable.
+
+Pero ojo: estos sistemas también se equivocan. Luz, ángulos y datos de entrenamiento cuentan. Por eso se validan y siempre hay supervisión humana.
+
+¿Cuántas cosas pasan cada día en tu empresa que todavía nadie está viendo?
+
+ENGRANA | Lo que está cambiando · Episodio 02
+
+#visionartificial #inteligenciaartificial #industria40 #logistica #almacen #controldecalidad #automatizacion #empresas #Mallorca #Engrana
+
+──────────────── NOTAS ────────────────
+· Primer comentario sugerido: «Fuentes: casos de cliente de Google Cloud (Hitachi y LG Electronics). Las imágenes del caso Hitachi son una recreación con material de archivo. Enlaces en LinkedIn y engrana-mallorca.com».
+· Si Instagram lo pide, marcar contenido creado con IA (voz sintética y dos planos generados).

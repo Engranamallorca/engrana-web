@@ -1,0 +1,51 @@
+YOUTUBE — vídeo horizontal 1920×1080 · miniatura: PORTADAS/portada_EP02_horizontal_1920x1080.jpg
+Subtítulos: SUBTITULOS/ENGRANA_EP02_subtitulos_es-ES.srt · Short: vídeo vertical (2:26, entra en el límite de 3 min)
+
+──────────────── TÍTULO ────────────────
+
+La IA ya puede ver lo que tu empresa no ve | Lo que está cambiando #02
+
+──────────────── DESCRIPCIÓN ────────────────
+
+Durante décadas, las cámaras se han limitado a grabar. La visión artificial está cambiando eso: sistemas capaces de identificar objetos, comparar patrones, detectar anomalías y avisar a la persona adecuada.
+
+En este episodio:
+→ Qué significa que una máquina «interprete» una imagen
+→ El caso de Hitachi: una prueba de concepto de inspección visual con Google Cloud, entrenada con unas 100 imágenes
+→ LG: inspección visual con IA en sus líneas de producción
+→ Qué podría hacer en un almacén: mercancía, embalajes dañados, situaciones que requieren atención
+→ Cómo una imagen se convierte en alerta, incidencia y tarea
+→ Sus límites: por qué hay que validarlos y mantener la supervisión humana
+
+Capítulos
+0:00 Una cámara observa
+0:10 Las máquinas empiezan a interpretar
+0:24 El problema de la inspección industrial
+0:43 Un ejemplo real: Hitachi y LG
+1:04 Imagina esto en un almacén
+1:26 De ver una imagen a generar una acción
+1:44 Los límites y el control humano
+2:01 Lo que todavía nadie está viendo
+
+Las imágenes del caso Hitachi son una recreación con material de archivo; no es material de Hitachi ni de LG. Los ejemplos de almacén son aplicaciones posibles que dependen del sistema, el entrenamiento y la integración.
+
+Fuentes
+· Google Cloud — Hitachi: https://cloud.google.com/customers/hitachi
+· Google Cloud — LG Electronics: https://cloud.google.com/customers/lgelectronics
+· Microsoft — Intelligent factories: https://learn.microsoft.com/en-us/industry/manufacturing/enable-intelligent-factories
+
+ENGRANA | Lo que está cambiando — inteligencia artificial, automatización y transformación de empresas, desde Mallorca.
+🌐 https://www.engrana-mallorca.com
+
+Imágenes y música: Adobe Stock (con licencia) y dos planos generados con Runway. Locución: voz sintética (ElevenLabs).
+
+#VisiónArtificial #InteligenciaArtificial #Industria40
+
+──────────────── ETIQUETAS ────────────────
+
+visión artificial, inteligencia artificial, computer vision, inspección visual, control de calidad, industria 4.0, almacén, logística, Hitachi, LG, Google Cloud, edge AI, automatización, empresas, Mallorca, Engrana, lo que está cambiando
+
+──────────────── AJUSTES ────────────────
+
+· Contenido alterado o sintético: «Sí» (voz sintética y dos planos generados con IA).
+· Categoría: Ciencia y tecnología · Idioma: Español (España)

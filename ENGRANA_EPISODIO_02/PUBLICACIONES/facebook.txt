@@ -1,0 +1,18 @@
+FACEBOOK — Reel vertical u horizontal · portada: PORTADAS/portada_EP02_feed_1080x1350.jpg
+
+──────────────── TEXTO ────────────────
+
+¿Y si las cámaras de tu empresa, además de grabar, pudieran entender lo que ven?
+
+Es lo que está empezando a hacer la visión artificial: reconocer objetos, comparar patrones y detectar cosas que se nos escapan, como una pieza defectuosa o un embalaje dañado.
+
+Ya hay casos reales: Hitachi probó un sistema de inspección visual con Google Cloud en una fábrica de Japón, y LG utiliza la inspección con IA en sus líneas de producción.
+
+En el segundo episodio de «Lo que está cambiando» te contamos qué se puede hacer, qué hace falta para que funcione y por qué la revisión de una persona sigue siendo imprescindible.
+
+👉 ¿Qué te gustaría que «viera» una cámara en tu empresa?
+
+ENGRANA | Lo que está cambiando · Ep. 02
+engrana-mallorca.com
+
+Fuentes: casos de cliente de Google Cloud (Hitachi y LG Electronics). Las imágenes del caso Hitachi son una recreación con material de archivo.

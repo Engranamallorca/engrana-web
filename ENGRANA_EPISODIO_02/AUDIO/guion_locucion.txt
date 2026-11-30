@@ -1,0 +1,53 @@
+Durante décadas, las cámaras han hecho prácticamente lo mismo: grabar lo que ocurre.
+
+Pero imagina que una cámara pudiera entender lo que está viendo.
+
+La inteligencia artificial está aprendiendo a interpretar imágenes.
+
+Ya no se trata solo de reconocer una fotografía. Se trata de identificar objetos, comparar patrones, detectar anomalías y entender situaciones.
+
+Piensa en una fábrica que revisa miles de productos.
+
+Una pequeña grieta, una pieza mal colocada o una conexión defectuosa pueden pasar desapercibidas.
+
+La inspección humana sigue siendo fundamental. Pero en las tareas más repetitivas, la inteligencia artificial puede ser una gran aliada.
+
+Y esto ya se está probando.
+
+Hitachi hizo una prueba de concepto con Google Cloud en una fábrica de Japón, para revisar las conexiones de los cables de sus cuadros de control.
+
+Entrenaron el modelo con unas cien imágenes de muestra.
+
+Y fabricantes como LG ya utilizan la inspección visual con inteligencia artificial en sus líneas de producción.
+
+Ahora imagina esto en un almacén.
+
+Un sistema que ayude a reconocer mercancía, detectar embalajes dañados o señalar situaciones que necesitan atención.
+
+No basta con instalar una cámara y esperar magia.
+
+Hay que combinar cámaras, inteligencia artificial y los sistemas de la empresa, para convertir imágenes en información útil.
+
+Y aquí está lo más interesante.
+
+Conectado con otras herramientas, lo que ve una cámara puede desencadenar acciones: una alerta, una incidencia, o una tarea para la persona responsable.
+
+La imagen deja de ser solo una imagen. Se convierte en información.
+
+Pero estos sistemas también se equivocan.
+
+La luz, los ángulos, la calidad de imagen o los datos de entrenamiento influyen en sus resultados.
+
+Por eso hay que validarlos, medir su fiabilidad y mantener la supervisión humana cuando una decisión importa.
+
+Durante mucho tiempo hemos llenado las empresas de herramientas que registran información.
+
+Ahora empezamos a tener sistemas que interpretan lo que ocurre.
+
+Y eso abre una pregunta:
+
+¿Cuántas cosas pasan cada día en tu empresa que todavía nadie está viendo?
+
+Esto es Engrana.
+
+Y esto es lo que está cambiando.

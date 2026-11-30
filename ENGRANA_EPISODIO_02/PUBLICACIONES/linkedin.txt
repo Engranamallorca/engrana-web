@@ -1,0 +1,31 @@
+LINKEDIN — vídeo horizontal 1920×1080 · miniatura: PORTADAS/portada_EP02_horizontal_1920x1080.jpg
+Subtítulos: SUBTITULOS/ENGRANA_EP02_subtitulos_es-ES.srt (el máster ya los lleva quemados)
+
+──────────────── TEXTO ────────────────
+
+La inteligencia artificial ya puede ver lo que tu empresa no ve.
+
+Segundo episodio de «Lo que está cambiando». Esta vez, sobre visión artificial: el paso de cámaras que graban a sistemas que interpretan lo que ocurre.
+
+Dos casos reales, con su matiz:
+
+· Hitachi (fábrica de Omika, Japón) hizo una prueba de concepto con Google Cloud Visual Inspection AI para revisar los terminales crimpados de los cables de sus cuadros de control. Según el caso publicado, entrenaron el modelo con unas 100 imágenes de muestra y en torno a un día de trabajo. Era una PoC, no una implantación general, y la inspección manual se mantenía en fases posteriores.
+
+· LG Electronics utiliza una plataforma de inspección de calidad con IA (MAVIN-Cloud) como estándar en sus centros de fabricación.
+
+¿Y en un almacén o en una empresa de distribución? Las aplicaciones posibles son claras: reconocer mercancía, detectar embalajes dañados, señalar situaciones que necesitan atención. Pero nada de esto funciona instalando una cámara y esperando magia. Hace falta combinar cámaras, modelos entrenados con imágenes propias y los sistemas de la empresa (ERP, gestión de almacén, incidencias).
+
+Cuando se conectan, una imagen puede convertirse en una alerta, una incidencia o una tarea para la persona responsable.
+
+Y una advertencia importante: estos sistemas se equivocan. La luz, los ángulos, la calidad de imagen y los datos de entrenamiento influyen en el resultado. Validar, medir la fiabilidad y mantener la supervisión humana no es opcional.
+
+¿Cuántas cosas pasan cada día en tu empresa que todavía nadie está viendo?
+
+Fuentes:
+· Google Cloud — Hitachi: https://cloud.google.com/customers/hitachi
+· Google Cloud — LG Electronics: https://cloud.google.com/customers/lgelectronics
+· Microsoft — Intelligent factories: https://learn.microsoft.com/en-us/industry/manufacturing/enable-intelligent-factories
+
+(Las imágenes del caso Hitachi son una recreación con material de archivo.)
+
+#VisiónArtificial #InteligenciaArtificial #Industria40 #Logística #ControlDeCalidad #TransformaciónDigital

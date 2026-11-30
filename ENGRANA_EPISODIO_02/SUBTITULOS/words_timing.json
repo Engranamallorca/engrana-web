@@ -1,0 +1,2009 @@
+{
+"words": [
+{
+"text": "Durante",
+"type": "word",
+"start": 0.0,
+"end": 0.398
+},
+{
+"text": "décadas,",
+"type": "word",
+"start": 0.442,
+"end": 1.072
+},
+{
+"text": "las",
+"type": "word",
+"start": 1.305,
+"end": 1.427
+},
+{
+"text": "cámaras",
+"type": "word",
+"start": 1.482,
+"end": 1.802
+},
+{
+"text": "han",
+"type": "word",
+"start": 1.857,
+"end": 1.935
+},
+{
+"text": "hecho",
+"type": "word",
+"start": 1.979,
+"end": 2.145
+},
+{
+"text": "prácticamente",
+"type": "word",
+"start": 2.19,
+"end": 2.83
+},
+{
+"text": "lo",
+"type": "word",
+"start": 2.875,
+"end": 2.941
+},
+{
+"text": "mismo:",
+"type": "word",
+"start": 2.986,
+"end": 3.483
+},
+{
+"text": "grabar",
+"type": "word",
+"start": 3.715,
+"end": 4.125
+},
+{
+"text": "lo",
+"type": "word",
+"start": 4.202,
+"end": 4.29
+},
+{
+"text": "que",
+"type": "word",
+"start": 4.334,
+"end": 4.401
+},
+{
+"text": "ocurre.",
+"type": "word",
+"start": 4.434,
+"end": 4.998
+},
+{
+"text": "Pero",
+"type": "word",
+"start": 5.263,
+"end": 5.462
+},
+{
+"text": "imagina",
+"type": "word",
+"start": 5.485,
+"end": 5.838
+},
+{
+"text": "que",
+"type": "word",
+"start": 5.893,
+"end": 5.96
+},
+{
+"text": "una",
+"type": "word",
+"start": 6.004,
+"end": 6.137
+},
+{
+"text": "cámara",
+"type": "word",
+"start": 6.181,
+"end": 6.457
+},
+{
+"text": "pudiera",
+"type": "word",
+"start": 6.502,
+"end": 6.822
+},
+{
+"text": "entender",
+"type": "word",
+"start": 6.845,
+"end": 7.253
+},
+{
+"text": "lo",
+"type": "word",
+"start": 7.32,
+"end": 7.397
+},
+{
+"text": "que",
+"type": "word",
+"start": 7.442,
+"end": 7.508
+},
+{
+"text": "está",
+"type": "word",
+"start": 7.53,
+"end": 7.729
+},
+{
+"text": "viendo.",
+"type": "word",
+"start": 7.795,
+"end": 8.304
+},
+{
+"text": "La",
+"type": "word",
+"start": 8.613,
+"end": 8.702
+},
+{
+"text": "inteligencia",
+"type": "word",
+"start": 8.735,
+"end": 9.266
+},
+{
+"text": "artificial",
+"type": "word",
+"start": 9.288,
+"end": 9.896
+},
+{
+"text": "está",
+"type": "word",
+"start": 10.007,
+"end": 10.305
+},
+{
+"text": "aprendiendo",
+"type": "word",
+"start": 10.35,
+"end": 10.858
+},
+{
+"text": "a",
+"type": "word",
+"start": 10.88,
+"end": 10.902
+},
+{
+"text": "interpretar",
+"type": "word",
+"start": 10.925,
+"end": 11.477
+},
+{
+"text": "imágenes.",
+"type": "word",
+"start": 11.532,
+"end": 12.196
+},
+{
+"text": "Ya",
+"type": "word",
+"start": 12.586,
+"end": 12.73
+},
+{
+"text": "no",
+"type": "word",
+"start": 12.763,
+"end": 12.84
+},
+{
+"text": "se",
+"type": "word",
+"start": 12.895,
+"end": 12.973
+},
+{
+"text": "trata",
+"type": "word",
+"start": 13.006,
+"end": 13.271
+},
+{
+"text": "solo",
+"type": "word",
+"start": 13.327,
+"end": 13.558
+},
+{
+"text": "de",
+"type": "word",
+"start": 13.603,
+"end": 13.669
+},
+{
+"text": "reconocer",
+"type": "word",
+"start": 13.735,
+"end": 14.244
+},
+{
+"text": "una",
+"type": "word",
+"start": 14.299,
+"end": 14.421
+},
+{
+"text": "fotografía.",
+"type": "word",
+"start": 14.465,
+"end": 15.251
+},
+{
+"text": "Se",
+"type": "word",
+"start": 15.482,
+"end": 15.626
+},
+{
+"text": "trata",
+"type": "word",
+"start": 15.671,
+"end": 15.935
+},
+{
+"text": "de",
+"type": "word",
+"start": 15.992,
+"end": 16.047
+},
+{
+"text": "identificar",
+"type": "word",
+"start": 16.079,
+"end": 16.688
+},
+{
+"text": "objetos,",
+"type": "word",
+"start": 16.743,
+"end": 17.517
+},
+{
+"text": "comparar",
+"type": "word",
+"start": 17.628,
+"end": 18.048
+},
+{
+"text": "patrones,",
+"type": "word",
+"start": 18.114,
+"end": 18.822
+},
+{
+"text": "detectar",
+"type": "word",
+"start": 18.988,
+"end": 19.518
+},
+{
+"text": "anomalías",
+"type": "word",
+"start": 19.563,
+"end": 20.182
+},
+{
+"text": "y",
+"type": "word",
+"start": 20.447,
+"end": 20.557
+},
+{
+"text": "entender",
+"type": "word",
+"start": 20.624,
+"end": 21.055
+},
+{
+"text": "situaciones.",
+"type": "word",
+"start": 21.111,
+"end": 21.973
+},
+{
+"text": "Piensa",
+"type": "word",
+"start": 22.327,
+"end": 22.702
+},
+{
+"text": "en",
+"type": "word",
+"start": 22.736,
+"end": 22.791
+},
+{
+"text": "una",
+"type": "word",
+"start": 22.858,
+"end": 22.98
+},
+{
+"text": "fábrica",
+"type": "word",
+"start": 23.035,
+"end": 23.41
+},
+{
+"text": "que",
+"type": "word",
+"start": 23.455,
+"end": 23.522
+},
+{
+"text": "revisa",
+"type": "word",
+"start": 23.587,
+"end": 23.93
+},
+{
+"text": "miles",
+"type": "word",
+"start": 24.019,
+"end": 24.35
+},
+{
+"text": "de",
+"type": "word",
+"start": 24.395,
+"end": 24.461
+},
+{
+"text": "productos.",
+"type": "word",
+"start": 24.494,
+"end": 25.257
+},
+{
+"text": "Una",
+"type": "word",
+"start": 25.522,
+"end": 25.733
+},
+{
+"text": "pequeña",
+"type": "word",
+"start": 25.777,
+"end": 26.163
+},
+{
+"text": "grieta,",
+"type": "word",
+"start": 26.208,
+"end": 26.816
+},
+{
+"text": "una",
+"type": "word",
+"start": 27.082,
+"end": 27.259
+},
+{
+"text": "pieza",
+"type": "word",
+"start": 27.302,
+"end": 27.602
+},
+{
+"text": "mal",
+"type": "word",
+"start": 27.657,
+"end": 27.822
+},
+{
+"text": "colocada",
+"type": "word",
+"start": 27.889,
+"end": 28.497
+},
+{
+"text": "o",
+"type": "word",
+"start": 28.806,
+"end": 28.917
+},
+{
+"text": "una",
+"type": "word",
+"start": 28.95,
+"end": 29.094
+},
+{
+"text": "conexión",
+"type": "word",
+"start": 29.139,
+"end": 29.624
+},
+{
+"text": "defectuosa",
+"type": "word",
+"start": 29.669,
+"end": 30.499
+},
+{
+"text": "pueden",
+"type": "word",
+"start": 30.642,
+"end": 30.952
+},
+{
+"text": "pasar",
+"type": "word",
+"start": 30.996,
+"end": 31.272
+},
+{
+"text": "desapercibidas.",
+"type": "word",
+"start": 31.35,
+"end": 32.344
+},
+{
+"text": "La",
+"type": "word",
+"start": 32.577,
+"end": 32.677
+},
+{
+"text": "inspección",
+"type": "word",
+"start": 32.71,
+"end": 33.219
+},
+{
+"text": "humana",
+"type": "word",
+"start": 33.251,
+"end": 33.572
+},
+{
+"text": "sigue",
+"type": "word",
+"start": 33.649,
+"end": 33.915
+},
+{
+"text": "siendo",
+"type": "word",
+"start": 33.97,
+"end": 34.246
+},
+{
+"text": "fundamental.",
+"type": "word",
+"start": 34.291,
+"end": 35.109
+},
+{
+"text": "Pero",
+"type": "word",
+"start": 35.375,
+"end": 35.584
+},
+{
+"text": "en",
+"type": "word",
+"start": 35.606,
+"end": 35.651
+},
+{
+"text": "las",
+"type": "word",
+"start": 35.695,
+"end": 35.805
+},
+{
+"text": "tareas",
+"type": "word",
+"start": 35.85,
+"end": 36.148
+},
+{
+"text": "más",
+"type": "word",
+"start": 36.226,
+"end": 36.37
+},
+{
+"text": "repetitivas,",
+"type": "word",
+"start": 36.481,
+"end": 37.321
+},
+{
+"text": "la",
+"type": "word",
+"start": 37.52,
+"end": 37.597
+},
+{
+"text": "inteligencia",
+"type": "word",
+"start": 37.63,
+"end": 38.205
+},
+{
+"text": "artificial",
+"type": "word",
+"start": 38.227,
+"end": 38.891
+},
+{
+"text": "puede",
+"type": "word",
+"start": 39.201,
+"end": 39.499
+},
+{
+"text": "ser",
+"type": "word",
+"start": 39.554,
+"end": 39.786
+},
+{
+"text": "una",
+"type": "word",
+"start": 39.952,
+"end": 40.151
+},
+{
+"text": "gran",
+"type": "word",
+"start": 40.196,
+"end": 40.405
+},
+{
+"text": "aliada.",
+"type": "word",
+"start": 40.472,
+"end": 40.991
+},
+{
+"text": "Y",
+"type": "word",
+"start": 41.257,
+"end": 41.345
+},
+{
+"text": "esto",
+"type": "word",
+"start": 41.456,
+"end": 41.81
+},
+{
+"text": "ya",
+"type": "word",
+"start": 42.075,
+"end": 42.252
+},
+{
+"text": "se",
+"type": "word",
+"start": 42.307,
+"end": 42.396
+},
+{
+"text": "está",
+"type": "word",
+"start": 42.418,
+"end": 42.628
+},
+{
+"text": "probando.",
+"type": "word",
+"start": 42.683,
+"end": 43.236
+},
+{
+"text": "Hitachi",
+"type": "word",
+"start": 43.545,
+"end": 44.176
+},
+{
+"text": "hizo",
+"type": "word",
+"start": 44.408,
+"end": 44.728
+},
+{
+"text": "una",
+"type": "word",
+"start": 44.751,
+"end": 44.883
+},
+{
+"text": "prueba",
+"type": "word",
+"start": 44.927,
+"end": 45.171
+},
+{
+"text": "de",
+"type": "word",
+"start": 45.204,
+"end": 45.27
+},
+{
+"text": "concepto",
+"type": "word",
+"start": 45.315,
+"end": 45.802
+},
+{
+"text": "con",
+"type": "word",
+"start": 45.845,
+"end": 45.978
+},
+{
+"text": "Google",
+"type": "word",
+"start": 46.044,
+"end": 46.321
+},
+{
+"text": "Cloud",
+"type": "word",
+"start": 46.354,
+"end": 46.685
+},
+{
+"text": "en",
+"type": "word",
+"start": 46.763,
+"end": 46.907
+},
+{
+"text": "una",
+"type": "word",
+"start": 46.962,
+"end": 47.083
+},
+{
+"text": "fábrica",
+"type": "word",
+"start": 47.139,
+"end": 47.482
+},
+{
+"text": "de",
+"type": "word",
+"start": 47.526,
+"end": 47.582
+},
+{
+"text": "Japón,",
+"type": "word",
+"start": 47.625,
+"end": 48.112
+},
+{
+"text": "para",
+"type": "word",
+"start": 48.278,
+"end": 48.466
+},
+{
+"text": "revisar",
+"type": "word",
+"start": 48.532,
+"end": 48.952
+},
+{
+"text": "las",
+"type": "word",
+"start": 49.03,
+"end": 49.141
+},
+{
+"text": "conexiones",
+"type": "word",
+"start": 49.196,
+"end": 49.782
+},
+{
+"text": "de",
+"type": "word",
+"start": 49.826,
+"end": 49.882
+},
+{
+"text": "los",
+"type": "word",
+"start": 49.925,
+"end": 50.047
+},
+{
+"text": "cables",
+"type": "word",
+"start": 50.102,
+"end": 50.479
+},
+{
+"text": "de",
+"type": "word",
+"start": 50.522,
+"end": 50.589
+},
+{
+"text": "sus",
+"type": "word",
+"start": 50.633,
+"end": 50.777
+},
+{
+"text": "cuadros",
+"type": "word",
+"start": 50.832,
+"end": 51.197
+},
+{
+"text": "de",
+"type": "word",
+"start": 51.242,
+"end": 51.307
+},
+{
+"text": "control.",
+"type": "word",
+"start": 51.352,
+"end": 51.916
+},
+{
+"text": "Entrenaron",
+"type": "word",
+"start": 52.182,
+"end": 52.789
+},
+{
+"text": "el",
+"type": "word",
+"start": 52.856,
+"end": 52.911
+},
+{
+"text": "modelo",
+"type": "word",
+"start": 52.966,
+"end": 53.331
+},
+{
+"text": "con",
+"type": "word",
+"start": 53.398,
+"end": 53.519
+},
+{
+"text": "unas",
+"type": "word",
+"start": 53.574,
+"end": 53.784
+},
+{
+"text": "cien",
+"type": "word",
+"start": 53.84,
+"end": 54.039
+},
+{
+"text": "imágenes",
+"type": "word",
+"start": 54.094,
+"end": 54.536
+},
+{
+"text": "de",
+"type": "word",
+"start": 54.581,
+"end": 54.647
+},
+{
+"text": "muestra.",
+"type": "word",
+"start": 54.691,
+"end": 55.233
+},
+{
+"text": "Y",
+"type": "word",
+"start": 55.465,
+"end": 55.531
+},
+{
+"text": "fabricantes",
+"type": "word",
+"start": 55.62,
+"end": 56.217
+},
+{
+"text": "como",
+"type": "word",
+"start": 56.272,
+"end": 56.582
+},
+{
+"text": "LG",
+"type": "word",
+"start": 56.747,
+"end": 57.179
+},
+{
+"text": "ya",
+"type": "word",
+"start": 57.612,
+"end": 57.777
+},
+{
+"text": "utilizan",
+"type": "word",
+"start": 57.811,
+"end": 58.275
+},
+{
+"text": "la",
+"type": "word",
+"start": 58.297,
+"end": 58.363
+},
+{
+"text": "inspección",
+"type": "word",
+"start": 58.408,
+"end": 58.927
+},
+{
+"text": "visual",
+"type": "word",
+"start": 58.96,
+"end": 59.38
+},
+{
+"text": "con",
+"type": "word",
+"start": 59.458,
+"end": 59.579
+},
+{
+"text": "inteligencia",
+"type": "word",
+"start": 59.635,
+"end": 60.221
+},
+{
+"text": "artificial",
+"type": "word",
+"start": 60.243,
+"end": 60.884
+},
+{
+"text": "en",
+"type": "word",
+"start": 60.973,
+"end": 61.116
+},
+{
+"text": "sus",
+"type": "word",
+"start": 61.172,
+"end": 61.327
+},
+{
+"text": "líneas",
+"type": "word",
+"start": 61.404,
+"end": 61.725
+},
+{
+"text": "de",
+"type": "word",
+"start": 61.78,
+"end": 61.835
+},
+{
+"text": "producción.",
+"type": "word",
+"start": 61.879,
+"end": 62.587
+},
+{
+"text": "Ahora",
+"type": "word",
+"start": 62.786,
+"end": 63.207
+},
+{
+"text": "imagina",
+"type": "word",
+"start": 63.516,
+"end": 64.035
+},
+{
+"text": "esto",
+"type": "word",
+"start": 64.102,
+"end": 64.335
+},
+{
+"text": "en",
+"type": "word",
+"start": 64.368,
+"end": 64.423
+},
+{
+"text": "un",
+"type": "word",
+"start": 64.478,
+"end": 64.544
+},
+{
+"text": "almacén.",
+"type": "word",
+"start": 64.599,
+"end": 65.23
+},
+{
+"text": "Un",
+"type": "word",
+"start": 65.539,
+"end": 65.695
+},
+{
+"text": "sistema",
+"type": "word",
+"start": 65.738,
+"end": 66.17
+},
+{
+"text": "que",
+"type": "word",
+"start": 66.214,
+"end": 66.302
+},
+{
+"text": "ayude",
+"type": "word",
+"start": 66.335,
+"end": 66.601
+},
+{
+"text": "a",
+"type": "word",
+"start": 66.635,
+"end": 66.656
+},
+{
+"text": "reconocer",
+"type": "word",
+"start": 66.734,
+"end": 67.254
+},
+{
+"text": "mercancía,",
+"type": "word",
+"start": 67.331,
+"end": 68.182
+},
+{
+"text": "detectar",
+"type": "word",
+"start": 68.381,
+"end": 68.846
+},
+{
+"text": "embalajes",
+"type": "word",
+"start": 68.89,
+"end": 69.398
+},
+{
+"text": "dañados",
+"type": "word",
+"start": 69.465,
+"end": 70.007
+},
+{
+"text": "o",
+"type": "word",
+"start": 70.316,
+"end": 70.405
+},
+{
+"text": "señalar",
+"type": "word",
+"start": 70.46,
+"end": 70.847
+},
+{
+"text": "situaciones",
+"type": "word",
+"start": 70.902,
+"end": 71.543
+},
+{
+"text": "que",
+"type": "word",
+"start": 71.599,
+"end": 71.676
+},
+{
+"text": "necesitan",
+"type": "word",
+"start": 71.72,
+"end": 72.262
+},
+{
+"text": "atención.",
+"type": "word",
+"start": 72.317,
+"end": 72.981
+},
+{
+"text": "No",
+"type": "word",
+"start": 73.246,
+"end": 73.39
+},
+{
+"text": "basta",
+"type": "word",
+"start": 73.423,
+"end": 73.711
+},
+{
+"text": "con",
+"type": "word",
+"start": 73.755,
+"end": 73.876
+},
+{
+"text": "instalar",
+"type": "word",
+"start": 73.943,
+"end": 74.33
+},
+{
+"text": "una",
+"type": "word",
+"start": 74.385,
+"end": 74.507
+},
+{
+"text": "cámara",
+"type": "word",
+"start": 74.551,
+"end": 74.883
+},
+{
+"text": "y",
+"type": "word",
+"start": 74.949,
+"end": 74.971
+},
+{
+"text": "esperar",
+"type": "word",
+"start": 75.004,
+"end": 75.347
+},
+{
+"text": "magia.",
+"type": "word",
+"start": 75.414,
+"end": 75.911
+},
+{
+"text": "Hay",
+"type": "word",
+"start": 76.143,
+"end": 76.275
+},
+{
+"text": "que",
+"type": "word",
+"start": 76.32,
+"end": 76.397
+},
+{
+"text": "combinar",
+"type": "word",
+"start": 76.442,
+"end": 76.873
+},
+{
+"text": "cámaras,",
+"type": "word",
+"start": 76.983,
+"end": 77.548
+},
+{
+"text": "inteligencia",
+"type": "word",
+"start": 77.635,
+"end": 78.255
+},
+{
+"text": "artificial",
+"type": "word",
+"start": 78.277,
+"end": 78.94
+},
+{
+"text": "y",
+"type": "word",
+"start": 79.251,
+"end": 79.361
+},
+{
+"text": "los",
+"type": "word",
+"start": 79.438,
+"end": 79.56
+},
+{
+"text": "sistemas",
+"type": "word",
+"start": 79.582,
+"end": 80.014
+},
+{
+"text": "de",
+"type": "word",
+"start": 80.057,
+"end": 80.113
+},
+{
+"text": "la",
+"type": "word",
+"start": 80.157,
+"end": 80.201
+},
+{
+"text": "empresa,",
+"type": "word",
+"start": 80.223,
+"end": 80.909
+},
+{
+"text": "para",
+"type": "word",
+"start": 81.108,
+"end": 81.295
+},
+{
+"text": "convertir",
+"type": "word",
+"start": 81.34,
+"end": 81.815
+},
+{
+"text": "imágenes",
+"type": "word",
+"start": 81.859,
+"end": 82.357
+},
+{
+"text": "en",
+"type": "word",
+"start": 82.424,
+"end": 82.479
+},
+{
+"text": "información",
+"type": "word",
+"start": 82.545,
+"end": 83.231
+},
+{
+"text": "útil.",
+"type": "word",
+"start": 83.396,
+"end": 83.938
+},
+{
+"text": "Y",
+"type": "word",
+"start": 84.292,
+"end": 84.37
+},
+{
+"text": "aquí",
+"type": "word",
+"start": 84.436,
+"end": 84.735
+},
+{
+"text": "está",
+"type": "word",
+"start": 85.044,
+"end": 85.332
+},
+{
+"text": "lo",
+"type": "word",
+"start": 85.387,
+"end": 85.453
+},
+{
+"text": "más",
+"type": "word",
+"start": 85.498,
+"end": 85.63
+},
+{
+"text": "interesante.",
+"type": "word",
+"start": 85.697,
+"end": 86.504
+},
+{
+"text": "Conectado",
+"type": "word",
+"start": 86.736,
+"end": 87.365
+},
+{
+"text": "con",
+"type": "word",
+"start": 87.421,
+"end": 87.543
+},
+{
+"text": "otras",
+"type": "word",
+"start": 87.598,
+"end": 87.808
+},
+{
+"text": "herramientas,",
+"type": "word",
+"start": 87.852,
+"end": 88.682
+},
+{
+"text": "lo",
+"type": "word",
+"start": 88.914,
+"end": 89.024
+},
+{
+"text": "que",
+"type": "word",
+"start": 89.068,
+"end": 89.135
+},
+{
+"text": "ve",
+"type": "word",
+"start": 89.179,
+"end": 89.267
+},
+{
+"text": "una",
+"type": "word",
+"start": 89.312,
+"end": 89.456
+},
+{
+"text": "cámara",
+"type": "word",
+"start": 89.511,
+"end": 89.876
+},
+{
+"text": "puede",
+"type": "word",
+"start": 89.986,
+"end": 90.274
+},
+{
+"text": "desencadenar",
+"type": "word",
+"start": 90.318,
+"end": 90.97
+},
+{
+"text": "acciones:",
+"type": "word",
+"start": 91.015,
+"end": 91.744
+},
+{
+"text": "una",
+"type": "word",
+"start": 92.134,
+"end": 92.333
+},
+{
+"text": "alerta,",
+"type": "word",
+"start": 92.367,
+"end": 93.063
+},
+{
+"text": "una",
+"type": "word",
+"start": 93.328,
+"end": 93.494
+},
+{
+"text": "incidencia,",
+"type": "word",
+"start": 93.539,
+"end": 94.39
+},
+{
+"text": "o",
+"type": "word",
+"start": 94.744,
+"end": 94.833
+},
+{
+"text": "una",
+"type": "word",
+"start": 94.855,
+"end": 94.998
+},
+{
+"text": "tarea",
+"type": "word",
+"start": 95.042,
+"end": 95.33
+},
+{
+"text": "para",
+"type": "word",
+"start": 95.375,
+"end": 95.529
+},
+{
+"text": "la",
+"type": "word",
+"start": 95.573,
+"end": 95.629
+},
+{
+"text": "persona",
+"type": "word",
+"start": 95.673,
+"end": 96.071
+},
+{
+"text": "responsable.",
+"type": "word",
+"start": 96.126,
+"end": 96.934
+},
+{
+"text": "La",
+"type": "word",
+"start": 97.366,
+"end": 97.476
+},
+{
+"text": "imagen",
+"type": "word",
+"start": 97.51,
+"end": 97.975
+},
+{
+"text": "deja",
+"type": "word",
+"start": 98.14,
+"end": 98.395
+},
+{
+"text": "de",
+"type": "word",
+"start": 98.439,
+"end": 98.505
+},
+{
+"text": "ser",
+"type": "word",
+"start": 98.55,
+"end": 98.749
+},
+{
+"text": "solo",
+"type": "word",
+"start": 98.826,
+"end": 99.147
+},
+{
+"text": "una",
+"type": "word",
+"start": 99.202,
+"end": 99.335
+},
+{
+"text": "imagen.",
+"type": "word",
+"start": 99.368,
+"end": 99.965
+},
+{
+"text": "Se",
+"type": "word",
+"start": 100.23,
+"end": 100.352
+},
+{
+"text": "convierte",
+"type": "word",
+"start": 100.407,
+"end": 100.993
+},
+{
+"text": "en",
+"type": "word",
+"start": 101.104,
+"end": 101.247
+},
+{
+"text": "información.",
+"type": "word",
+"start": 101.314,
+"end": 102.132
+},
+{
+"text": "Pero",
+"type": "word",
+"start": 102.331,
+"end": 102.563
+},
+{
+"text": "estos",
+"type": "word",
+"start": 102.596,
+"end": 102.839
+},
+{
+"text": "sistemas",
+"type": "word",
+"start": 102.862,
+"end": 103.359
+},
+{
+"text": "también",
+"type": "word",
+"start": 103.436,
+"end": 103.791
+},
+{
+"text": "se",
+"type": "word",
+"start": 103.846,
+"end": 103.923
+},
+{
+"text": "equivocan.",
+"type": "word",
+"start": 103.945,
+"end": 104.597
+},
+{
+"text": "La",
+"type": "word",
+"start": 104.908,
+"end": 105.029
+},
+{
+"text": "luz,",
+"type": "word",
+"start": 105.074,
+"end": 105.571
+},
+{
+"text": "los",
+"type": "word",
+"start": 105.77,
+"end": 105.914
+},
+{
+"text": "ángulos,",
+"type": "word",
+"start": 106.002,
+"end": 106.643
+},
+{
+"text": "la",
+"type": "word",
+"start": 106.809,
+"end": 106.887
+},
+{
+"text": "calidad",
+"type": "word",
+"start": 106.931,
+"end": 107.24
+},
+{
+"text": "de",
+"type": "word",
+"start": 107.262,
+"end": 107.318
+},
+{
+"text": "imagen",
+"type": "word",
+"start": 107.34,
+"end": 107.871
+},
+{
+"text": "o",
+"type": "word",
+"start": 108.136,
+"end": 108.214
+},
+{
+"text": "los",
+"type": "word",
+"start": 108.269,
+"end": 108.379
+},
+{
+"text": "datos",
+"type": "word",
+"start": 108.435,
+"end": 108.689
+},
+{
+"text": "de",
+"type": "word",
+"start": 108.734,
+"end": 108.777
+},
+{
+"text": "entrenamiento",
+"type": "word",
+"start": 108.799,
+"end": 109.53
+},
+{
+"text": "influyen",
+"type": "word",
+"start": 109.884,
+"end": 110.436
+},
+{
+"text": "en",
+"type": "word",
+"start": 110.491,
+"end": 110.536
+},
+{
+"text": "sus",
+"type": "word",
+"start": 110.58,
+"end": 110.712
+},
+{
+"text": "resultados.",
+"type": "word",
+"start": 110.779,
+"end": 111.597
+},
+{
+"text": "Por",
+"type": "word",
+"start": 111.987,
+"end": 112.186
+},
+{
+"text": "eso",
+"type": "word",
+"start": 112.241,
+"end": 112.562
+},
+{
+"text": "hay",
+"type": "word",
+"start": 112.761,
+"end": 112.905
+},
+{
+"text": "que",
+"type": "word",
+"start": 112.948,
+"end": 113.027
+},
+{
+"text": "validarlos,",
+"type": "word",
+"start": 113.06,
+"end": 113.867
+},
+{
+"text": "medir",
+"type": "word",
+"start": 114.066,
+"end": 114.397
+},
+{
+"text": "su",
+"type": "word",
+"start": 114.452,
+"end": 114.552
+},
+{
+"text": "fiabilidad",
+"type": "word",
+"start": 114.608,
+"end": 115.215
+},
+{
+"text": "y",
+"type": "word",
+"start": 115.526,
+"end": 115.613
+},
+{
+"text": "mantener",
+"type": "word",
+"start": 115.68,
+"end": 116.123
+},
+{
+"text": "la",
+"type": "word",
+"start": 116.188,
+"end": 116.255
+},
+{
+"text": "supervisión",
+"type": "word",
+"start": 116.299,
+"end": 116.918
+},
+{
+"text": "humana",
+"type": "word",
+"start": 116.951,
+"end": 117.339
+},
+{
+"text": "cuando",
+"type": "word",
+"start": 117.449,
+"end": 117.769
+},
+{
+"text": "una",
+"type": "word",
+"start": 117.803,
+"end": 117.925
+},
+{
+"text": "decisión",
+"type": "word",
+"start": 117.968,
+"end": 118.477
+},
+{
+"text": "importa.",
+"type": "word",
+"start": 118.532,
+"end": 119.185
+},
+{
+"text": "Durante",
+"type": "word",
+"start": 119.575,
+"end": 119.973
+},
+{
+"text": "mucho",
+"type": "word",
+"start": 120.017,
+"end": 120.271
+},
+{
+"text": "tiempo",
+"type": "word",
+"start": 120.315,
+"end": 120.758
+},
+{
+"text": "hemos",
+"type": "word",
+"start": 120.802,
+"end": 121.056
+},
+{
+"text": "llenado",
+"type": "word",
+"start": 121.089,
+"end": 121.388
+},
+{
+"text": "las",
+"type": "word",
+"start": 121.432,
+"end": 121.543
+},
+{
+"text": "empresas",
+"type": "word",
+"start": 121.609,
+"end": 122.018
+},
+{
+"text": "de",
+"type": "word",
+"start": 122.073,
+"end": 122.151
+},
+{
+"text": "herramientas",
+"type": "word",
+"start": 122.173,
+"end": 122.781
+},
+{
+"text": "que",
+"type": "word",
+"start": 122.836,
+"end": 122.924
+},
+{
+"text": "registran",
+"type": "word",
+"start": 123.003,
+"end": 123.544
+},
+{
+"text": "información.",
+"type": "word",
+"start": 123.61,
+"end": 124.44
+},
+{
+"text": "Ahora",
+"type": "word",
+"start": 124.873,
+"end": 125.326
+},
+{
+"text": "empezamos",
+"type": "word",
+"start": 125.591,
+"end": 126.099
+},
+{
+"text": "a",
+"type": "word",
+"start": 126.156,
+"end": 126.177
+},
+{
+"text": "tener",
+"type": "word",
+"start": 126.221,
+"end": 126.454
+},
+{
+"text": "sistemas",
+"type": "word",
+"start": 126.52,
+"end": 127.073
+},
+{
+"text": "que",
+"type": "word",
+"start": 127.15,
+"end": 127.238
+},
+{
+"text": "interpretan",
+"type": "word",
+"start": 127.283,
+"end": 127.936
+},
+{
+"text": "lo",
+"type": "word",
+"start": 127.991,
+"end": 128.068
+},
+{
+"text": "que",
+"type": "word",
+"start": 128.112,
+"end": 128.178
+},
+{
+"text": "ocurre.",
+"type": "word",
+"start": 128.2,
+"end": 128.787
+},
+{
+"text": "Y",
+"type": "word",
+"start": 129.177,
+"end": 129.254
+},
+{
+"text": "eso",
+"type": "word",
+"start": 129.364,
+"end": 129.685
+},
+{
+"text": "abre",
+"type": "word",
+"start": 129.884,
+"end": 130.172
+},
+{
+"text": "una",
+"type": "word",
+"start": 130.227,
+"end": 130.371
+},
+{
+"text": "pregunta:",
+"type": "word",
+"start": 130.404,
+"end": 131.122
+},
+{
+"text": "¿Cuántas",
+"type": "word",
+"start": 131.321,
+"end": 131.863
+},
+{
+"text": "cosas",
+"type": "word",
+"start": 131.919,
+"end": 132.24
+},
+{
+"text": "pasan",
+"type": "word",
+"start": 132.306,
+"end": 132.604
+},
+{
+"text": "cada",
+"type": "word",
+"start": 132.66,
+"end": 132.847
+},
+{
+"text": "día",
+"type": "word",
+"start": 132.892,
+"end": 133.046
+},
+{
+"text": "en",
+"type": "word",
+"start": 133.068,
+"end": 133.123
+},
+{
+"text": "tu",
+"type": "word",
+"start": 133.18,
+"end": 133.245
+},
+{
+"text": "empresa",
+"type": "word",
+"start": 133.29,
+"end": 133.809
+},
+{
+"text": "que",
+"type": "word",
+"start": 134.008,
+"end": 134.13
+},
+{
+"text": "todavía",
+"type": "word",
+"start": 134.185,
+"end": 134.617
+},
+{
+"text": "nadie",
+"type": "word",
+"start": 134.682,
+"end": 134.993
+},
+{
+"text": "está",
+"type": "word",
+"start": 135.015,
+"end": 135.236
+},
+{
+"text": "viendo?",
+"type": "word",
+"start": 135.28,
+"end": 135.766
+},
+{
+"text": "Esto",
+"type": "word",
+"start": 135.999,
+"end": 136.452
+},
+{
+"text": "es",
+"type": "word",
+"start": 136.596,
+"end": 136.795
+},
+{
+"text": "Engrana.",
+"type": "word",
+"start": 136.883,
+"end": 137.414
+},
+{
+"text": "Y",
+"type": "word",
+"start": 137.803,
+"end": 137.892
+},
+{
+"text": "esto",
+"type": "word",
+"start": 138.003,
+"end": 138.345
+},
+{
+"text": "es",
+"type": "word",
+"start": 138.544,
+"end": 138.688
+},
+{
+"text": "lo",
+"type": "word",
+"start": 138.743,
+"end": 138.821
+},
+{
+"text": "que",
+"type": "word",
+"start": 138.865,
+"end": 138.932
+},
+{
+"text": "está",
+"type": "word",
+"start": 138.954,
+"end": 139.142
+},
+{
+"text": "cambiando.",
+"type": "word",
+"start": 139.197,
+"end": 140.038
+}
+],
+"nota": "tiempos tras acortar pausas y tempo x1.05"
+}
