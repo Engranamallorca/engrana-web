@@ -69,7 +69,7 @@ export const UI = {
     play: 'Reproducir', pause: 'Pausar vídeo', playBg: 'Reproducir vídeo', related: 'Sigue explorando',
     cookies: {
       text: 'Usamos cookies de medición de Google solo si las aceptas. Sin ellas, la web funciona igual.',
-      accept: 'Aceptar', reject: 'Rechazar', more: 'Más información',
+      accept: 'Aceptar', reject: 'Rechazar', more: 'Política de cookies',
     },
     form: {
       name: 'Nombre', company: 'Empresa', email: 'Correo electrónico', phone: 'Teléfono (opcional)', sector: 'Sector',
@@ -100,7 +100,7 @@ export const UI = {
     play: 'Play', pause: 'Pause video', playBg: 'Play video', related: 'Keep exploring',
     cookies: {
       text: 'We only use Google measurement cookies if you accept them. The site works the same without them.',
-      accept: 'Accept', reject: 'Decline', more: 'Learn more',
+      accept: 'Accept', reject: 'Decline', more: 'Cookie policy',
     },
     form: {
       name: 'Name', company: 'Company', email: 'Email', phone: 'Phone (optional)', sector: 'Industry',
@@ -131,7 +131,7 @@ export const UI = {
     play: 'Abspielen', pause: 'Video pausieren', playBg: 'Video abspielen', related: 'Weiter entdecken',
     cookies: {
       text: 'Messcookies von Google setzen wir nur mit Ihrer Zustimmung. Die Website funktioniert auch ohne sie.',
-      accept: 'Akzeptieren', reject: 'Ablehnen', more: 'Mehr erfahren',
+      accept: 'Akzeptieren', reject: 'Ablehnen', more: 'Cookie-Richtlinie',
     },
     form: {
       name: 'Name', company: 'Unternehmen', email: 'E-Mail', phone: 'Telefon (optional)', sector: 'Branche',

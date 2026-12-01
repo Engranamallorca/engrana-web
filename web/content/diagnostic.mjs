@@ -34,7 +34,7 @@ export const DIAG = {
       title: 'Tu estimación orientativa',
       lead: 'Con lo que nos has contado, tu empresa podría recuperar entre',
       perWeek: 'horas a la semana', perYear: 'horas al año', cost: 'Equivale a entre', costTail: 'al año en tiempo de trabajo',
-      fte: 'Del orden de {low}–{high} jornadas completas al año.',
+      fte: 'Equivale a unas {low}–{high} personas a jornada completa durante un año.',
       capped: 'Hemos aplicado un tope de prudencia: nunca estimamos más del 35 % de las horas de oficina.',
       areasTitle: 'Dónde está el margen', now: 'hoy', free: 'liberable',
       scoresTitle: 'Cómo de conectada está tu empresa', overall: 'Madurez global',

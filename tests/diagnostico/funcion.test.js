@@ -17,7 +17,7 @@ test("correo no válido", () => { const d = base(); d.correo = "ana@empresa"; as
 test("teléfono no válido", () => { const d = base(); d.telefono = "12"; assert.ok(validar(d).errores.includes("telefono")); });
 test("total manipulado", () => { const d = base(); d.datos_json = d.datos_json.replace('"total":14', '"total":3'); assert.ok(validar(d).errores.includes("total_incoherente")); });
 test("ignora otros formularios", async () => {
-  const r = await handler({ body: JSON.stringify({ payload: { form_name: "diagnostico", data: {} } }) });
+  const r = await handler({ body: JSON.stringify({ payload: { form_name: "ayuda-digitalizacion", data: {} } }) });
   assert.match(r.body, /Otro formulario/);
 });
 test("sin webhook configurado responde OK", async () => {

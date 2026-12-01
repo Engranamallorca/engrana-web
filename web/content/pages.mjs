@@ -5,7 +5,7 @@
 
 export const HOME = {
   es: {
-    seoTitle: 'Engrana · Automatización, sistemas comerciales e IA para empresas en Mallorca',
+    seoTitle: 'Engrana · Automatización, CRM e IA para empresas en Mallorca',
     meta: 'Diseñamos automatizaciones, sistemas comerciales e inteligencia artificial para que las empresas trabajen con más orden, control y tiempo. Desde Muro, Mallorca.',
     hero: {
       h1: 'Tu empresa no necesita trabajar más. Necesita que todo *funcione mejor*.',
@@ -121,7 +121,7 @@ export const HOME = {
     closing: { title: 'Every company has a *better way to work*.', cta: 'Let’s talk', alt: 'or start with the free assessment' },
   },
   de: {
-    seoTitle: 'Engrana · Automatisierung, Vertriebssysteme und KI für Unternehmen auf Mallorca',
+    seoTitle: 'Engrana · Automatisierung, CRM und KI für Firmen auf Mallorca',
     meta: 'Wir entwickeln Automatisierungen, Vertriebssysteme und künstliche Intelligenz, damit Unternehmen mit mehr Ordnung, Kontrolle und Zeit arbeiten. Aus Muro, Mallorca.',
     hero: {
       h1: 'Ihr Unternehmen muss nicht mehr arbeiten. Es muss *besser funktionieren*.',
@@ -272,9 +272,9 @@ export const PAGES = {
     de: { seoTitle: 'Kontakt: Sprechen wir über Ihr Unternehmen', meta: 'Schreiben Sie uns, wie Sie arbeiten. Wir antworten innerhalb von 48 Stunden. Engrana, Muro, Mallorca.', h1: 'Sprechen wir über *Ihr Unternehmen*.', intro: 'Erzählen Sie uns, was Sie machen und was Sie verbessern möchten. Wir antworten innerhalb von 48 Stunden, unverbindlich.', altTitle: 'Lieber zuerst mit Zahlen beginnen?', altText: 'Die kostenlose Analyse liefert in wenigen Minuten eine erste Einschätzung.', emailLabel: 'E-Mail', whereLabel: 'Wo', responseLabel: 'Antwort' },
   },
   thanks: {
-    es: { seoTitle: 'Mensaje recibido', meta: 'Hemos recibido tu mensaje.', h1: 'Gracias. *Mensaje recibido.*', intro: 'Te responderemos en menos de 48 horas. Mientras tanto, puedes ver cómo trabajamos en empresas reales.' },
-    en: { seoTitle: 'Message received', meta: 'We have received your message.', h1: 'Thank you. *Message received.*', intro: 'We will reply within 48 hours. In the meantime, see how we work with real companies.' },
-    de: { seoTitle: 'Nachricht erhalten', meta: 'Wir haben Ihre Nachricht erhalten.', h1: 'Danke. *Nachricht erhalten.*', intro: 'Wir antworten innerhalb von 48 Stunden. Sehen Sie sich in der Zwischenzeit an, wie wir mit echten Unternehmen arbeiten.' },
+    es: { seoTitle: 'Mensaje recibido', meta: 'Hemos recibido tu mensaje. Te responderemos en menos de 48 horas desde Engrana, en Muro (Mallorca).', h1: 'Gracias. *Mensaje recibido.*', intro: 'Te responderemos en menos de 48 horas. Mientras tanto, puedes ver cómo trabajamos en empresas reales.' },
+    en: { seoTitle: 'Message received', meta: 'We have received your message. Engrana will reply within 48 hours from Muro, Mallorca.', h1: 'Thank you. *Message received.*', intro: 'We will reply within 48 hours. In the meantime, see how we work with real companies.' },
+    de: { seoTitle: 'Nachricht erhalten', meta: 'Wir haben Ihre Nachricht erhalten. Engrana antwortet innerhalb von 48 Stunden aus Muro, Mallorca.', h1: 'Danke. *Nachricht erhalten.*', intro: 'Wir antworten innerhalb von 48 Stunden. Sehen Sie sich in der Zwischenzeit an, wie wir mit echten Unternehmen arbeiten.' },
   },
 };
 

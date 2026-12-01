@@ -79,10 +79,61 @@ function validar(d) {
 
 exports.validar = validar;
 
+/* ---------------------------------------------------------
+   Formulario "diagnostico" de la web v6 (contacto y solicitud
+   del informe del diagnóstico, en ES/EN/DE). Netlify Forms ya
+   lo guarda y notifica por correo; aquí se revalida en servidor
+   y, solo si CONTACTO_WEBHOOK_URL existe, se reenvía.
+   --------------------------------------------------------- */
+const FORM_WEB = "diagnostico";
+const TIPOS = ["contacto", "informe-diagnostico"];
+function validarContacto(d) {
+  const errores = [];
+  const c = {
+    tipo: limpiar(d.tipo, 40),
+    idioma: limpiar(d.idioma, 5),
+    nombre: limpiar(d.nombre, 120),
+    empresa: limpiar(d.empresa, 160),
+    correo: limpiar(d.correo, 160).toLowerCase(),
+    telefono: limpiar(d.telefono, 30),
+    sector: limpiar(d.sector, 120),
+    mensaje: limpiar(d.mensaje, 3000),
+    servicio: limpiar(d.servicio, 60),
+    pagina_origen: limpiar(d["pagina-origen"], 500),
+    informe: limpiar(d.informe, 5000),
+    privacidad: limpiar(d.privacidad, 10),
+  };
+  if (limpiar(d["empresa-web"])) errores.push("honeypot");
+  if (c.tipo && !TIPOS.includes(c.tipo)) errores.push("tipo");
+  if (c.idioma && !["es", "en", "de"].includes(c.idioma)) errores.push("idioma");
+  if (c.nombre.length < 2) errores.push("nombre");
+  if (!EMAIL_RE.test(c.correo)) errores.push("correo");
+  if (c.telefono && !TEL_RE.test(c.telefono)) errores.push("telefono");
+  if (c.privacidad !== "acepta") errores.push("privacidad");
+  if (c.tipo !== "informe-diagnostico" && c.mensaje.length < 15) errores.push("mensaje");
+  if (c.tipo === "informe-diagnostico" && !/Horas\/semana/.test(c.informe)) errores.push("informe");
+  return { ok: errores.length === 0, errores, contacto: c };
+}
+exports.validarContacto = validarContacto;
+
 exports.handler = async (event) => {
   let payload;
   try { payload = JSON.parse(event.body || "{}").payload || {}; } catch (e) { return { statusCode: 400, body: "JSON no válido" }; }
-  if ((payload.form_name || (payload.data && payload.data["form-name"])) !== FORM) {
+  const nombreForm = payload.form_name || (payload.data && payload.data["form-name"]);
+  if (nombreForm === FORM_WEB) {
+    const v = validarContacto(payload.data || {});
+    if (!v.ok) { console.warn("[web] Envío con datos no válidos:", v.errores.join(", ")); return { statusCode: 200, body: "No válido" }; }
+    console.log("[web] Envío válido:", v.contacto.tipo, v.contacto.idioma);
+    const destino = process.env.CONTACTO_WEBHOOK_URL;
+    if (destino) {
+      try {
+        const res = await fetch(destino, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ token: process.env.DIAGNOSTICO_WEBHOOK_TOKEN || "", recibido: payload.created_at || new Date().toISOString() }, v.contacto)) });
+        if (!res.ok) console.error("[web] El webhook respondió", res.status);
+      } catch (e) { console.error("[web] Error al llamar al webhook:", e.message); }
+    }
+    return { statusCode: 200, body: "OK" };
+  }
+  if (nombreForm !== FORM) {
     return { statusCode: 200, body: "Otro formulario: sin acción" };
   }
 

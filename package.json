@@ -1,0 +1,10 @@
+{
+  "name": "engrana-web",
+  "private": true,
+  "description": "Web de Engrana (v6): generador estático sin dependencias",
+  "scripts": {
+    "build": "node web/build.mjs",
+    "test": "node --test tests/diagnostico/*.test.js tests/diagnostico-v2/*.test.mjs",
+    "qa": "node web/build.mjs && node web/tools/qa.mjs"
+  }
+}
