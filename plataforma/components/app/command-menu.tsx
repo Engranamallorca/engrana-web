@@ -29,10 +29,7 @@ export function CommandMenu({ slug }: { slug: string }) {
   }, []);
 
   useEffect(() => {
-    if (query.trim().length < 2) {
-      setHits([]);
-      return;
-    }
+    if (query.trim().length < 2) return;
     const id = setTimeout(() => start(async () => setHits(await searchEntities(slug, query))), 200);
     return () => clearTimeout(id);
   }, [query, slug]);
@@ -43,8 +40,9 @@ export function CommandMenu({ slug }: { slug: string }) {
     router.push(hit.type === "company" ? `/${slug}/companies?open=${hit.id}` : `/${slug}/contacts?open=${hit.id}`);
   }
 
-  const companies = hits.filter((h) => h.type === "company");
-  const contacts = hits.filter((h) => h.type === "contact");
+  const visible = query.trim().length >= 2 ? hits : [];
+  const companies = visible.filter((h) => h.type === "company");
+  const contacts = visible.filter((h) => h.type === "contact");
 
   return (
     <>
@@ -73,7 +71,7 @@ export function CommandMenu({ slug }: { slug: string }) {
                 />
               </div>
               <Command.List className="max-h-80 overflow-y-auto p-1">
-                {query.trim().length >= 2 && !pending && hits.length === 0 ? (
+                {query.trim().length >= 2 && !pending && visible.length === 0 ? (
                   <Command.Empty className="px-3 py-6 text-center text-[13px] text-muted-foreground">{t("search.empty")}</Command.Empty>
                 ) : null}
                 {query.trim().length < 2 ? (

@@ -87,14 +87,19 @@ export function TwoFactorSettings() {
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
-  async function load() {
-    const supabase = createClient();
-    const { data } = await supabase.auth.mfa.listFactors();
-    setFactors((data?.totp ?? []) as Factor[]);
-  }
+  const [reloadKey, setReloadKey] = useState(0);
+  const load = () => setReloadKey((k) => k + 1);
   useEffect(() => {
-    void load();
-  }, []);
+    let active = true;
+    createClient()
+      .auth.mfa.listFactors()
+      .then(({ data }) => {
+        if (active) setFactors((data?.totp ?? []) as Factor[]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [reloadKey]);
 
   const verified = factors?.find((f) => f.status === "verified");
 
@@ -114,7 +119,7 @@ export function TwoFactorSettings() {
               const { error: e } = await supabase.auth.mfa.unenroll({ factorId: verified.id });
               if (e) setError("errors.mfaUnenroll");
               else toast(t("account.twoFactor.disabledToast"));
-              await load();
+              load();
             })
           }
         >
@@ -150,7 +155,7 @@ export function TwoFactorSettings() {
                 setEnrolling(null);
                 setCode("");
                 toast(t("account.twoFactor.enabledToast"), "success");
-                await load();
+                load();
               })
             }
           >

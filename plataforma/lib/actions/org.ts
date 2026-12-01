@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/auth";
 import { dbError, runAction, type ActionResult } from "@/lib/actions";
 import { ActionError, requireWritableOrg } from "@/lib/org-context";
-import { SLUG_RE, slugify } from "@/lib/slug";
+import { slugify } from "@/lib/slug";
 import { sendTransactionalEmail } from "@/lib/mail";
 import { env } from "@/lib/env";
 

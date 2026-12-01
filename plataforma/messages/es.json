@@ -1,0 +1,538 @@
+{
+  "app": {
+    "name": "Engrana",
+    "description": "Gestión comercial para pymes"
+  },
+  "common": {
+    "back": "Volver",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "confirm": "Confirmar",
+    "delete": "Eliminar",
+    "done": "Hecho",
+    "edit": "Editar",
+    "loading": "Cargando…",
+    "save": "Guardar",
+    "saved": "Cambios guardados"
+  },
+  "nav": {
+    "account": "Mi cuenta",
+    "admin": "Administración",
+    "billing": "Facturación",
+    "companies": "Empresas",
+    "contacts": "Contactos",
+    "data": "Datos",
+    "modules": "Módulos",
+    "newOrganization": "Nueva organización",
+    "notContracted": "No contratado",
+    "openMenu": "Abrir menú",
+    "organizations": "Organizaciones",
+    "settings": "Ajustes",
+    "signOut": "Cerrar sesión",
+    "userMenu": "Menú de usuario"
+  },
+  "fields": {
+    "code": "Código de 6 dígitos",
+    "company": "Empresa",
+    "companyName": "Nombre de la empresa",
+    "confirmPassword": "Repite la contraseña",
+    "consentBasis": "Base legal",
+    "contactName": "Nombre",
+    "country": "País",
+    "countryCode": "País",
+    "createdAt": "Alta",
+    "email": "Email",
+    "fullName": "Nombre y apellidos",
+    "language": "Idioma",
+    "newPassword": "Nueva contraseña",
+    "owner": "Responsable",
+    "password": "Contraseña",
+    "phone": "Teléfono",
+    "region": "Provincia / región",
+    "role": "Cargo / rol",
+    "sector": "Sector",
+    "source": "Origen",
+    "taxId": "CIF / NIF / VAT",
+    "timezone": "Zona horaria",
+    "vatIdOptional": "NIF / VAT (opcional)",
+    "website": "Web"
+  },
+  "validation": {
+    "invalid": "Revisa este campo.",
+    "name": "Escribe un nombre.",
+    "full_name": "Escribe tu nombre (mínimo 2 caracteres).",
+    "email": "Escribe un email válido.",
+    "password": "Mínimo 10 caracteres.",
+    "terms": "Debes aceptar las condiciones.",
+    "country": "Usa el código de país de 2 letras (ES, FR…).",
+    "tax_id": "Identificador demasiado largo.",
+    "phone": "Teléfono no válido."
+  },
+  "errors": {
+    "unexpected": "Algo ha fallado. Inténtalo de nuevo en unos segundos.",
+    "validation": "Revisa los campos marcados.",
+    "invalidCredentials": "Email o contraseña incorrectos.",
+    "emailNotConfirmed": "Confirma tu email antes de entrar (revisa tu bandeja de entrada).",
+    "emailTaken": "Ya existe una cuenta con este email.",
+    "rateLimited": "Demasiados intentos. Espera un momento.",
+    "weakPassword": "La contraseña es demasiado débil.",
+    "passwordMismatch": "Las contraseñas no coinciden.",
+    "sessionExpired": "Tu sesión ha caducado. Vuelve a entrar.",
+    "invalidCode": "Código incorrecto.",
+    "linkInvalid": "El enlace no es válido o ha caducado. Pide uno nuevo.",
+    "mfaEnroll": "No se pudo activar el 2FA.",
+    "mfaUnenroll": "No se pudo desactivar el 2FA.",
+    "forbidden": "No tienes permiso para hacer esto.",
+    "readOnly": "Modo soporte: solo lectura.",
+    "locked": "La cuenta está bloqueada por un pago pendiente.",
+    "seatLimit": "Has usado todos los asientos contratados. Amplía asientos para invitar a más personas.",
+    "lastOwner": "La organización necesita al menos un propietario.",
+    "slugReserved": "Ese nombre no está disponible.",
+    "slugTaken": "Ese nombre ya está en uso.",
+    "alreadyInvited": "Ya hay una invitación pendiente para este email.",
+    "alreadyMember": "Esta persona ya es miembro.",
+    "invitationNotFound": "Invitación no encontrada.",
+    "invitationExpired": "La invitación ha caducado. Pide una nueva.",
+    "invitationUsed": "Esta invitación ya se ha usado.",
+    "invitationEmailMismatch": "La invitación es para otro email.",
+    "duplicate": "Ya existe un registro con esos datos.",
+    "duplicateTaxId": "Ya existe una empresa con ese CIF/VAT en tu cuenta.",
+    "duplicateEmail": "Ese email ya existe en tu cuenta.",
+    "duplicatePhone": "Ese teléfono ya existe en tu cuenta.",
+    "billingForbidden": "Solo el propietario o un administrador pueden gestionar la facturación.",
+    "moduleNotAvailable": "Este módulo aún no está disponible.",
+    "payPendingFirst": "Primero regulariza el pago pendiente.",
+    "paymentFailed": "El pago no se ha podido completar. Revisa tu método de pago.",
+    "importNeedsName": "Asigna una columna al nombre de la empresa.",
+    "importUnreadable": "No se pudo leer el archivo. Usa CSV o Excel (.xlsx).",
+    "importEmpty": "El archivo no tiene filas de datos.",
+    "importTooLarge": "Máximo 5.000 filas por importación."
+  },
+  "auth": {
+    "or": "o",
+    "backToLogin": "Volver a iniciar sesión",
+    "passwordHint": "Mínimo 10 caracteres.",
+    "login": {
+      "title": "Iniciar sesión",
+      "subtitle": "Entra en tu cuenta de Engrana.",
+      "submit": "Entrar",
+      "forgot": "¿Has olvidado la contraseña?",
+      "noAccount": "¿No tienes cuenta?",
+      "link": "Inicia sesión",
+      "usePassword": "Entrar con contraseña"
+    },
+    "magic": {
+      "toggle": "Recibir un enlace de acceso por email",
+      "submit": "Enviar enlace",
+      "sent": "Si el email tiene cuenta, recibirás un enlace para entrar."
+    },
+    "oauth": {
+      "google": "Entrar con Google",
+      "microsoft": "Entrar con Microsoft"
+    },
+    "signup": {
+      "title": "Crear cuenta",
+      "subtitle": "Empieza a usar Engrana en tu empresa.",
+      "submit": "Crear cuenta",
+      "terms": "Acepto las condiciones de uso y la política de privacidad.",
+      "haveAccount": "¿Ya tienes cuenta?",
+      "link": "Crea una",
+      "checkEmailTitle": "Revisa tu email",
+      "checkEmail": "Te hemos enviado un enlace para confirmar la cuenta. Ábrelo para continuar."
+    },
+    "forgot": {
+      "title": "Recuperar contraseña",
+      "subtitle": "Te enviaremos un enlace para crear una nueva.",
+      "submit": "Enviar enlace",
+      "sent": "Si el email tiene cuenta, recibirás un enlace en unos minutos."
+    },
+    "reset": {
+      "title": "Nueva contraseña",
+      "submit": "Guardar contraseña",
+      "done": "Contraseña actualizada.",
+      "continue": "Continuar"
+    },
+    "mfa": {
+      "title": "Verificación en dos pasos",
+      "subtitle": "Escribe el código de tu app de autenticación.",
+      "submit": "Verificar"
+    }
+  },
+  "onboarding": {
+    "title": "Crea tu organización",
+    "subtitle": "Es tu empresa dentro de Engrana. Podrás invitar a tu equipo después.",
+    "vatHint": "Necesario para facturas intracomunitarias sin IVA.",
+    "submit": "Crear organización"
+  },
+  "invite": {
+    "title": "Invitación",
+    "description": "Te han invitado a {org} como {role}.",
+    "accept": "Aceptar invitación",
+    "createAccount": "Crear cuenta y aceptar",
+    "haveAccount": "Ya tengo cuenta",
+    "wrongAccount": "Has entrado con otra cuenta. La invitación es para {email}."
+  },
+  "roles": {
+    "owner": "Propietario",
+    "admin": "Administrador",
+    "manager": "Responsable comercial",
+    "sales": "Comercial"
+  },
+  "account": {
+    "title": "Mi cuenta",
+    "profile": "Perfil",
+    "security": "Seguridad",
+    "organizations": "Mis organizaciones",
+    "changePassword": "Cambiar contraseña",
+    "twoFactor": {
+      "description": "Protege tu cuenta con un código de una app de autenticación (Google Authenticator, 1Password…).",
+      "enable": "Activar verificación en dos pasos",
+      "disable": "Desactivar",
+      "enabled": "2FA activado",
+      "scan": "Escanea el código con tu app y escribe el código de 6 dígitos.",
+      "qrAlt": "Código QR para la app de autenticación",
+      "secret": "Clave manual",
+      "verify": "Verificar y activar",
+      "enabledToast": "Verificación en dos pasos activada",
+      "disabledToast": "Verificación en dos pasos desactivada"
+    }
+  },
+  "banners": {
+    "pastDue": "Pago pendiente. Actualiza tu método de pago antes del {date}.",
+    "updatePayment": "Actualizar método de pago",
+    "locked": "Cuenta bloqueada por impago. Tus datos se conservan; se reactivará al pagar.",
+    "canceled": "Esta cuenta está dada de baja. Tus datos se conservan 90 días.",
+    "support": "Modo soporte (solo lectura): estás viendo {org}.",
+    "exitSupport": "Salir del modo soporte"
+  },
+  "search": {
+    "title": "Buscar",
+    "placeholder": "Buscar empresas y contactos…",
+    "hint": "Escribe al menos 2 caracteres.",
+    "empty": "Sin resultados."
+  },
+  "table": {
+    "columns": "Columnas",
+    "visibleColumns": "Columnas visibles",
+    "rows": "{count, plural, =0 {Sin registros} one {# registro} other {# registros}}",
+    "page": "Página {page} de {total}",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "noResults": "Ningún registro coincide con los filtros."
+  },
+  "modules": {
+    "captacion_reactivacion": {
+      "name": "Captación y reactivación",
+      "description": "Capta leads nuevos y reactiva contactos dormidos.",
+      "longDescription": "Registra llamadas, capta leads nuevos y reactiva contactos que llevan tiempo sin comprar, con seguimiento automático para que ningún cliente se enfríe.",
+      "emptyTitle": "Todavía no hay campañas.",
+      "emptyDescription": "Importa tus empresas y contactos para empezar a captar y reactivar clientes."
+    },
+    "pipeline": {
+      "name": "Pipeline",
+      "description": "Oportunidades por fases con recordatorios automáticos.",
+      "longDescription": "Sigue cada oferta por fases, con importes, probabilidad y recordatorios automáticos para no perder ninguna oportunidad.",
+      "emptyTitle": "Todavía no hay oportunidades.",
+      "emptyDescription": "Las oportunidades se crean desde la ficha de una empresa.",
+      "emptyAction": "Ir a empresas"
+    },
+    "correos_ia": {
+      "name": "Correos con IA",
+      "description": "Lectura y clasificación de correos con IA.",
+      "longDescription": "Próximamente."
+    },
+    "informes": {
+      "name": "Informes",
+      "description": "Informes comerciales.",
+      "longDescription": "Próximamente."
+    }
+  },
+  "activate": {
+    "title": "Activar módulo",
+    "subtitle": "Este módulo no está incluido en tu plan.",
+    "notContracted": "Módulo no contratado",
+    "perSeatMonth": "por comercial y mes, sin IVA",
+    "checkout": "Contratar y pagar",
+    "addToSubscription": "Añadir a mi suscripción",
+    "prorationNote": "Se cobrará la parte proporcional hasta tu próxima factura.",
+    "askAdmin": "Pide al propietario o a un administrador de tu organización que lo active.",
+    "comingSoon": "Disponible próximamente.",
+    "checkoutCanceled": "Has cancelado el pago. No se ha cobrado nada."
+  },
+  "billing": {
+    "title": "Facturación",
+    "subtitle": "Módulos contratados, asientos y pagos.",
+    "summary": "Resumen",
+    "status": "Estado",
+    "monthly": "Cuota mensual",
+    "nextCharge": "Próximo cobro",
+    "modules": "Módulos",
+    "module": "Módulo",
+    "seats": "Asientos",
+    "seatsHint": "Un asiento por cada comercial que usará el módulo.",
+    "seatsUsage": "{used} de {limit} asientos en uso",
+    "renewal": "Renovación",
+    "plusVat": "+ IVA",
+    "monthlyTotal": "Total mensual",
+    "portal": "Gestionar pago y facturas",
+    "noModules": "No tienes ningún módulo contratado.",
+    "moreModules": "Más módulos",
+    "activate": "Activar",
+    "manual": "Manual",
+    "trialUntil": "Prueba hasta el {date}",
+    "endsOn": "Termina el {date}",
+    "checkoutSuccess": "Pago recibido. El módulo se activará en unos segundos.",
+    "moduleAdded": "{module} añadido a tu suscripción.",
+    "askOwner": "Pide al propietario de la cuenta que actualice el método de pago.",
+    "canceledInfo": "Tu cuenta está dada de baja. Puedes volver a contratar un módulo cuando quieras.",
+    "invoicesNote": "Las facturas, el método de pago, los asientos y la baja se gestionan desde el portal de pagos seguro de Stripe.",
+    "locked": {
+      "title": "Pago pendiente",
+      "description": "No hemos podido cobrar tu última factura y el periodo de gracia ha terminado. Tus datos están a salvo: en cuanto se complete el pago, la cuenta se reactiva sola.",
+      "pay": "Pagar y reactivar"
+    },
+    "access": {
+      "full": "Al día",
+      "grace": "Pago pendiente",
+      "locked": "Bloqueada",
+      "canceled": "Dada de baja"
+    }
+  },
+  "moduleStatus": {
+    "active": "Activo",
+    "trialing": "En prueba",
+    "past_due": "Pago pendiente",
+    "locked": "Bloqueado",
+    "canceled": "Cancelado"
+  },
+  "orgStatus": {
+    "active": "Activa",
+    "past_due": "En gracia",
+    "locked": "Bloqueada",
+    "canceled": "Baja"
+  },
+  "consent": {
+    "legitimate_interest": "Interés legítimo (B2B)",
+    "consent": "Consentimiento",
+    "contract": "Relación contractual",
+    "public_source": "Fuente pública",
+    "other": "Otra"
+  },
+  "crm": {
+    "call": "Llamar",
+    "consentHint": "Por qué puedes contactar con este registro (RGPD)."
+  },
+  "companies": {
+    "subtitle": "Empresas compartidas por todos los módulos.",
+    "search": "Buscar por nombre, CIF, teléfono…",
+    "empty": "Aún no hay empresas. Crea la primera o importa un archivo CSV/Excel.",
+    "new": "Nueva empresa",
+    "noTaxId": "Sin CIF/VAT",
+    "noContacts": "Sin contactos todavía.",
+    "deleteTitle": "¿Eliminar {name}?",
+    "deleteDescription": "Se eliminará la empresa. Sus contactos se conservan sin empresa asignada.",
+    "import": {
+      "cta": "Importar",
+      "title": "Importar empresas",
+      "subtitle": "Desde CSV o Excel. Detectamos duplicados antes de importar."
+    }
+  },
+  "contacts": {
+    "subtitle": "Personas de contacto de tus empresas.",
+    "search": "Buscar por nombre, email, teléfono…",
+    "empty": "Aún no hay contactos. Añádelos desde aquí o desde la ficha de una empresa.",
+    "new": "Nuevo contacto",
+    "deleteTitle": "¿Eliminar a {name}?",
+    "communications": "Comunicaciones",
+    "unsubscribed": "Baja",
+    "unsubscribedOn": "Baja desde el {date}",
+    "subscribed": "Acepta comunicaciones",
+    "unsubscribe": "Marcar baja",
+    "resubscribe": "Quitar baja"
+  },
+  "import": {
+    "choose": "Elige un archivo CSV o Excel",
+    "formats": "Formatos: .csv, .xlsx. Máximo {max} filas. La primera fila debe tener los títulos de las columnas.",
+    "mapHelp": "{file}: {rows} filas. Indica qué es cada columna.",
+    "column": "Columna del archivo",
+    "example": "Ejemplo",
+    "field": "Campo en Engrana",
+    "ignore": "No importar",
+    "analyze": "Revisar duplicados",
+    "result": "Resultado",
+    "existsNotice": "Las filas marcadas como «ya existe en tu cuenta» no se importarán.",
+    "previewLimited": "Vista previa de las primeras {n} filas.",
+    "sourceHint": "Se guarda en cada registro como origen del dato (RGPD).",
+    "includePossible": "Importar también los {n} posibles duplicados por dominio",
+    "confirm": "{n, plural, one {Importar # empresa} other {Importar # empresas}}",
+    "done": "Importación terminada: {companies} empresas y {contacts} contactos creados; {skipped} filas omitidas.",
+    "goToCompanies": "Ver empresas",
+    "another": "Importar otro archivo",
+    "count": {
+      "new": "{n} nuevas",
+      "exists": "{n} ya existen en tu cuenta",
+      "possible": "{n} posibles duplicados",
+      "inFile": "{n} repetidas en el archivo",
+      "invalid": "{n} sin nombre"
+    },
+    "status": {
+      "new": "Nueva",
+      "exists": "Ya existe en tu cuenta ({field}): {name}",
+      "possible": "Posible duplicado (mismo dominio): {name}",
+      "inFile": "Repetida en el archivo (fila {row}, {field})",
+      "invalid": "Falta el nombre"
+    },
+    "match": {
+      "tax_id": "CIF/VAT",
+      "email": "email",
+      "phone": "teléfono",
+      "domain": "dominio"
+    },
+    "fields": {
+      "name": "Nombre de la empresa",
+      "tax_id": "CIF / NIF / VAT",
+      "website": "Web",
+      "region": "Provincia / región",
+      "country": "País (código ISO)",
+      "sector": "Sector",
+      "phone": "Teléfono",
+      "email": "Email",
+      "source": "Origen",
+      "contact_name": "Contacto: nombre",
+      "contact_email": "Contacto: email",
+      "contact_phone": "Contacto: teléfono",
+      "contact_role": "Contacto: cargo"
+    }
+  },
+  "settings": {
+    "organization": "Organización",
+    "members": "Miembros",
+    "myAccount": "Mi cuenta y 2FA",
+    "onlyAdmins": "Solo el propietario o un administrador pueden cambiar estos datos.",
+    "orgLanguage": "Idioma por defecto",
+    "orgLanguageHint": "Para emails y documentos de la organización.",
+    "export": {
+      "title": "Exportar datos",
+      "description": "Descarga todos los datos de la organización (empresas, contactos y miembros) en formato JSON.",
+      "button": "Descargar exportación"
+    }
+  },
+  "members": {
+    "invite": "Invitar",
+    "invited": "Invitación enviada",
+    "pending": "Invitaciones pendientes",
+    "since": "Desde",
+    "you": "Tú",
+    "expires": "Caduca",
+    "expired": "Caducada",
+    "revoke": "Anular",
+    "remove": "Quitar de la organización",
+    "removeTitle": "¿Quitar a {name}?",
+    "removeDescription": "Perderá el acceso a esta organización. Sus registros se conservan.",
+    "noSeats": "Has usado los {limit} asientos contratados.",
+    "addSeats": "Ampliar asientos"
+  },
+  "email": {
+    "invite": {
+      "subject": "Te han invitado a {org} en Engrana",
+      "body": "Hola:\n\nTe han invitado a unirte a {org} en Engrana.\n\nAcepta la invitación aquí (caduca en 7 días):\n{url}\n\nSi no esperabas este correo, puedes ignorarlo."
+    }
+  },
+  "admin": {
+    "brand": "Engrana · Admin",
+    "summarySubtitle": "Estado del negocio en tiempo real.",
+    "unread": "{n, plural, =0 {Sin avisos sin leer} one {# aviso sin leer} other {# avisos sin leer}}",
+    "nav": {
+      "summary": "Resumen",
+      "customers": "Clientes",
+      "notifications": "Avisos",
+      "audit": "Historial"
+    },
+    "metrics": {
+      "mrr": "MRR",
+      "active": "Clientes activos",
+      "grace": "En gracia",
+      "locked": "Bloqueados",
+      "newThisMonth": "Altas del mes",
+      "churnedThisMonth": "Bajas del mes",
+      "byModule": "Ingresos por módulo",
+      "note": "MRR sin IVA ni descuentos, con las líneas cobradas por Stripe. Las altas manuales y las pruebas no suman."
+    },
+    "customers": {
+      "organization": "Organización",
+      "monthly": "Cuota mensual",
+      "since": "Alta",
+      "search": "Buscar cliente…",
+      "empty": "Todavía no hay clientes.",
+      "graceUntil": "Gracia hasta",
+      "source": "Origen",
+      "notContracted": "No contratado"
+    },
+    "source": {
+      "stripe": "Stripe",
+      "manual": "Manual"
+    },
+    "actions": {
+      "activate": "Activar",
+      "deactivate": "Desactivar",
+      "activateTitle": "¿Activar {module} manualmente?",
+      "deactivateTitle": "¿Desactivar {module}?",
+      "manualNote": "Alta manual, sin cobro en Stripe. Queda registrado en el historial.",
+      "trial": "Dar prueba",
+      "trialTitle": "Prueba gratuita de {module}",
+      "days": "Días",
+      "seats": "Asientos",
+      "seatsTitle": "Cambiar asientos de {module}",
+      "seatsStripeNote": "Se actualizará la suscripción en Stripe con prorrateo.",
+      "coupon": "Aplicar cupón",
+      "couponTitle": "Aplicar cupón a {org}",
+      "couponId": "ID del cupón en Stripe",
+      "lock": "Bloquear",
+      "unlock": "Desbloquear",
+      "lockTitle": "¿Bloquear {org}?",
+      "unlockTitle": "¿Desbloquear {org}?",
+      "lockNote": "El cliente solo podrá ver la pantalla de pago. Sus datos se conservan.",
+      "unlockNote": "La cuenta vuelve a estar activa sin esperar al pago.",
+      "openStripe": "Abrir en Stripe",
+      "impersonate": "Entrar como este cliente",
+      "impersonateTitle": "¿Entrar en {org} en modo soporte?",
+      "impersonateNote": "Solo lectura durante 1 hora. Verás un aviso fijo y quedará registrado en el historial."
+    },
+    "errors": {
+      "stripeManaged": "Este módulo lo gestiona Stripe. Cambia asientos o cancela desde Stripe.",
+      "noSubscription": "El cliente no tiene suscripción en Stripe.",
+      "couponNotFound": "Ese cupón no existe en Stripe."
+    },
+    "notifications": {
+      "empty": "No hay avisos.",
+      "markAll": "Marcar todo como leído",
+      "markRead": "Marcar leído",
+      "view": "Ver cliente",
+      "enablePush": "Activar avisos en este dispositivo",
+      "pushEnabled": "Avisos push activados",
+      "pushFailed": "No se pudieron activar los avisos push",
+      "types": {
+        "new_sale": "Nueva venta",
+        "module_added": "Módulo añadido",
+        "payment_failed": "Impago",
+        "locked": "Bloqueo",
+        "reactivated": "Reactivado",
+        "canceled": "Baja"
+      }
+    },
+    "audit": {
+      "date": "Fecha",
+      "actor": "Usuario",
+      "action": "Acción",
+      "details": "Detalles",
+      "system": "Sistema",
+      "empty": "Sin registros.",
+      "viewAll": "Ver todo el historial",
+      "allOrgs": "Todas las organizaciones",
+      "allActions": "Todas las acciones",
+      "from": "Desde",
+      "to": "Hasta",
+      "filter": "Filtrar"
+    }
+  }
+}

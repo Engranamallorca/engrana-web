@@ -4,6 +4,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { ToastProvider } from "@/components/ui/toast";
+import { ServiceWorkerRegister } from "@/components/app/sw-register";
 import "../globals.css";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -44,6 +45,7 @@ export default async function LocaleLayout({
       <body className="min-h-dvh bg-background">
         <NextIntlClientProvider>
           <ToastProvider>{children}</ToastProvider>
+          <ServiceWorkerRegister />
         </NextIntlClientProvider>
       </body>
     </html>

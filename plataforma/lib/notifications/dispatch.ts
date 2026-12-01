@@ -1,6 +1,6 @@
 import "server-only";
 import { ServerClient } from "postmark";
-import webpush from "web-push";
+import * as webpush from "web-push";
 import { env } from "@/lib/env";
 import type { AdminClient } from "@/lib/supabase/admin";
 import type { Notifier, NotificationPayload, NotificationType } from "@/lib/billing/types";

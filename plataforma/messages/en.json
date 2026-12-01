@@ -1,0 +1,538 @@
+{
+  "app": {
+    "name": "Engrana",
+    "description": "Sales management for SMEs"
+  },
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "done": "Done",
+    "edit": "Edit",
+    "loading": "Loading…",
+    "save": "Save",
+    "saved": "Changes saved"
+  },
+  "nav": {
+    "account": "My account",
+    "admin": "Administration",
+    "billing": "Billing",
+    "companies": "Companies",
+    "contacts": "Contacts",
+    "data": "Data",
+    "modules": "Modules",
+    "newOrganization": "New organization",
+    "notContracted": "Not subscribed",
+    "openMenu": "Open menu",
+    "organizations": "Organizations",
+    "settings": "Settings",
+    "signOut": "Sign out",
+    "userMenu": "User menu"
+  },
+  "fields": {
+    "code": "6-digit code",
+    "company": "Company",
+    "companyName": "Company name",
+    "confirmPassword": "Confirm password",
+    "consentBasis": "Legal basis",
+    "contactName": "Name",
+    "country": "Country",
+    "countryCode": "Country",
+    "createdAt": "Created",
+    "email": "Email",
+    "fullName": "Full name",
+    "language": "Language",
+    "newPassword": "New password",
+    "owner": "Owner",
+    "password": "Password",
+    "phone": "Phone",
+    "region": "Province / region",
+    "role": "Role",
+    "sector": "Industry",
+    "source": "Source",
+    "taxId": "Tax ID / VAT",
+    "timezone": "Time zone",
+    "vatIdOptional": "VAT ID (optional)",
+    "website": "Website"
+  },
+  "validation": {
+    "invalid": "Check this field.",
+    "name": "Enter a name.",
+    "full_name": "Enter your name (at least 2 characters).",
+    "email": "Enter a valid email.",
+    "password": "At least 10 characters.",
+    "terms": "You must accept the terms.",
+    "country": "Use the 2-letter country code (ES, FR…).",
+    "tax_id": "ID is too long.",
+    "phone": "Invalid phone."
+  },
+  "errors": {
+    "unexpected": "Something went wrong. Please try again in a few seconds.",
+    "validation": "Check the highlighted fields.",
+    "invalidCredentials": "Incorrect email or password.",
+    "emailNotConfirmed": "Confirm your email before signing in (check your inbox).",
+    "emailTaken": "An account with this email already exists.",
+    "rateLimited": "Too many attempts. Please wait a moment.",
+    "weakPassword": "The password is too weak.",
+    "passwordMismatch": "Passwords do not match.",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "invalidCode": "Incorrect code.",
+    "linkInvalid": "The link is invalid or has expired. Request a new one.",
+    "mfaEnroll": "Could not enable 2FA.",
+    "mfaUnenroll": "Could not disable 2FA.",
+    "forbidden": "You don't have permission to do this.",
+    "readOnly": "Support mode: read only.",
+    "locked": "The account is locked due to a pending payment.",
+    "seatLimit": "You have used all your seats. Add seats to invite more people.",
+    "lastOwner": "The organization needs at least one owner.",
+    "slugReserved": "That name is not available.",
+    "slugTaken": "That name is already taken.",
+    "alreadyInvited": "There is already a pending invitation for this email.",
+    "alreadyMember": "This person is already a member.",
+    "invitationNotFound": "Invitation not found.",
+    "invitationExpired": "The invitation has expired. Ask for a new one.",
+    "invitationUsed": "This invitation has already been used.",
+    "invitationEmailMismatch": "The invitation is for a different email.",
+    "duplicate": "A record with that data already exists.",
+    "duplicateTaxId": "A company with that tax ID already exists in your account.",
+    "duplicateEmail": "That email already exists in your account.",
+    "duplicatePhone": "That phone already exists in your account.",
+    "billingForbidden": "Only the owner or an admin can manage billing.",
+    "moduleNotAvailable": "This module is not available yet.",
+    "payPendingFirst": "Please settle the pending payment first.",
+    "paymentFailed": "The payment could not be completed. Check your payment method.",
+    "importNeedsName": "Map a column to the company name.",
+    "importUnreadable": "Could not read the file. Use CSV or Excel (.xlsx).",
+    "importEmpty": "The file has no data rows.",
+    "importTooLarge": "Maximum 5,000 rows per import."
+  },
+  "auth": {
+    "or": "or",
+    "backToLogin": "Back to sign in",
+    "passwordHint": "At least 10 characters.",
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Sign in to your Engrana account.",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "noAccount": "No account yet?",
+      "link": "Sign in",
+      "usePassword": "Sign in with password"
+    },
+    "magic": {
+      "toggle": "Email me a sign-in link",
+      "submit": "Send link",
+      "sent": "If the email has an account, you will receive a sign-in link."
+    },
+    "oauth": {
+      "google": "Continue with Google",
+      "microsoft": "Continue with Microsoft"
+    },
+    "signup": {
+      "title": "Create account",
+      "subtitle": "Start using Engrana in your company.",
+      "submit": "Create account",
+      "terms": "I accept the terms of use and the privacy policy.",
+      "haveAccount": "Already have an account?",
+      "link": "Create one",
+      "checkEmailTitle": "Check your email",
+      "checkEmail": "We have sent you a link to confirm your account. Open it to continue."
+    },
+    "forgot": {
+      "title": "Reset password",
+      "subtitle": "We will send you a link to create a new one.",
+      "submit": "Send link",
+      "sent": "If the email has an account, you will receive a link in a few minutes."
+    },
+    "reset": {
+      "title": "New password",
+      "submit": "Save password",
+      "done": "Password updated.",
+      "continue": "Continue"
+    },
+    "mfa": {
+      "title": "Two-step verification",
+      "subtitle": "Enter the code from your authenticator app.",
+      "submit": "Verify"
+    }
+  },
+  "onboarding": {
+    "title": "Create your organization",
+    "subtitle": "This is your company inside Engrana. You can invite your team afterwards.",
+    "vatHint": "Needed for intra-EU invoices without VAT.",
+    "submit": "Create organization"
+  },
+  "invite": {
+    "title": "Invitation",
+    "description": "You have been invited to {org} as {role}.",
+    "accept": "Accept invitation",
+    "createAccount": "Create account and accept",
+    "haveAccount": "I already have an account",
+    "wrongAccount": "You are signed in with another account. The invitation is for {email}."
+  },
+  "roles": {
+    "owner": "Owner",
+    "admin": "Admin",
+    "manager": "Sales manager",
+    "sales": "Sales rep"
+  },
+  "account": {
+    "title": "My account",
+    "profile": "Profile",
+    "security": "Security",
+    "organizations": "My organizations",
+    "changePassword": "Change password",
+    "twoFactor": {
+      "description": "Protect your account with a code from an authenticator app (Google Authenticator, 1Password…).",
+      "enable": "Enable two-step verification",
+      "disable": "Disable",
+      "enabled": "2FA enabled",
+      "scan": "Scan the code with your app and enter the 6-digit code.",
+      "qrAlt": "QR code for the authenticator app",
+      "secret": "Manual key",
+      "verify": "Verify and enable",
+      "enabledToast": "Two-step verification enabled",
+      "disabledToast": "Two-step verification disabled"
+    }
+  },
+  "banners": {
+    "pastDue": "Payment pending. Update your payment method before {date}.",
+    "updatePayment": "Update payment method",
+    "locked": "Account locked due to non-payment. Your data is kept; it will reactivate once paid.",
+    "canceled": "This account has been cancelled. Your data is kept for 90 days.",
+    "support": "Support mode (read only): you are viewing {org}.",
+    "exitSupport": "Exit support mode"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search companies and contacts…",
+    "hint": "Type at least 2 characters.",
+    "empty": "No results."
+  },
+  "table": {
+    "columns": "Columns",
+    "visibleColumns": "Visible columns",
+    "rows": "{count, plural, =0 {No records} one {# record} other {# records}}",
+    "page": "Page {page} of {total}",
+    "previous": "Previous",
+    "next": "Next",
+    "noResults": "No records match the filters."
+  },
+  "modules": {
+    "captacion_reactivacion": {
+      "name": "Lead capture & reactivation",
+      "description": "Capture new leads and reactivate dormant contacts.",
+      "longDescription": "Log calls, capture new leads and reactivate contacts who have not bought in a while, with automatic follow-up so no customer goes cold.",
+      "emptyTitle": "No campaigns yet.",
+      "emptyDescription": "Import your companies and contacts to start capturing and reactivating customers."
+    },
+    "pipeline": {
+      "name": "Pipeline",
+      "description": "Stage-based opportunities with automatic reminders.",
+      "longDescription": "Track every quote through stages, with amounts, probability and automatic reminders so no opportunity is lost.",
+      "emptyTitle": "No opportunities yet.",
+      "emptyDescription": "Opportunities are created from a company record.",
+      "emptyAction": "Go to companies"
+    },
+    "correos_ia": {
+      "name": "AI email",
+      "description": "AI reading and classification of emails.",
+      "longDescription": "Coming soon."
+    },
+    "informes": {
+      "name": "Reports",
+      "description": "Sales reports.",
+      "longDescription": "Coming soon."
+    }
+  },
+  "activate": {
+    "title": "Activate module",
+    "subtitle": "This module is not included in your plan.",
+    "notContracted": "Module not subscribed",
+    "perSeatMonth": "per sales rep per month, excl. VAT",
+    "checkout": "Subscribe and pay",
+    "addToSubscription": "Add to my subscription",
+    "prorationNote": "You will be charged the prorated amount until your next invoice.",
+    "askAdmin": "Ask your organization's owner or an admin to activate it.",
+    "comingSoon": "Coming soon.",
+    "checkoutCanceled": "You cancelled the payment. Nothing was charged."
+  },
+  "billing": {
+    "title": "Billing",
+    "subtitle": "Subscribed modules, seats and payments.",
+    "summary": "Summary",
+    "status": "Status",
+    "monthly": "Monthly fee",
+    "nextCharge": "Next charge",
+    "modules": "Modules",
+    "module": "Module",
+    "seats": "Seats",
+    "seatsHint": "One seat per sales rep who will use the module.",
+    "seatsUsage": "{used} of {limit} seats in use",
+    "renewal": "Renewal",
+    "plusVat": "+ VAT",
+    "monthlyTotal": "Monthly total",
+    "portal": "Manage payment and invoices",
+    "noModules": "You have no subscribed modules.",
+    "moreModules": "More modules",
+    "activate": "Activate",
+    "manual": "Manual",
+    "trialUntil": "Trial until {date}",
+    "endsOn": "Ends on {date}",
+    "checkoutSuccess": "Payment received. The module will be activated in a few seconds.",
+    "moduleAdded": "{module} added to your subscription.",
+    "askOwner": "Ask the account owner to update the payment method.",
+    "canceledInfo": "Your account is cancelled. You can subscribe to a module again at any time.",
+    "invoicesNote": "Invoices, payment method, seats and cancellation are managed in Stripe's secure billing portal.",
+    "locked": {
+      "title": "Payment pending",
+      "description": "We could not charge your last invoice and the grace period has ended. Your data is safe: as soon as the payment goes through, the account reactivates automatically.",
+      "pay": "Pay and reactivate"
+    },
+    "access": {
+      "full": "Up to date",
+      "grace": "Payment pending",
+      "locked": "Locked",
+      "canceled": "Cancelled"
+    }
+  },
+  "moduleStatus": {
+    "active": "Active",
+    "trialing": "Trial",
+    "past_due": "Past due",
+    "locked": "Locked",
+    "canceled": "Cancelled"
+  },
+  "orgStatus": {
+    "active": "Active",
+    "past_due": "In grace",
+    "locked": "Locked",
+    "canceled": "Cancelled"
+  },
+  "consent": {
+    "legitimate_interest": "Legitimate interest (B2B)",
+    "consent": "Consent",
+    "contract": "Contract",
+    "public_source": "Public source",
+    "other": "Other"
+  },
+  "crm": {
+    "call": "Call",
+    "consentHint": "Why you may contact this record (GDPR)."
+  },
+  "companies": {
+    "subtitle": "Companies shared across all modules.",
+    "search": "Search by name, tax ID, phone…",
+    "empty": "No companies yet. Create the first one or import a CSV/Excel file.",
+    "new": "New company",
+    "noTaxId": "No tax ID",
+    "noContacts": "No contacts yet.",
+    "deleteTitle": "Delete {name}?",
+    "deleteDescription": "The company will be deleted. Its contacts are kept without a company.",
+    "import": {
+      "cta": "Import",
+      "title": "Import companies",
+      "subtitle": "From CSV or Excel. We detect duplicates before importing."
+    }
+  },
+  "contacts": {
+    "subtitle": "Contact people at your companies.",
+    "search": "Search by name, email, phone…",
+    "empty": "No contacts yet. Add them here or from a company record.",
+    "new": "New contact",
+    "deleteTitle": "Delete {name}?",
+    "communications": "Communications",
+    "unsubscribed": "Unsubscribed",
+    "unsubscribedOn": "Unsubscribed since {date}",
+    "subscribed": "Accepts communications",
+    "unsubscribe": "Mark unsubscribed",
+    "resubscribe": "Remove unsubscribe"
+  },
+  "import": {
+    "choose": "Choose a CSV or Excel file",
+    "formats": "Formats: .csv, .xlsx. Maximum {max} rows. The first row must contain column titles.",
+    "mapHelp": "{file}: {rows} rows. Tell us what each column is.",
+    "column": "File column",
+    "example": "Example",
+    "field": "Engrana field",
+    "ignore": "Do not import",
+    "analyze": "Check duplicates",
+    "result": "Result",
+    "existsNotice": "Rows marked as \"already exists in your account\" will not be imported.",
+    "previewLimited": "Preview of the first {n} rows.",
+    "sourceHint": "Saved in each record as the data source (GDPR).",
+    "includePossible": "Also import the {n} possible duplicates by domain",
+    "confirm": "{n, plural, one {Import # company} other {Import # companies}}",
+    "done": "Import finished: {companies} companies and {contacts} contacts created; {skipped} rows skipped.",
+    "goToCompanies": "View companies",
+    "another": "Import another file",
+    "count": {
+      "new": "{n} new",
+      "exists": "{n} already exist in your account",
+      "possible": "{n} possible duplicates",
+      "inFile": "{n} repeated in the file",
+      "invalid": "{n} without name"
+    },
+    "status": {
+      "new": "New",
+      "exists": "Already exists in your account ({field}): {name}",
+      "possible": "Possible duplicate (same domain): {name}",
+      "inFile": "Repeated in the file (row {row}, {field})",
+      "invalid": "Missing name"
+    },
+    "match": {
+      "tax_id": "tax ID",
+      "email": "email",
+      "phone": "phone",
+      "domain": "domain"
+    },
+    "fields": {
+      "name": "Company name",
+      "tax_id": "Tax ID / VAT",
+      "website": "Website",
+      "region": "Province / region",
+      "country": "Country (ISO code)",
+      "sector": "Industry",
+      "phone": "Phone",
+      "email": "Email",
+      "source": "Source",
+      "contact_name": "Contact: name",
+      "contact_email": "Contact: email",
+      "contact_phone": "Contact: phone",
+      "contact_role": "Contact: role"
+    }
+  },
+  "settings": {
+    "organization": "Organization",
+    "members": "Members",
+    "myAccount": "My account & 2FA",
+    "onlyAdmins": "Only the owner or an admin can change these settings.",
+    "orgLanguage": "Default language",
+    "orgLanguageHint": "For the organization's emails and documents.",
+    "export": {
+      "title": "Export data",
+      "description": "Download all the organization's data (companies, contacts and members) as JSON.",
+      "button": "Download export"
+    }
+  },
+  "members": {
+    "invite": "Invite",
+    "invited": "Invitation sent",
+    "pending": "Pending invitations",
+    "since": "Since",
+    "you": "You",
+    "expires": "Expires",
+    "expired": "Expired",
+    "revoke": "Revoke",
+    "remove": "Remove from organization",
+    "removeTitle": "Remove {name}?",
+    "removeDescription": "They will lose access to this organization. Their records are kept.",
+    "noSeats": "You have used all {limit} subscribed seats.",
+    "addSeats": "Add seats"
+  },
+  "email": {
+    "invite": {
+      "subject": "You have been invited to {org} on Engrana",
+      "body": "Hello,\n\nYou have been invited to join {org} on Engrana.\n\nAccept the invitation here (expires in 7 days):\n{url}\n\nIf you were not expecting this email, you can ignore it."
+    }
+  },
+  "admin": {
+    "brand": "Engrana · Admin",
+    "summarySubtitle": "Real-time business overview.",
+    "unread": "{n, plural, =0 {No unread notifications} one {# unread notification} other {# unread notifications}}",
+    "nav": {
+      "summary": "Summary",
+      "customers": "Customers",
+      "notifications": "Notifications",
+      "audit": "Audit log"
+    },
+    "metrics": {
+      "mrr": "MRR",
+      "active": "Active customers",
+      "grace": "In grace",
+      "locked": "Locked",
+      "newThisMonth": "New this month",
+      "churnedThisMonth": "Churned this month",
+      "byModule": "Revenue by module",
+      "note": "MRR excludes VAT and discounts, using Stripe-billed lines. Manual activations and trials are not included."
+    },
+    "customers": {
+      "organization": "Organization",
+      "monthly": "Monthly fee",
+      "since": "Since",
+      "search": "Search customer…",
+      "empty": "No customers yet.",
+      "graceUntil": "Grace until",
+      "source": "Source",
+      "notContracted": "Not subscribed"
+    },
+    "source": {
+      "stripe": "Stripe",
+      "manual": "Manual"
+    },
+    "actions": {
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "activateTitle": "Activate {module} manually?",
+      "deactivateTitle": "Deactivate {module}?",
+      "manualNote": "Manual activation, not billed in Stripe. Recorded in the audit log.",
+      "trial": "Grant trial",
+      "trialTitle": "Free trial of {module}",
+      "days": "Days",
+      "seats": "Seats",
+      "seatsTitle": "Change seats for {module}",
+      "seatsStripeNote": "The Stripe subscription will be updated with proration.",
+      "coupon": "Apply coupon",
+      "couponTitle": "Apply coupon to {org}",
+      "couponId": "Stripe coupon ID",
+      "lock": "Lock",
+      "unlock": "Unlock",
+      "lockTitle": "Lock {org}?",
+      "unlockTitle": "Unlock {org}?",
+      "lockNote": "The customer will only see the payment screen. Their data is kept.",
+      "unlockNote": "The account becomes active again without waiting for payment.",
+      "openStripe": "Open in Stripe",
+      "impersonate": "View as this customer",
+      "impersonateTitle": "Open {org} in support mode?",
+      "impersonateNote": "Read only for 1 hour. A banner is shown and the access is recorded in the audit log."
+    },
+    "errors": {
+      "stripeManaged": "This module is managed by Stripe. Change seats or cancel in Stripe.",
+      "noSubscription": "The customer has no Stripe subscription.",
+      "couponNotFound": "That coupon does not exist in Stripe."
+    },
+    "notifications": {
+      "empty": "No notifications.",
+      "markAll": "Mark all as read",
+      "markRead": "Mark read",
+      "view": "View customer",
+      "enablePush": "Enable notifications on this device",
+      "pushEnabled": "Push notifications enabled",
+      "pushFailed": "Could not enable push notifications",
+      "types": {
+        "new_sale": "New sale",
+        "module_added": "Module added",
+        "payment_failed": "Payment failed",
+        "locked": "Locked",
+        "reactivated": "Reactivated",
+        "canceled": "Cancelled"
+      }
+    },
+    "audit": {
+      "date": "Date",
+      "actor": "User",
+      "action": "Action",
+      "details": "Details",
+      "system": "System",
+      "empty": "No entries.",
+      "viewAll": "View full log",
+      "allOrgs": "All organizations",
+      "allActions": "All actions",
+      "from": "From",
+      "to": "To",
+      "filter": "Filter"
+    }
+  }
+}

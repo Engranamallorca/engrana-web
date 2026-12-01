@@ -83,6 +83,8 @@ export function DataTable<T extends { id: string }>({
     }
   }, [storageKey, visibility]);
 
+  // TanStack Table no es compatible con React Compiler: se omite la memoización.
+  // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
     data,
     columns,
