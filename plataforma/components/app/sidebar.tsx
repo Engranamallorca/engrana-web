@@ -48,22 +48,24 @@ export function Sidebar(props: SidebarProps) {
       <button
         type="button"
         aria-label={t("nav.openMenu")}
-        className="fixed top-2.5 left-3 z-40 rounded-md p-1.5 hover:bg-muted lg:hidden"
+        className="hover:bg-muted fixed top-2.5 left-3 z-40 rounded-md p-1.5 lg:hidden"
         onClick={() => setOpen(true)}
       >
         <Menu className="size-5" />
       </button>
-      {open ? <div className="fixed inset-0 z-40 bg-black/20 lg:hidden" onClick={() => setOpen(false)} /> : null}
+      {open ? (
+        <div className="fixed inset-0 z-40 bg-black/20 lg:hidden" onClick={() => setOpen(false)} />
+      ) : null}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-60 flex-col border-r bg-surface transition-transform lg:translate-x-0",
+          "bg-surface fixed inset-y-0 left-0 z-50 flex w-60 flex-col border-r transition-transform lg:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full",
         )}
       >
         <button
           type="button"
           aria-label={t("common.close")}
-          className="absolute top-3 right-2 rounded-md p-1 hover:bg-muted lg:hidden"
+          className="hover:bg-muted absolute top-3 right-2 rounded-md p-1 lg:hidden"
           onClick={() => setOpen(false)}
         >
           <X className="size-4" />
@@ -74,26 +76,41 @@ export function Sidebar(props: SidebarProps) {
   );
 }
 
-function SidebarContent({ slug, orgName, orgs, modules, canUseApp, onNavigate }: SidebarProps & { onNavigate: () => void }) {
+function SidebarContent({
+  slug,
+  orgName,
+  orgs,
+  modules,
+  canUseApp,
+  onNavigate,
+}: SidebarProps & { onNavigate: () => void }) {
   const t = useTranslations();
   const pathname = usePathname();
   const base = `/${slug}`;
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-  const item = (href: string, label: string, Icon: React.ComponentType<{ className?: string }>, locked = false) => (
+  const item = (
+    href: string,
+    label: string,
+    Icon: React.ComponentType<{ className?: string }>,
+    locked = false,
+  ) => (
     <Link
       key={href}
       href={href}
       onClick={onNavigate}
       aria-current={isActive(href) ? "page" : undefined}
       className={cn(
-        "flex h-8 items-center gap-2 rounded-md px-2 text-[13px] text-muted-foreground hover:bg-muted hover:text-foreground",
-        isActive(href) && "bg-background font-medium text-foreground shadow-[0_0_0_1px_var(--border)]",
+        "text-muted-foreground hover:bg-muted hover:text-foreground flex h-8 items-center gap-2 rounded-md px-2 text-[13px]",
+        isActive(href) &&
+          "bg-background text-foreground font-medium shadow-[0_0_0_1px_var(--border)]",
       )}
     >
       <Icon className="size-4 shrink-0" />
       <span className="flex-1 truncate">{label}</span>
-      {locked ? <Lock className="size-3.5 text-muted-foreground" aria-label={t("nav.notContracted")} /> : null}
+      {locked ? (
+        <Lock className="text-muted-foreground size-3.5" aria-label={t("nav.notContracted")} />
+      ) : null}
     </Link>
   );
 
@@ -104,12 +121,12 @@ function SidebarContent({ slug, orgName, orgs, modules, canUseApp, onNavigate }:
       </div>
 
       <DropdownMenu>
-        <DropdownMenuTrigger className="flex h-9 w-full items-center gap-2 rounded-md border bg-background px-2 text-left text-[13px] hover:bg-muted">
-          <span className="grid size-5 place-items-center rounded-sm bg-muted text-[11px] font-semibold">
+        <DropdownMenuTrigger className="bg-background hover:bg-muted flex h-9 w-full items-center gap-2 rounded-md border px-2 text-left text-[13px]">
+          <span className="bg-muted grid size-5 place-items-center rounded-sm text-[11px] font-semibold">
             {orgName.slice(0, 1).toUpperCase()}
           </span>
           <span className="flex-1 truncate font-medium">{orgName}</span>
-          <ChevronsUpDown className="size-3.5 text-muted-foreground" />
+          <ChevronsUpDown className="text-muted-foreground size-3.5" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-56">
           <DropdownMenuLabel>{t("nav.organizations")}</DropdownMenuLabel>
@@ -129,7 +146,9 @@ function SidebarContent({ slug, orgName, orgs, modules, canUseApp, onNavigate }:
 
       {canUseApp ? (
         <nav className="grid gap-0.5" aria-label={t("nav.modules")}>
-          <p className="px-2 pb-1 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{t("nav.modules")}</p>
+          <p className="text-muted-foreground px-2 pb-1 text-[11px] font-medium tracking-wide uppercase">
+            {t("nav.modules")}
+          </p>
           {modules.map((m) =>
             item(
               m.enabled ? `${base}/${m.route}` : `${base}/activate/${m.key}`,
@@ -143,7 +162,9 @@ function SidebarContent({ slug, orgName, orgs, modules, canUseApp, onNavigate }:
 
       {canUseApp ? (
         <nav className="grid gap-0.5" aria-label={t("nav.data")}>
-          <p className="px-2 pb-1 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{t("nav.data")}</p>
+          <p className="text-muted-foreground px-2 pb-1 text-[11px] font-medium tracking-wide uppercase">
+            {t("nav.data")}
+          </p>
           {item(`${base}/companies`, t("nav.companies"), Building2)}
           {item(`${base}/contacts`, t("nav.contacts"), Users)}
         </nav>

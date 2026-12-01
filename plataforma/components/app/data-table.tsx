@@ -111,7 +111,7 @@ export function DataTable<T extends { id: string }>({
     <div className="grid gap-3">
       <div className="flex flex-wrap items-center gap-2 px-6">
         <div className="relative w-full max-w-xs">
-          <Search className="pointer-events-none absolute top-2 left-2.5 size-4 text-muted-foreground" />
+          <Search className="text-muted-foreground pointer-events-none absolute top-2 left-2.5 size-4" />
           <Input
             value={globalFilter}
             onChange={(e) => setGlobalFilter(e.target.value)}
@@ -127,7 +127,9 @@ export function DataTable<T extends { id: string }>({
               aria-label={f.label}
               className="w-auto min-w-36"
               value={(table.getColumn(f.columnId)?.getFilterValue() as string) ?? ""}
-              onChange={(e) => table.getColumn(f.columnId)?.setFilterValue(e.target.value || undefined)}
+              onChange={(e) =>
+                table.getColumn(f.columnId)?.setFilterValue(e.target.value || undefined)
+              }
             >
               <option value="">{f.label}</option>
               {f.options.map((o) => (
@@ -169,11 +171,32 @@ export function DataTable<T extends { id: string }>({
                 {hg.headers.map((h) => {
                   const sorted = h.column.getIsSorted();
                   return (
-                    <TH key={h.id} className={cn("first:pl-6", h.column.getCanSort() && "cursor-pointer select-none")} aria-sort={sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : undefined}>
+                    <TH
+                      key={h.id}
+                      className={cn(
+                        "first:pl-6",
+                        h.column.getCanSort() && "cursor-pointer select-none",
+                      )}
+                      aria-sort={
+                        sorted === "asc"
+                          ? "ascending"
+                          : sorted === "desc"
+                            ? "descending"
+                            : undefined
+                      }
+                    >
                       {h.isPlaceholder ? null : h.column.getCanSort() ? (
-                        <button type="button" onClick={h.column.getToggleSortingHandler()} className="inline-flex items-center gap-1 hover:text-foreground">
+                        <button
+                          type="button"
+                          onClick={h.column.getToggleSortingHandler()}
+                          className="hover:text-foreground inline-flex items-center gap-1"
+                        >
                           {flexRender(h.column.columnDef.header, h.getContext())}
-                          {sorted === "asc" ? <ArrowUp className="size-3" /> : sorted === "desc" ? <ArrowDown className="size-3" /> : null}
+                          {sorted === "asc" ? (
+                            <ArrowUp className="size-3" />
+                          ) : sorted === "desc" ? (
+                            <ArrowDown className="size-3" />
+                          ) : null}
                         </button>
                       ) : (
                         flexRender(h.column.columnDef.header, h.getContext())
@@ -187,7 +210,10 @@ export function DataTable<T extends { id: string }>({
           <TBody>
             {rows.length === 0 ? (
               <TR>
-                <TD colSpan={table.getVisibleLeafColumns().length} className="h-20 pl-6 text-muted-foreground">
+                <TD
+                  colSpan={table.getVisibleLeafColumns().length}
+                  className="text-muted-foreground h-20 pl-6"
+                >
                   {emptyMessage}
                 </TD>
               </TR>
@@ -195,9 +221,11 @@ export function DataTable<T extends { id: string }>({
               rows.map((row) => (
                 <TR
                   key={row.id}
-                  className={cn(onRowClick && "cursor-pointer hover:bg-surface")}
+                  className={cn(onRowClick && "hover:bg-surface cursor-pointer")}
                   onClick={onRowClick ? () => onRowClick(row.original) : undefined}
-                  onKeyDown={onRowClick ? (e) => e.key === "Enter" && onRowClick(row.original) : undefined}
+                  onKeyDown={
+                    onRowClick ? (e) => e.key === "Enter" && onRowClick(row.original) : undefined
+                  }
                   tabIndex={onRowClick ? 0 : undefined}
                 >
                   {row.getVisibleCells().map((cell) => (
@@ -212,17 +240,27 @@ export function DataTable<T extends { id: string }>({
         </Table>
       </div>
 
-      <div className="flex items-center justify-between px-6 pb-6 text-xs text-muted-foreground tabular">
+      <div className="text-muted-foreground tabular flex items-center justify-between px-6 pb-6 text-xs">
         <span>{t("table.rows", { count: filteredCount })}</span>
         {table.getPageCount() > 1 ? (
           <div className="flex items-center gap-2">
             <span>
               {t("table.page", { page: page.pageIndex + 1, total: table.getPageCount() })}
             </span>
-            <Button variant="outline" size="sm" onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => table.previousPage()}
+              disabled={!table.getCanPreviousPage()}
+            >
               {t("table.previous")}
             </Button>
-            <Button variant="outline" size="sm" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => table.nextPage()}
+              disabled={!table.getCanNextPage()}
+            >
               {t("table.next")}
             </Button>
           </div>

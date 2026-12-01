@@ -6,7 +6,11 @@ export async function generateMetadata() {
   return { title: t("auth.forgot.title") };
 }
 
-export default async function ForgotPasswordPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function ForgotPasswordPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   setRequestLocale((await params).locale);
   return <ForgotPasswordForm />;
 }

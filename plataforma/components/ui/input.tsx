@@ -5,7 +5,7 @@ export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInp
   return (
     <input
       className={cn(
-        "flex h-8 w-full rounded-md border border-input bg-background px-2.5 text-[13px] placeholder:text-muted-foreground/70 disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-destructive",
+        "border-input bg-background placeholder:text-muted-foreground/70 aria-invalid:border-destructive flex h-8 w-full rounded-md border px-2.5 text-[13px] disabled:cursor-not-allowed disabled:opacity-60",
         className,
       )}
       {...props}
@@ -13,11 +13,14 @@ export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInp
   );
 }
 
-export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+export function Textarea({
+  className,
+  ...props
+}: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
     <textarea
       className={cn(
-        "flex min-h-20 w-full rounded-md border border-input bg-background px-2.5 py-2 text-[13px] placeholder:text-muted-foreground/70",
+        "border-input bg-background placeholder:text-muted-foreground/70 flex min-h-20 w-full rounded-md border px-2.5 py-2 text-[13px]",
         className,
       )}
       {...props}
@@ -25,11 +28,14 @@ export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<H
   );
 }
 
-export function NativeSelect({ className, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
+export function NativeSelect({
+  className,
+  ...props
+}: React.SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <select
       className={cn(
-        "flex h-8 w-full rounded-md border border-input bg-background px-2 text-[13px] disabled:opacity-60",
+        "border-input bg-background flex h-8 w-full rounded-md border px-2 text-[13px] disabled:opacity-60",
         className,
       )}
       {...props}
@@ -38,7 +44,7 @@ export function NativeSelect({ className, ...props }: React.SelectHTMLAttributes
 }
 
 export function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
-  return <label className={cn("text-[13px] font-medium text-foreground", className)} {...props} />;
+  return <label className={cn("text-foreground text-[13px] font-medium", className)} {...props} />;
 }
 
 export function Field({
@@ -60,9 +66,9 @@ export function Field({
     <div className={cn("grid gap-1.5", className)}>
       <Label htmlFor={htmlFor}>{label}</Label>
       {children}
-      {hint && !error ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
+      {hint && !error ? <p className="text-muted-foreground text-xs">{hint}</p> : null}
       {error ? (
-        <p className="text-xs text-destructive" role="alert">
+        <p className="text-destructive text-xs" role="alert">
           {error}
         </p>
       ) : null}

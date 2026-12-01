@@ -44,11 +44,16 @@ export default async function BillingPage({
   const supabase = await createClient();
   const { data: rows } = await supabase
     .from("organization_modules")
-    .select("module_key, seats, status, source, trial_ends_at, current_period_end, cancel_at_period_end, unit_amount_cents")
+    .select(
+      "module_key, seats, status, source, trial_ends_at, current_period_end, cancel_at_period_end, unit_amount_cents",
+    )
     .eq("organization_id", ctx.org.id)
     .neq("status", "canceled");
 
-  const modules = (rows ?? []).sort((a, b) => MODULE_KEYS.indexOf(a.module_key as never) - MODULE_KEYS.indexOf(b.module_key as never));
+  const modules = (rows ?? []).sort(
+    (a, b) =>
+      MODULE_KEYS.indexOf(a.module_key as never) - MODULE_KEYS.indexOf(b.module_key as never),
+  );
   const monthly = modules
     .filter((m) => m.source === "stripe")
     .reduce((s, m) => s + (m.unit_amount_cents ?? 0) * m.seats, 0);
@@ -56,16 +61,24 @@ export default async function BillingPage({
     .filter((m) => m.source === "stripe" && m.current_period_end && !m.cancel_at_period_end)
     .map((m) => m.current_period_end!)
     .sort()[0];
-  const money = (cents: number) => format.number(cents / 100, { style: "currency", currency: "EUR" });
-  const date = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium", timeZone: ctx.org.timezone });
+  const money = (cents: number) =>
+    format.number(cents / 100, { style: "currency", currency: "EUR" });
+  const date = (iso: string) =>
+    format.dateTime(new Date(iso), { dateStyle: "medium", timeZone: ctx.org.timezone });
   const notContracted = SELLABLE_MODULES.filter((k) => !e.modules[k].enabled && MODULE_PRICING[k]);
 
   return (
     <>
       <PageHeader title={t("billing.title")} description={t("billing.subtitle")} />
       <div className="grid max-w-4xl gap-4 px-6 pb-10">
-        {checkout === "success" ? <Alert variant="success">{t("billing.checkoutSuccess")}</Alert> : null}
-        {added ? <Alert variant="success">{t("billing.moduleAdded", { module: t(`modules.${added}.name`) })}</Alert> : null}
+        {checkout === "success" ? (
+          <Alert variant="success">{t("billing.checkoutSuccess")}</Alert>
+        ) : null}
+        {added ? (
+          <Alert variant="success">
+            {t("billing.moduleAdded", { module: t(`modules.${added}.name`) })}
+          </Alert>
+        ) : null}
 
         {e.access === "locked" ? (
           <Card className="border-destructive/40">
@@ -74,7 +87,11 @@ export default async function BillingPage({
               <CardDescription>{t("billing.locked.description")}</CardDescription>
             </CardHeader>
             <CardContent>
-              {ctx.canManage ? <PortalButton slug={org} label={t("billing.locked.pay")} /> : <p className="text-[13px] text-muted-foreground">{t("billing.askOwner")}</p>}
+              {ctx.canManage ? (
+                <PortalButton slug={org} label={t("billing.locked.pay")} />
+              ) : (
+                <p className="text-muted-foreground text-[13px]">{t("billing.askOwner")}</p>
+              )}
             </CardContent>
           </Card>
         ) : null}
@@ -88,22 +105,29 @@ export default async function BillingPage({
                 {t("billing.seatsUsage", { used: e.seats.used, limit: e.seats.limit })}
               </CardDescription>
             </div>
-            {ctx.canManage && ctx.org.stripe_customer_id ? <PortalButton slug={org} variant="outline" /> : null}
+            {ctx.canManage && ctx.org.stripe_customer_id ? (
+              <PortalButton slug={org} variant="outline" />
+            ) : null}
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-3">
             <div>
-              <p className="text-xs text-muted-foreground">{t("billing.status")}</p>
+              <p className="text-muted-foreground text-xs">{t("billing.status")}</p>
               <p className="mt-1 text-[14px] font-medium">{t(`billing.access.${e.access}`)}</p>
             </div>
             <div>
-              <p className="text-xs text-muted-foreground">{t("billing.monthly")}</p>
-              <p className="mt-1 text-[14px] font-medium tabular">
-                {money(monthly)} <span className="text-xs font-normal text-muted-foreground">{t("billing.plusVat")}</span>
+              <p className="text-muted-foreground text-xs">{t("billing.monthly")}</p>
+              <p className="tabular mt-1 text-[14px] font-medium">
+                {money(monthly)}{" "}
+                <span className="text-muted-foreground text-xs font-normal">
+                  {t("billing.plusVat")}
+                </span>
               </p>
             </div>
             <div>
-              <p className="text-xs text-muted-foreground">{t("billing.nextCharge")}</p>
-              <p className="mt-1 text-[14px] font-medium tabular">{nextCharge ? date(nextCharge) : "—"}</p>
+              <p className="text-muted-foreground text-xs">{t("billing.nextCharge")}</p>
+              <p className="tabular mt-1 text-[14px] font-medium">
+                {nextCharge ? date(nextCharge) : "—"}
+              </p>
             </div>
           </CardContent>
         </Card>
@@ -114,7 +138,7 @@ export default async function BillingPage({
           </CardHeader>
           {modules.length === 0 ? (
             <CardContent>
-              <p className="text-[13px] text-muted-foreground">{t("billing.noModules")}</p>
+              <p className="text-muted-foreground text-[13px]">{t("billing.noModules")}</p>
             </CardContent>
           ) : (
             <Table>
@@ -132,11 +156,17 @@ export default async function BillingPage({
                   <TR key={m.module_key}>
                     <TD className="font-medium">
                       {t(`modules.${m.module_key}.name`)}
-                      {m.source === "manual" ? <Badge variant="outline" className="ml-2">{t("billing.manual")}</Badge> : null}
+                      {m.source === "manual" ? (
+                        <Badge variant="outline" className="ml-2">
+                          {t("billing.manual")}
+                        </Badge>
+                      ) : null}
                     </TD>
                     <TD className="text-right">{m.seats}</TD>
                     <TD>
-                      <Badge variant={STATUS_VARIANT[m.status]}>{t(`moduleStatus.${m.status}`)}</Badge>
+                      <Badge variant={STATUS_VARIANT[m.status]}>
+                        {t(`moduleStatus.${m.status}`)}
+                      </Badge>
                     </TD>
                     <TD className="text-muted-foreground">
                       {m.status === "trialing" && m.trial_ends_at
@@ -148,7 +178,9 @@ export default async function BillingPage({
                             : "—"}
                     </TD>
                     <TD className="text-right">
-                      {m.source === "stripe" && m.unit_amount_cents !== null ? money(m.unit_amount_cents * m.seats) : "—"}
+                      {m.source === "stripe" && m.unit_amount_cents !== null
+                        ? money(m.unit_amount_cents * m.seats)
+                        : "—"}
                     </TD>
                   </TR>
                 ))}
@@ -169,7 +201,10 @@ export default async function BillingPage({
                     <p className="font-medium">{t(`modules.${k}.name`)}</p>
                     <p className="text-muted-foreground">{t(`modules.${k}.description`)}</p>
                   </div>
-                  <Link href={`/${org}/activate/${k}`} className={buttonVariants({ variant: "outline", size: "sm" })}>
+                  <Link
+                    href={`/${org}/activate/${k}`}
+                    className={buttonVariants({ variant: "outline", size: "sm" })}
+                  >
                     {t("billing.activate")}
                   </Link>
                 </div>
@@ -177,7 +212,7 @@ export default async function BillingPage({
             </CardContent>
           </Card>
         ) : null}
-        <p className="text-xs text-muted-foreground">{t("billing.invoicesNote")}</p>
+        <p className="text-muted-foreground text-xs">{t("billing.invoicesNote")}</p>
       </div>
     </>
   );

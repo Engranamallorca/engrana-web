@@ -36,7 +36,10 @@ export default async function CompaniesPage({
         companies={companies}
         contacts={contacts}
         members={Object.fromEntries(members.map((m) => [m.user_id, m.name]))}
-        perms={{ canWrite, canDelete: canWrite && ["owner", "admin", "manager"].includes(ctx.role ?? "") }}
+        perms={{
+          canWrite,
+          canDelete: canWrite && ["owner", "admin", "manager"].includes(ctx.role ?? ""),
+        }}
         defaultCountry={ctx.org.country}
         initialOpenId={open}
       />

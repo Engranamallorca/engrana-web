@@ -9,7 +9,9 @@ export async function loadCompanies(orgId: string): Promise<CompanyRow[]> {
   const supabase = await createClient();
   const { data } = await supabase
     .from("companies")
-    .select("id, name, tax_id, website, domain, region, country, sector, phone, email, source, consent_basis, owner_user_id, created_at")
+    .select(
+      "id, name, tax_id, website, domain, region, country, sector, phone, email, source, consent_basis, owner_user_id, created_at",
+    )
     .eq("organization_id", orgId)
     .order("name")
     .limit(LIMIT);
@@ -20,11 +22,16 @@ export async function loadContacts(orgId: string): Promise<ContactRow[]> {
   const supabase = await createClient();
   const { data } = await supabase
     .from("contacts")
-    .select("id, name, company_id, email, phone, role, source, consent_basis, unsubscribed_at, created_at, companies(name)")
+    .select(
+      "id, name, company_id, email, phone, role, source, consent_basis, unsubscribed_at, created_at, companies(name)",
+    )
     .eq("organization_id", orgId)
     .order("name")
     .limit(LIMIT);
-  return (data ?? []).map(({ companies, ...c }) => ({ ...c, company_name: companies?.name ?? null }));
+  return (data ?? []).map(({ companies, ...c }) => ({
+    ...c,
+    company_name: companies?.name ?? null,
+  }));
 }
 
 export async function loadMembers(orgId: string) {

@@ -1,5 +1,10 @@
 /** Catálogo de módulos (espejo de la tabla public.modules). */
-export const MODULE_KEYS = ["captacion_reactivacion", "pipeline", "correos_ia", "informes"] as const;
+export const MODULE_KEYS = [
+  "captacion_reactivacion",
+  "pipeline",
+  "correos_ia",
+  "informes",
+] as const;
 export type ModuleKey = (typeof MODULE_KEYS)[number];
 
 /** Módulos que ya se pueden contratar. */

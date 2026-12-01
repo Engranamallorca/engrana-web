@@ -12,7 +12,11 @@ import { slugify } from "@/lib/slug";
 import { sendTransactionalEmail } from "@/lib/mail";
 import { env } from "@/lib/env";
 
-const countrySchema = z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/);
+const countrySchema = z
+  .string()
+  .trim()
+  .toUpperCase()
+  .regex(/^[A-Z]{2}$/);
 const timezoneSchema = z.string().refine((tz) => {
   try {
     new Intl.DateTimeFormat("en", { timeZone: tz });
@@ -44,7 +48,8 @@ export async function createOrganization(_: unknown, formData: FormData): Promis
     const supabase = await createClient();
     const base = slugify(input.name);
     for (let attempt = 0; attempt < 5; attempt++) {
-      const candidate = attempt === 0 ? base : `${base.slice(0, 40)}-${Math.random().toString(36).slice(2, 6)}`;
+      const candidate =
+        attempt === 0 ? base : `${base.slice(0, 40)}-${Math.random().toString(36).slice(2, 6)}`;
       const { data, error } = await supabase.rpc("create_organization", {
         p_name: input.name,
         p_slug: candidate,
@@ -67,7 +72,11 @@ export async function createOrganization(_: unknown, formData: FormData): Promis
   return result;
 }
 
-export async function updateOrganization(slug: string, _: unknown, formData: FormData): Promise<ActionResult> {
+export async function updateOrganization(
+  slug: string,
+  _: unknown,
+  formData: FormData,
+): Promise<ActionResult> {
   return runAction(async () => {
     const ctx = await requireWritableOrg(slug, ["owner", "admin"]);
     const input = z
@@ -94,7 +103,11 @@ export async function updateOrganization(slug: string, _: unknown, formData: For
 
 const roleSchema = z.enum(["admin", "sales", "manager"]);
 
-export async function inviteMember(slug: string, _: unknown, formData: FormData): Promise<ActionResult> {
+export async function inviteMember(
+  slug: string,
+  _: unknown,
+  formData: FormData,
+): Promise<ActionResult> {
   return runAction(async () => {
     const ctx = await requireWritableOrg(slug, ["owner", "admin"]);
     const input = z
@@ -115,7 +128,12 @@ export async function inviteMember(slug: string, _: unknown, formData: FormData)
 
     const { data: inv, error } = await supabase
       .from("invitations")
-      .insert({ organization_id: ctx.org.id, email: input.email, role: input.role, invited_by: ctx.userId })
+      .insert({
+        organization_id: ctx.org.id,
+        email: input.email,
+        role: input.role,
+        invited_by: ctx.userId,
+      })
       .select("token")
       .single();
     dbError(error);
@@ -137,13 +155,21 @@ export async function revokeInvitation(slug: string, invitationId: string): Prom
   return runAction(async () => {
     const ctx = await requireWritableOrg(slug, ["owner", "admin"]);
     const supabase = await createClient();
-    const { error } = await supabase.from("invitations").delete().eq("id", invitationId).eq("organization_id", ctx.org.id);
+    const { error } = await supabase
+      .from("invitations")
+      .delete()
+      .eq("id", invitationId)
+      .eq("organization_id", ctx.org.id);
     dbError(error);
     revalidatePath(`/[locale]/${slug}/settings/members`, "page");
   });
 }
 
-export async function changeMemberRole(slug: string, membershipId: string, role: string): Promise<ActionResult> {
+export async function changeMemberRole(
+  slug: string,
+  membershipId: string,
+  role: string,
+): Promise<ActionResult> {
   return runAction(async () => {
     const ctx = await requireWritableOrg(slug, ["owner", "admin"]);
     const parsed = z.enum(["owner", "admin", "sales", "manager"]).parse(role);

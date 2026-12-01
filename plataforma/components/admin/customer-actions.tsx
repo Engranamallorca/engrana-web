@@ -21,7 +21,10 @@ function useRun() {
   const toast = useToast();
   return async (p: Promise<{ ok: true } | { ok: false; error: string }>) => {
     const r = await p;
-    toast(r.ok ? t("common.done") : t.has(r.error) ? t(r.error) : t("errors.unexpected"), r.ok ? "success" : "error");
+    toast(
+      r.ok ? t("common.done") : t.has(r.error) ? t(r.error) : t("errors.unexpected"),
+      r.ok ? "success" : "error",
+    );
   };
 }
 
@@ -50,8 +53,16 @@ export function ModuleRowActions({
     <div className="flex flex-wrap justify-end gap-1.5">
       {!stripeManaged ? (
         <ConfirmDialog
-          trigger={<Button size="sm" variant={enabled ? "outline" : "default"}>{enabled ? t("admin.actions.deactivate") : t("admin.actions.activate")}</Button>}
-          title={enabled ? t("admin.actions.deactivateTitle", { module: moduleName }) : t("admin.actions.activateTitle", { module: moduleName })}
+          trigger={
+            <Button size="sm" variant={enabled ? "outline" : "default"}>
+              {enabled ? t("admin.actions.deactivate") : t("admin.actions.activate")}
+            </Button>
+          }
+          title={
+            enabled
+              ? t("admin.actions.deactivateTitle", { module: moduleName })
+              : t("admin.actions.activateTitle", { module: moduleName })
+          }
           description={t("admin.actions.manualNote")}
           confirmLabel={t("common.confirm")}
           cancelLabel={t("common.cancel")}
@@ -60,14 +71,25 @@ export function ModuleRowActions({
         >
           {!enabled ? (
             <Field label={t("billing.seats")} htmlFor={`act-${moduleKey}`}>
-              <Input id={`act-${moduleKey}`} type="number" min={1} value={newSeats} onChange={(e) => setNewSeats(Number(e.target.value) || 1)} className="w-28" />
+              <Input
+                id={`act-${moduleKey}`}
+                type="number"
+                min={1}
+                value={newSeats}
+                onChange={(e) => setNewSeats(Number(e.target.value) || 1)}
+                className="w-28"
+              />
             </Field>
           ) : null}
         </ConfirmDialog>
       ) : null}
       {!stripeManaged ? (
         <ConfirmDialog
-          trigger={<Button size="sm" variant="outline">{t("admin.actions.trial")}</Button>}
+          trigger={
+            <Button size="sm" variant="outline">
+              {t("admin.actions.trial")}
+            </Button>
+          }
           title={t("admin.actions.trialTitle", { module: moduleName })}
           confirmLabel={t("common.confirm")}
           cancelLabel={t("common.cancel")}
@@ -75,17 +97,34 @@ export function ModuleRowActions({
         >
           <div className="grid grid-cols-2 gap-3">
             <Field label={t("admin.actions.days")} htmlFor={`trial-${moduleKey}`}>
-              <Input id={`trial-${moduleKey}`} type="number" min={1} max={365} value={trialDays} onChange={(e) => setTrialDays(Number(e.target.value) || 1)} />
+              <Input
+                id={`trial-${moduleKey}`}
+                type="number"
+                min={1}
+                max={365}
+                value={trialDays}
+                onChange={(e) => setTrialDays(Number(e.target.value) || 1)}
+              />
             </Field>
             <Field label={t("billing.seats")} htmlFor={`trial-seats-${moduleKey}`}>
-              <Input id={`trial-seats-${moduleKey}`} type="number" min={1} value={newSeats} onChange={(e) => setNewSeats(Number(e.target.value) || 1)} />
+              <Input
+                id={`trial-seats-${moduleKey}`}
+                type="number"
+                min={1}
+                value={newSeats}
+                onChange={(e) => setNewSeats(Number(e.target.value) || 1)}
+              />
             </Field>
           </div>
         </ConfirmDialog>
       ) : null}
       {enabled ? (
         <ConfirmDialog
-          trigger={<Button size="sm" variant="outline">{t("admin.actions.seats")}</Button>}
+          trigger={
+            <Button size="sm" variant="outline">
+              {t("admin.actions.seats")}
+            </Button>
+          }
           title={t("admin.actions.seatsTitle", { module: moduleName })}
           description={source === "stripe" ? t("admin.actions.seatsStripeNote") : undefined}
           confirmLabel={t("common.confirm")}
@@ -93,7 +132,14 @@ export function ModuleRowActions({
           onConfirm={() => run(adminChangeSeats(orgId, moduleKey, newSeats))}
         >
           <Field label={t("billing.seats")} htmlFor={`seats-${moduleKey}`}>
-            <Input id={`seats-${moduleKey}`} type="number" min={1} value={newSeats} onChange={(e) => setNewSeats(Number(e.target.value) || 1)} className="w-28" />
+            <Input
+              id={`seats-${moduleKey}`}
+              type="number"
+              min={1}
+              value={newSeats}
+              onChange={(e) => setNewSeats(Number(e.target.value) || 1)}
+              className="w-28"
+            />
           </Field>
         </ConfirmDialog>
       ) : null}
@@ -132,7 +178,12 @@ export function CustomerHeaderActions({
         onConfirm={() => enterSupportMode(orgId)}
       />
       {stripeUrl ? (
-        <a href={stripeUrl} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center rounded-md border border-input px-3 text-[13px] font-medium hover:bg-muted">
+        <a
+          href={stripeUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="border-input hover:bg-muted inline-flex h-8 items-center rounded-md border px-3 text-[13px] font-medium"
+        >
           {t("admin.actions.openStripe")}
         </a>
       ) : null}
@@ -145,17 +196,30 @@ export function CustomerHeaderActions({
           onConfirm={() => run(adminApplyCoupon(orgId, coupon))}
         >
           <Field label={t("admin.actions.couponId")} htmlFor="coupon">
-            <Input id="coupon" value={coupon} onChange={(e) => setCoupon(e.target.value)} placeholder="SUMMER25" />
+            <Input
+              id="coupon"
+              value={coupon}
+              onChange={(e) => setCoupon(e.target.value)}
+              placeholder="SUMMER25"
+            />
           </Field>
         </ConfirmDialog>
       ) : null}
       <ConfirmDialog
         trigger={
-          <Button variant={locked ? "default" : "outline"} className={locked ? "" : "text-destructive"}>
-            {locked ? <LockOpen /> : <Lock />} {locked ? t("admin.actions.unlock") : t("admin.actions.lock")}
+          <Button
+            variant={locked ? "default" : "outline"}
+            className={locked ? "" : "text-destructive"}
+          >
+            {locked ? <LockOpen /> : <Lock />}{" "}
+            {locked ? t("admin.actions.unlock") : t("admin.actions.lock")}
           </Button>
         }
-        title={locked ? t("admin.actions.unlockTitle", { org: orgName }) : t("admin.actions.lockTitle", { org: orgName })}
+        title={
+          locked
+            ? t("admin.actions.unlockTitle", { org: orgName })
+            : t("admin.actions.lockTitle", { org: orgName })
+        }
         description={locked ? t("admin.actions.unlockNote") : t("admin.actions.lockNote")}
         confirmLabel={t("common.confirm")}
         cancelLabel={t("common.cancel")}
@@ -165,4 +229,3 @@ export function CustomerHeaderActions({
     </div>
   );
 }
-

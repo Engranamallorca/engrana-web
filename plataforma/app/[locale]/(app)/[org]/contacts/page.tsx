@@ -34,7 +34,10 @@ export default async function ContactsPage({
         slug={org}
         contacts={contacts}
         companies={companies.map((c) => ({ id: c.id, name: c.name }))}
-        perms={{ canWrite, canDelete: canWrite && ["owner", "admin", "manager"].includes(ctx.role ?? "") }}
+        perms={{
+          canWrite,
+          canDelete: canWrite && ["owner", "admin", "manager"].includes(ctx.role ?? ""),
+        }}
         initialOpenId={open}
       />
     </>

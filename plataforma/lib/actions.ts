@@ -37,7 +37,8 @@ export function dbError(error: { message: string; code?: string } | null): never
   if (m.includes("slug_reserved")) throw new ActionError("errors.slugReserved");
   if (m.includes("invitation_expired")) throw new ActionError("errors.invitationExpired");
   if (m.includes("invitation_used")) throw new ActionError("errors.invitationUsed");
-  if (m.includes("invitation_email_mismatch")) throw new ActionError("errors.invitationEmailMismatch");
+  if (m.includes("invitation_email_mismatch"))
+    throw new ActionError("errors.invitationEmailMismatch");
   if (m.includes("invitation_not_found")) throw new ActionError("errors.invitationNotFound");
   if (error.code === "23505") {
     if (m.includes("slug")) throw new ActionError("errors.slugTaken");
@@ -47,6 +48,7 @@ export function dbError(error: { message: string; code?: string } | null): never
     if (m.includes("phone")) throw new ActionError("errors.duplicatePhone");
     throw new ActionError("errors.duplicate");
   }
-  if (error.code === "42501" || m.includes("row-level security")) throw new ActionError("errors.forbidden");
+  if (error.code === "42501" || m.includes("row-level security"))
+    throw new ActionError("errors.forbidden");
   throw new Error(m);
 }

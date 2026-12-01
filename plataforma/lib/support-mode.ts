@@ -25,7 +25,10 @@ export function encodeSupportToken(p: SupportPayload): string {
   return `${data}.${sign(data)}`;
 }
 
-export function decodeSupportToken(token: string | undefined, now = Date.now()): SupportPayload | null {
+export function decodeSupportToken(
+  token: string | undefined,
+  now = Date.now(),
+): SupportPayload | null {
   if (!token) return null;
   const [data, sig] = token.split(".");
   if (!data || !sig) return null;
@@ -42,13 +45,17 @@ export function decodeSupportToken(token: string | undefined, now = Date.now()):
 
 export async function startSupportSession(orgId: string, userId: string) {
   const store = await cookies();
-  store.set(SUPPORT_COOKIE, encodeSupportToken({ orgId, userId, exp: Math.floor(Date.now() / 1000) + TTL_SECONDS }), {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: TTL_SECONDS,
-  });
+  store.set(
+    SUPPORT_COOKIE,
+    encodeSupportToken({ orgId, userId, exp: Math.floor(Date.now() / 1000) + TTL_SECONDS }),
+    {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: TTL_SECONDS,
+    },
+  );
 }
 
 export async function endSupportSession() {

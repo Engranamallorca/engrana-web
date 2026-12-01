@@ -12,7 +12,11 @@ export async function generateMetadata() {
   return { title: t("settings.members") };
 }
 
-export default async function MembersPage({ params }: { params: Promise<{ locale: string; org: string }> }) {
+export default async function MembersPage({
+  params,
+}: {
+  params: Promise<{ locale: string; org: string }>;
+}) {
   const { locale, org } = await params;
   setRequestLocale(locale);
   const ctx = await requireUsableOrg(org);
@@ -37,14 +41,22 @@ export default async function MembersPage({ params }: { params: Promise<{ locale
         <Card>
           <CardHeader>
             <CardTitle>{t("settings.members")}</CardTitle>
-            <CardDescription className="tabular">{t("billing.seatsUsage", { used: seats.used, limit: seats.limit })}</CardDescription>
+            <CardDescription className="tabular">
+              {t("billing.seatsUsage", { used: seats.used, limit: seats.limit })}
+            </CardDescription>
           </CardHeader>
           {ctx.canManage ? (
             <CardContent className="border-b">
               <InviteForm slug={org} seats={seats} canManage={ctx.canManage} />
             </CardContent>
           ) : null}
-          <MembersTable slug={org} members={members} currentUserId={ctx.userId} canManage={ctx.canManage} isOwner={ctx.role === "owner"} />
+          <MembersTable
+            slug={org}
+            members={members}
+            currentUserId={ctx.userId}
+            canManage={ctx.canManage}
+            isOwner={ctx.role === "owner"}
+          />
         </Card>
         {ctx.canManage && (invitations?.length ?? 0) > 0 ? (
           <Card>

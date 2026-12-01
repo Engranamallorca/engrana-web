@@ -17,11 +17,22 @@ import type { ActionResult } from "@/lib/actions";
 
 const ROLES = ["owner", "admin", "manager", "sales"] as const;
 
-export function InviteForm({ slug, seats, canManage }: { slug: string; seats: { used: number; limit: number; available: number }; canManage: boolean }) {
+export function InviteForm({
+  slug,
+  seats,
+  canManage,
+}: {
+  slug: string;
+  seats: { used: number; limit: number; available: number };
+  canManage: boolean;
+}) {
   const t = useTranslations();
   const toast = useToast();
   const formRef = useRef<HTMLFormElement>(null);
-  const [state, action, pending] = useActionState<ActionResult | null, FormData>(inviteMember.bind(null, slug), null);
+  const [state, action, pending] = useActionState<ActionResult | null, FormData>(
+    inviteMember.bind(null, slug),
+    null,
+  );
   useEffect(() => {
     if (state?.ok) {
       toast(t("members.invited"), "success");
@@ -34,7 +45,10 @@ export function InviteForm({ slug, seats, canManage }: { slug: string; seats: { 
       <Alert variant="warning" className="items-center">
         <span className="flex-1">{t("members.noSeats", { limit: seats.limit })}</span>
         {canManage ? (
-          <Link href={`/${slug}/billing`} className={buttonVariants({ size: "sm", variant: "outline" })}>
+          <Link
+            href={`/${slug}/billing`}
+            className={buttonVariants({ size: "sm", variant: "outline" })}
+          >
             {t("members.addSeats")}
           </Link>
         ) : null}
@@ -43,7 +57,11 @@ export function InviteForm({ slug, seats, canManage }: { slug: string; seats: { 
   }
 
   return (
-    <form ref={formRef} action={action} className="grid gap-3 sm:grid-cols-[1fr_10rem_auto] sm:items-end">
+    <form
+      ref={formRef}
+      action={action}
+      className="grid gap-3 sm:grid-cols-[1fr_10rem_auto] sm:items-end"
+    >
       <Field label={t("fields.email")} htmlFor="inv-email">
         <Input id="inv-email" name="email" type="email" required />
       </Field>
@@ -61,9 +79,14 @@ export function InviteForm({ slug, seats, canManage }: { slug: string; seats: { 
       </Button>
       {state && !state.ok ? (
         <div className="sm:col-span-3">
-          <FormError error={state.error === "errors.validation" ? "validation.email" : state.error} />
+          <FormError
+            error={state.error === "errors.validation" ? "validation.email" : state.error}
+          />
           {state.error === "errors.seatLimit" && canManage ? (
-            <Link href={`/${slug}/billing`} className="mt-2 inline-block text-[13px] text-primary hover:underline">
+            <Link
+              href={`/${slug}/billing`}
+              className="text-primary mt-2 inline-block text-[13px] hover:underline"
+            >
               {t("members.addSeats")}
             </Link>
           ) : null}
@@ -81,7 +104,14 @@ export function MembersTable({
   isOwner,
 }: {
   slug: string;
-  members: Array<{ id: string; user_id: string; name: string; email: string; role: string; created_at: string }>;
+  members: Array<{
+    id: string;
+    user_id: string;
+    name: string;
+    email: string;
+    role: string;
+    created_at: string;
+  }>;
   currentUserId: string;
   canManage: boolean;
   isOwner: boolean;
@@ -105,7 +135,10 @@ export function MembersTable({
         {members.map((m) => (
           <TR key={m.id}>
             <TD className="pl-4 font-medium">
-              {m.name || "—"} {m.user_id === currentUserId ? <Badge variant="outline">{t("members.you")}</Badge> : null}
+              {m.name || "—"}{" "}
+              {m.user_id === currentUserId ? (
+                <Badge variant="outline">{t("members.you")}</Badge>
+              ) : null}
             </TD>
             <TD className="text-muted-foreground">{m.email}</TD>
             <TD>
@@ -132,7 +165,9 @@ export function MembersTable({
                 t(`roles.${m.role}`)
               )}
             </TD>
-            <TD className="text-muted-foreground tabular">{format.dateTime(new Date(m.created_at), "short")}</TD>
+            <TD className="text-muted-foreground tabular">
+              {format.dateTime(new Date(m.created_at), "short")}
+            </TD>
             <TD className="text-right">
               {canManage && m.user_id !== currentUserId ? (
                 <ConfirmDialog
@@ -188,7 +223,11 @@ export function InvitationsTable({
               <TD className="pl-4">{i.email}</TD>
               <TD>{t(`roles.${i.role}`)}</TD>
               <TD className="tabular">
-                {expired ? <Badge variant="destructive">{t("members.expired")}</Badge> : format.dateTime(new Date(i.expires_at), "short")}
+                {expired ? (
+                  <Badge variant="destructive">{t("members.expired")}</Badge>
+                ) : (
+                  format.dateTime(new Date(i.expires_at), "short")
+                )}
               </TD>
               <TD className="text-right">
                 <Button

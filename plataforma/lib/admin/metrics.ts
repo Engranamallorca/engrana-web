@@ -5,7 +5,12 @@
  * canceladas. Las altas manuales y las pruebas no cuentan.
  */
 import { MODULE_KEYS, type ModuleKey } from "@/config/modules";
-import { accessLevel, isModuleRowEnabled, type OrgBillingState, type OrgModuleRow } from "@/lib/entitlements-core";
+import {
+  accessLevel,
+  isModuleRowEnabled,
+  type OrgBillingState,
+  type OrgModuleRow,
+} from "@/lib/entitlements-core";
 
 export interface MetricsOrg extends OrgBillingState {
   id: string;
@@ -37,10 +42,18 @@ export interface AdminMetrics {
 
 export function isRevenueRow(m: MetricsModule, org: MetricsOrg | undefined): boolean {
   if (!org || org.status === "canceled") return false;
-  return m.source === "stripe" && (m.status === "active" || m.status === "past_due" || m.status === "locked") && (m.unit_amount_cents ?? 0) > 0;
+  return (
+    m.source === "stripe" &&
+    (m.status === "active" || m.status === "past_due" || m.status === "locked") &&
+    (m.unit_amount_cents ?? 0) > 0
+  );
 }
 
-export function monthlyFeeCents(orgId: string, modules: MetricsModule[], org: MetricsOrg | undefined): number {
+export function monthlyFeeCents(
+  orgId: string,
+  modules: MetricsModule[],
+  org: MetricsOrg | undefined,
+): number {
   return modules
     .filter((m) => m.organization_id === orgId && isRevenueRow(m, org))
     .reduce((s, m) => s + (m.unit_amount_cents ?? 0) * m.seats, 0);
@@ -56,8 +69,14 @@ export function computeAdminMetrics(input: {
   const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
   const byId = new Map(input.orgs.map((o) => [o.id, o]));
 
-  const revenueByModule = Object.fromEntries(MODULE_KEYS.map((k) => [k, 0])) as Record<ModuleKey, number>;
-  const seatsByModule = Object.fromEntries(MODULE_KEYS.map((k) => [k, 0])) as Record<ModuleKey, number>;
+  const revenueByModule = Object.fromEntries(MODULE_KEYS.map((k) => [k, 0])) as Record<
+    ModuleKey,
+    number
+  >;
+  const seatsByModule = Object.fromEntries(MODULE_KEYS.map((k) => [k, 0])) as Record<
+    ModuleKey,
+    number
+  >;
   let mrr = 0;
   for (const m of input.modules) {
     const org = byId.get(m.organization_id);
@@ -80,11 +99,16 @@ export function computeAdminMetrics(input: {
     if (level === "grace") grace++;
     else if (level === "locked") locked++;
     else if (level === "canceled") canceled++;
-    else if (input.modules.some((m) => m.organization_id === org.id && isModuleRowEnabled(m, org, now))) active++;
+    else if (
+      input.modules.some((m) => m.organization_id === org.id && isModuleRowEnabled(m, org, now))
+    )
+      active++;
   }
 
   const thisMonth = (e: MetricsEvent) => new Date(e.created_at) >= monthStart;
-  const newOrgs = new Set(input.events.filter((e) => e.type === "new_sale" && thisMonth(e)).map((e) => e.organization_id));
+  const newOrgs = new Set(
+    input.events.filter((e) => e.type === "new_sale" && thisMonth(e)).map((e) => e.organization_id),
+  );
   const churned = new Set(
     input.events
       .filter((e) => e.type === "canceled" && thisMonth(e))

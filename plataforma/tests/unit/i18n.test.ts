@@ -15,7 +15,9 @@ import { CONSENT_BASES } from "@/lib/schemas/crm";
 type Tree = { [k: string]: string | Tree };
 
 function flatten(tree: Tree, prefix = ""): string[] {
-  return Object.entries(tree).flatMap(([k, v]) => (typeof v === "string" ? [`${prefix}${k}`] : flatten(v, `${prefix}${k}.`)));
+  return Object.entries(tree).flatMap(([k, v]) =>
+    typeof v === "string" ? [`${prefix}${k}`] : flatten(v, `${prefix}${k}.`),
+  );
 }
 
 function walk(dir: string): string[] {
@@ -26,7 +28,9 @@ function walk(dir: string): string[] {
 }
 
 const root = path.resolve(__dirname, "../..");
-const sources = ["app", "components", "lib"].flatMap((d) => walk(path.join(root, d))).map((f) => readFileSync(f, "utf8"));
+const sources = ["app", "components", "lib"]
+  .flatMap((d) => walk(path.join(root, d)))
+  .map((f) => readFileSync(f, "utf8"));
 
 const used = new Set<string>();
 for (const src of sources) {
@@ -35,7 +39,11 @@ for (const src of sources) {
   for (const m of src.matchAll(/"(errors\.[a-zA-Z]+)"/g)) used.add(m[1]!);
 }
 const dynamic = [
-  ...MODULE_KEYS.flatMap((k) => [`modules.${k}.name`, `modules.${k}.description`, `modules.${k}.longDescription`]),
+  ...MODULE_KEYS.flatMap((k) => [
+    `modules.${k}.name`,
+    `modules.${k}.description`,
+    `modules.${k}.longDescription`,
+  ]),
   ...SELLABLE_MODULES.flatMap((k) => [`modules.${k}.emptyTitle`, `modules.${k}.emptyDescription`]),
   ...["owner", "admin", "manager", "sales"].map((r) => `roles.${r}`),
   ...CONSENT_BASES.map((c) => `consent.${c}`),
@@ -45,7 +53,9 @@ const dynamic = [
   ...["tax_id", "email", "phone", "domain"].map((s) => `import.match.${s}`),
   ...IMPORT_FIELDS.map((f) => `import.fields.${f}`),
   ...["stripe", "manual"].map((s) => `admin.source.${s}`),
-  ...["new_sale", "module_added", "payment_failed", "locked", "reactivated", "canceled"].map((s) => `admin.notifications.types.${s}`),
+  ...["new_sale", "module_added", "payment_failed", "locked", "reactivated", "canceled"].map(
+    (s) => `admin.notifications.types.${s}`,
+  ),
 ];
 
 describe("i18n", () => {

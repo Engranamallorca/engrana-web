@@ -270,7 +270,7 @@
     "module": "Módulo",
     "seats": "Asientos",
     "seatsHint": "Un asiento por cada comercial que usará el módulo.",
-    "seatsUsage": "{used} de {limit} asientos en uso",
+    "seatsUsage": "{used} de {limit, plural, one {# asiento} other {# asientos}} en uso",
     "renewal": "Renovación",
     "plusVat": "+ IVA",
     "monthlyTotal": "Total mensual",
@@ -429,7 +429,7 @@
     "remove": "Quitar de la organización",
     "removeTitle": "¿Quitar a {name}?",
     "removeDescription": "Perderá el acceso a esta organización. Sus registros se conservan.",
-    "noSeats": "Has usado los {limit} asientos contratados.",
+    "noSeats": "{limit, plural, one {Has usado el único asiento contratado.} other {Has usado los # asientos contratados.}}",
     "addSeats": "Ampliar asientos"
   },
   "email": {

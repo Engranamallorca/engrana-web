@@ -28,7 +28,10 @@ function synthetic(type: string, object: unknown): Stripe.Event {
   } as unknown as Stripe.Event;
 }
 
-export async function reconcileWithStripe(deps: BillingDeps, gw: ReconcileGateway): Promise<ReconcileReport> {
+export async function reconcileWithStripe(
+  deps: BillingDeps,
+  gw: ReconcileGateway,
+): Promise<ReconcileReport> {
   const report: ReconcileReport = { checked: 0, changed: [], errors: [] };
   const orgs = await gw.listOrgsWithSubscription();
 

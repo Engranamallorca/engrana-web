@@ -12,14 +12,17 @@ const MODULE_LABELS: Record<string, string> = {
 };
 
 export function formatMoney(cents: number | undefined, currency = "eur"): string {
-  return new Intl.NumberFormat("es-ES", { style: "currency", currency: currency.toUpperCase() }).format(
-    (cents ?? 0) / 100,
-  );
+  return new Intl.NumberFormat("es-ES", {
+    style: "currency",
+    currency: currency.toUpperCase(),
+  }).format((cents ?? 0) / 100);
 }
 
 function formatDate(iso: string | null | undefined): string {
   if (!iso) return "";
-  return new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeZone: "Europe/Madrid" }).format(new Date(iso));
+  return new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeZone: "Europe/Madrid" }).format(
+    new Date(iso),
+  );
 }
 
 function modulesText(p: NotificationPayload): string {
@@ -49,17 +52,26 @@ export function notificationSubject(type: NotificationType, p: NotificationPaylo
   }
 }
 
-export function notificationBody(type: NotificationType, p: NotificationPayload, adminUrl: string): string {
+export function notificationBody(
+  type: NotificationType,
+  p: NotificationPayload,
+  adminUrl: string,
+): string {
   const lines = [notificationSubject(type, p), ""];
   if (type === "payment_failed" && p.grace_until) {
-    lines.push(`Periodo de gracia hasta el ${formatDate(p.grace_until)}. Después, la cuenta se bloqueará automáticamente.`);
+    lines.push(
+      `Periodo de gracia hasta el ${formatDate(p.grace_until)}. Después, la cuenta se bloqueará automáticamente.`,
+    );
   }
   if (type === "locked" && p.grace_until) {
-    lines.push(`La gracia venció el ${formatDate(p.grace_until)}. Los datos se conservan; se reactiva sola al pagar.`);
+    lines.push(
+      `La gracia venció el ${formatDate(p.grace_until)}. Los datos se conservan; se reactiva sola al pagar.`,
+    );
   }
   if (p.modules && p.modules.length > 0) {
     lines.push("Módulos:");
-    for (const m of p.modules) lines.push(`  · ${MODULE_LABELS[m.key] ?? m.key}: ${m.seats} asientos`);
+    for (const m of p.modules)
+      lines.push(`  · ${MODULE_LABELS[m.key] ?? m.key}: ${m.seats} asientos`);
   }
   lines.push("", `Ver en el panel: ${adminUrl}`);
   return lines.join("\n");

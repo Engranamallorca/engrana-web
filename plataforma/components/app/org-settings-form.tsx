@@ -24,7 +24,10 @@ export function OrgSettingsForm({
 }) {
   const t = useTranslations();
   const toast = useToast();
-  const [state, action, pending] = useActionState<ActionResult | null, FormData>(updateOrganization.bind(null, slug), null);
+  const [state, action, pending] = useActionState<ActionResult | null, FormData>(
+    updateOrganization.bind(null, slug),
+    null,
+  );
   const fe = useFieldError();
   const errs = state && !state.ok ? state.fieldErrors : undefined;
   useEffect(() => {
@@ -33,7 +36,9 @@ export function OrgSettingsForm({
 
   return (
     <form action={action} className="grid max-w-lg gap-3">
-      {state && !state.ok && state.error !== "errors.validation" ? <FormError error={state.error} /> : null}
+      {state && !state.ok && state.error !== "errors.validation" ? (
+        <FormError error={state.error} />
+      ) : null}
       <fieldset disabled={disabled} className="grid gap-3">
         <Field label={t("fields.companyName")} htmlFor="o-name" error={fe(errs, "name")}>
           <Input id="o-name" name="name" defaultValue={org.name} required />
@@ -60,7 +65,11 @@ export function OrgSettingsForm({
               ))}
             </NativeSelect>
           </Field>
-          <Field label={t("settings.orgLanguage")} htmlFor="o-locale" hint={t("settings.orgLanguageHint")}>
+          <Field
+            label={t("settings.orgLanguage")}
+            htmlFor="o-locale"
+            hint={t("settings.orgLanguageHint")}
+          >
             <NativeSelect id="o-locale" name="locale" defaultValue={org.locale}>
               <option value="es">Español</option>
               <option value="en">English</option>

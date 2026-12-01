@@ -9,7 +9,10 @@ const ORG_COLUMNS =
 const MODULE_COLUMNS =
   "organization_id, module_key, seats, status, source, trial_ends_at, current_period_end, cancel_at_period_end, stripe_subscription_item_id, stripe_price_id, unit_amount_cents" as const;
 
-function check<T>(res: { data: T; error: { message: string; code?: string } | null }, what: string): T {
+function check<T>(
+  res: { data: T; error: { message: string; code?: string } | null },
+  what: string,
+): T {
   if (res.error) throw new Error(`${what}: ${res.error.message}`);
   return res.data;
 }
@@ -29,12 +32,19 @@ export function createSupabaseBillingRepo(db: AdminClient): BillingRepo {
       await db.from("stripe_events").delete().eq("event_id", eventId);
     },
     async findOrgById(id) {
-      const data = check(await db.from("organizations").select(ORG_COLUMNS).eq("id", id).maybeSingle(), "findOrgById");
+      const data = check(
+        await db.from("organizations").select(ORG_COLUMNS).eq("id", id).maybeSingle(),
+        "findOrgById",
+      );
       return (data as OrgRecord | null) ?? null;
     },
     async findOrgByCustomerId(customerId) {
       const data = check(
-        await db.from("organizations").select(ORG_COLUMNS).eq("stripe_customer_id", customerId).maybeSingle(),
+        await db
+          .from("organizations")
+          .select(ORG_COLUMNS)
+          .eq("stripe_customer_id", customerId)
+          .maybeSingle(),
         "findOrgByCustomerId",
       );
       return (data as OrgRecord | null) ?? null;
@@ -51,7 +61,9 @@ export function createSupabaseBillingRepo(db: AdminClient): BillingRepo {
     },
     async upsertOrgModule(row) {
       check(
-        await db.from("organization_modules").upsert(row, { onConflict: "organization_id,module_key" }),
+        await db
+          .from("organization_modules")
+          .upsert(row, { onConflict: "organization_id,module_key" }),
         "upsertOrgModule",
       );
     },
@@ -59,7 +71,11 @@ export function createSupabaseBillingRepo(db: AdminClient): BillingRepo {
       const data = check(
         await db
           .from("admin_notifications")
-          .insert({ type: n.type, organization_id: n.organization_id, payload: n.payload as NonNullable<Json> })
+          .insert({
+            type: n.type,
+            organization_id: n.organization_id,
+            payload: n.payload as NonNullable<Json>,
+          })
           .select("id")
           .single(),
         "insertNotification",

@@ -13,7 +13,15 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { signOut } from "@/lib/actions/auth";
 
-export function UserMenu({ name, email, isSuperadmin }: { name: string; email: string; isSuperadmin: boolean }) {
+export function UserMenu({
+  name,
+  email,
+  isSuperadmin,
+}: {
+  name: string;
+  email: string;
+  isSuperadmin: boolean;
+}) {
   const t = useTranslations();
   const initials = (name || email)
     .split(/\s+/)
@@ -25,13 +33,13 @@ export function UserMenu({ name, email, isSuperadmin }: { name: string; email: s
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={t("nav.userMenu")}
-        className="grid size-8 place-items-center rounded-full bg-muted text-[12px] font-semibold hover:bg-border"
+        className="bg-muted hover:bg-border grid size-8 place-items-center rounded-full text-[12px] font-semibold"
       >
         {initials}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuLabel className="grid">
-          <span className="truncate text-[13px] text-foreground">{name || email}</span>
+          <span className="text-foreground truncate text-[13px]">{name || email}</span>
           <span className="truncate font-normal">{email}</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />

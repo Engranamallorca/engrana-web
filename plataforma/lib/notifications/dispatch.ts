@@ -39,14 +39,24 @@ export function createNotifier(db: AdminClient): Notifier & { dispatchPending():
     const { data: admins } = await db.from("profiles").select("id").eq("is_superadmin", true);
     const ids = (admins ?? []).map((a) => a.id);
     if (ids.length === 0) return false;
-    const { data: subs } = await db.from("push_subscriptions").select("id, endpoint, p256dh, auth").in("user_id", ids);
+    const { data: subs } = await db
+      .from("push_subscriptions")
+      .select("id, endpoint, p256dh, auth")
+      .in("user_id", ids);
     if (!subs || subs.length === 0) return false;
 
-    const body = JSON.stringify({ title: "Engrana", body: notificationSubject(type, payload), url: adminUrl });
+    const body = JSON.stringify({
+      title: "Engrana",
+      body: notificationSubject(type, payload),
+      url: adminUrl,
+    });
     await Promise.all(
       subs.map(async (s) => {
         try {
-          await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, body);
+          await webpush.sendNotification(
+            { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
+            body,
+          );
         } catch (err) {
           const status = (err as { statusCode?: number }).statusCode;
           if (status === 404 || status === 410) {
@@ -70,8 +80,10 @@ export function createNotifier(db: AdminClient): Notifier & { dispatchPending():
       if (!n) return;
       const payload = n.payload as unknown as NotificationPayload;
       const patch: { emailed_at?: string; pushed_at?: string } = {};
-      if (!n.emailed_at && (await sendEmail(n.type, payload))) patch.emailed_at = new Date().toISOString();
-      if (!n.pushed_at && (await sendPush(n.type, payload))) patch.pushed_at = new Date().toISOString();
+      if (!n.emailed_at && (await sendEmail(n.type, payload)))
+        patch.emailed_at = new Date().toISOString();
+      if (!n.pushed_at && (await sendPush(n.type, payload)))
+        patch.pushed_at = new Date().toISOString();
       if (Object.keys(patch).length > 0) {
         await db.from("admin_notifications").update(patch).eq("id", n.id);
       }

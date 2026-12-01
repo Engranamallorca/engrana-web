@@ -20,7 +20,11 @@ export async function POST(request: NextRequest) {
   const body = await request.text();
   let event: Stripe.Event;
   try {
-    event = getStripe().webhooks.constructEvent(body, signature, requireEnv("STRIPE_WEBHOOK_SECRET"));
+    event = getStripe().webhooks.constructEvent(
+      body,
+      signature,
+      requireEnv("STRIPE_WEBHOOK_SECRET"),
+    );
   } catch {
     return NextResponse.json({ error: "invalid_signature" }, { status: 400 });
   }

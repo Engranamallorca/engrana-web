@@ -13,7 +13,8 @@ import { createPortalUrl, startModulePurchase } from "@/lib/billing/checkout";
 async function billingContext(slug: string) {
   const ctx = await getOrgContext(slug);
   if (ctx.supportMode) throw new ActionError("errors.readOnly");
-  if (ctx.role !== "owner" && ctx.role !== "admin") throw new ActionError("errors.billingForbidden");
+  if (ctx.role !== "owner" && ctx.role !== "admin")
+    throw new ActionError("errors.billingForbidden");
   const user = await getUser();
   return { ctx, email: user?.email ?? null };
 }
@@ -24,13 +25,20 @@ export async function startModuleCheckout(
   seats: number,
 ): Promise<ActionResult<{ url: string | null }>> {
   return runAction(async () => {
-    if (!isModuleKey(moduleKey) || !MODULE_PRICING[moduleKey]) throw new ActionError("errors.moduleNotAvailable");
+    if (!isModuleKey(moduleKey) || !MODULE_PRICING[moduleKey])
+      throw new ActionError("errors.moduleNotAvailable");
     const qty = z.number().int().min(1).max(500).parse(seats);
     const { ctx, email } = await billingContext(slug);
     if (ctx.entitlements.access === "locked") throw new ActionError("errors.payPendingFirst");
     let result;
     try {
-      result = await startModulePurchase({ org: ctx.org, moduleKey, seats: qty, email, locale: await getLocale() });
+      result = await startModulePurchase({
+        org: ctx.org,
+        moduleKey,
+        seats: qty,
+        email,
+        locale: await getLocale(),
+      });
     } catch (err) {
       const type = (err as { type?: string }).type;
       if (type === "StripeCardError") throw new ActionError("errors.paymentFailed");

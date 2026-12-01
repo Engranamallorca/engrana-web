@@ -1,0 +1,10 @@
+# Engrana App (SaaS). Sitio de Netlify SEPARADO de la web pública:
+# en Netlify → Site configuration → Build & deploy → Base directory = "plataforma".
+[build]
+  command = "pnpm build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  PNPM_VERSION = "10.28.0"
+  NEXT_TELEMETRY_DISABLED = "1"

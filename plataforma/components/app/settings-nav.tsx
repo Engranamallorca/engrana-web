@@ -19,7 +19,7 @@ export function SettingsNav({ slug }: { slug: string }) {
           href={i.href}
           aria-current={pathname === i.href ? "page" : undefined}
           className={cn(
-            "-mb-px border-b-2 border-transparent pb-2 text-[13px] text-muted-foreground hover:text-foreground",
+            "text-muted-foreground hover:text-foreground -mb-px border-b-2 border-transparent pb-2 text-[13px]",
             pathname === i.href && "border-primary text-foreground",
           )}
         >

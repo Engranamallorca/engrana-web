@@ -21,13 +21,25 @@ describe("asuntos de los avisos", () => {
   });
 
   it("impago", () => {
-    expect(nbsp(notificationSubject("payment_failed", { organization_name: "Acme", amount_cents: 11700, currency: "eur" }))).toBe(
-      "Impago: Acme · 117,00 €",
-    );
+    expect(
+      nbsp(
+        notificationSubject("payment_failed", {
+          organization_name: "Acme",
+          amount_cents: 11700,
+          currency: "eur",
+        }),
+      ),
+    ).toBe("Impago: Acme · 117,00 €");
   });
 
   it("un asiento en singular", () => {
-    expect(notificationSubject("module_added", { organization_name: "A", modules: [{ key: "pipeline", seats: 1 }], monthly_amount_cents: 3900 })).toContain("1 asiento ·");
+    expect(
+      notificationSubject("module_added", {
+        organization_name: "A",
+        modules: [{ key: "pipeline", seats: 1 }],
+        monthly_amount_cents: 3900,
+      }),
+    ).toContain("1 asiento ·");
   });
 
   it.each(["locked", "reactivated", "canceled"] as const)("%s tiene asunto", (type) => {
@@ -35,7 +47,11 @@ describe("asuntos de los avisos", () => {
   });
 
   it("el cuerpo incluye la fecha de gracia y el enlace", () => {
-    const b = notificationBody("payment_failed", { organization_name: "Acme", amount_cents: 100, grace_until: "2026-12-08T12:00:00Z" }, "https://app/admin");
+    const b = notificationBody(
+      "payment_failed",
+      { organization_name: "Acme", amount_cents: 100, grace_until: "2026-12-08T12:00:00Z" },
+      "https://app/admin",
+    );
     expect(b).toContain("8 de diciembre de 2026");
     expect(b).toContain("https://app/admin");
   });

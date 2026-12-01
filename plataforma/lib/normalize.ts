@@ -25,9 +25,24 @@ export function normalizeDomain(v: string | null | undefined): string | null {
 
 /** Dominios de correo genéricos: no sirven para identificar una empresa. */
 const FREE_EMAIL_DOMAINS = new Set([
-  "gmail.com", "googlemail.com", "hotmail.com", "hotmail.es", "outlook.com", "outlook.es",
-  "live.com", "yahoo.com", "yahoo.es", "icloud.com", "me.com", "aol.com", "gmx.com", "gmx.es",
-  "proton.me", "protonmail.com", "telefonica.net", "movistar.es",
+  "gmail.com",
+  "googlemail.com",
+  "hotmail.com",
+  "hotmail.es",
+  "outlook.com",
+  "outlook.es",
+  "live.com",
+  "yahoo.com",
+  "yahoo.es",
+  "icloud.com",
+  "me.com",
+  "aol.com",
+  "gmx.com",
+  "gmx.es",
+  "proton.me",
+  "protonmail.com",
+  "telefonica.net",
+  "movistar.es",
 ]);
 
 export function companyDomainFromEmail(email: string | null | undefined): string | null {

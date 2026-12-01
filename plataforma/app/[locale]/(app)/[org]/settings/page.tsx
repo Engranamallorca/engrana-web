@@ -13,7 +13,11 @@ export async function generateMetadata() {
   return { title: t("nav.settings") };
 }
 
-export default async function SettingsPage({ params }: { params: Promise<{ locale: string; org: string }> }) {
+export default async function SettingsPage({
+  params,
+}: {
+  params: Promise<{ locale: string; org: string }>;
+}) {
   const { locale, org } = await params;
   setRequestLocale(locale);
   const ctx = await requireUsableOrg(org);
@@ -45,7 +49,10 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
               <CardDescription>{t("settings.export.description")}</CardDescription>
             </CardHeader>
             <CardContent>
-              <a href={`/api/org/${ctx.org.id}/export`} className={buttonVariants({ variant: "outline" })}>
+              <a
+                href={`/api/org/${ctx.org.id}/export`}
+                className={buttonVariants({ variant: "outline" })}
+              >
                 <Download /> {t("settings.export.button")}
               </a>
             </CardContent>

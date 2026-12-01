@@ -49,7 +49,10 @@ export async function searchEntities(slug: string, query: string): Promise<Searc
       type: "contact" as const,
       id: c.id,
       title: c.name,
-      subtitle: [(c.companies as { name: string } | null)?.name, c.email ?? c.phone].filter(Boolean).join(" · ") || null,
+      subtitle:
+        [(c.companies as { name: string } | null)?.name, c.email ?? c.phone]
+          .filter(Boolean)
+          .join(" · ") || null,
     })),
   ];
 }

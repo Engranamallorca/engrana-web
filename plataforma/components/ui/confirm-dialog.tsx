@@ -31,10 +31,14 @@ export function ConfirmDialog({
       <A.Trigger asChild>{trigger}</A.Trigger>
       <A.Portal>
         <A.Overlay className="fixed inset-0 z-50 bg-black/30" />
-        <A.Content className="fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 gap-4 rounded-lg border bg-background p-5 shadow-lg">
+        <A.Content className="bg-background fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 gap-4 rounded-lg border p-5 shadow-lg">
           <div className="grid gap-1">
             <A.Title className="text-[15px] font-semibold">{title}</A.Title>
-            {description ? <A.Description className="text-[13px] text-muted-foreground">{description}</A.Description> : null}
+            {description ? (
+              <A.Description className="text-muted-foreground text-[13px]">
+                {description}
+              </A.Description>
+            ) : null}
           </div>
           {children}
           <div className="flex justify-end gap-2">

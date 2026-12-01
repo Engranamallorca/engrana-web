@@ -19,11 +19,15 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   const user = await requireUser("/account");
   await requireAal("/account");
-  const [t, profile, orgs] = await Promise.all([getTranslations(), getProfile(), getMyOrganizations()]);
+  const [t, profile, orgs] = await Promise.all([
+    getTranslations(),
+    getProfile(),
+    getMyOrganizations(),
+  ]);
 
   return (
-    <div className="min-h-dvh bg-surface">
-      <header className="flex items-center justify-between border-b bg-background px-6 py-3">
+    <div className="bg-surface min-h-dvh">
+      <header className="bg-background flex items-center justify-between border-b px-6 py-3">
         <Brand />
         <form action={signOut}>
           <Button variant="ghost" size="sm" type="submit">
@@ -32,7 +36,10 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         </form>
       </header>
       <main className="mx-auto grid max-w-3xl gap-4 px-4 py-6">
-        <Link href="/" className="inline-flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground">
+        <Link
+          href="/"
+          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-[13px]"
+        >
           <ArrowLeft className="size-4" /> {t("common.back")}
         </Link>
         <h1 className="text-lg font-semibold">{t("account.title")}</h1>
@@ -41,7 +48,11 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
             <CardTitle>{t("account.profile")}</CardTitle>
           </CardHeader>
           <CardContent>
-            <ProfileForm fullName={profile?.full_name ?? ""} locale={profile?.locale ?? locale} email={user.email ?? ""} />
+            <ProfileForm
+              fullName={profile?.full_name ?? ""}
+              locale={profile?.locale ?? locale}
+              email={user.email ?? ""}
+            />
           </CardContent>
         </Card>
         <Card>

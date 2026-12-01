@@ -29,8 +29,8 @@ export default async function AdminSummary({ params }: { params: Promise<{ local
           {stats.map(([label, value]) => (
             <Card key={label}>
               <CardContent className="py-3">
-                <p className="text-xs text-muted-foreground">{label}</p>
-                <p className="mt-1 text-[20px] font-semibold tabular">{value}</p>
+                <p className="text-muted-foreground text-xs">{label}</p>
+                <p className="tabular mt-1 text-[20px] font-semibold">{value}</p>
               </CardContent>
             </Card>
           ))}
@@ -58,7 +58,7 @@ export default async function AdminSummary({ params }: { params: Promise<{ local
             </TBody>
           </Table>
         </Card>
-        <p className="text-xs text-muted-foreground">{t("admin.metrics.note")}</p>
+        <p className="text-muted-foreground text-xs">{t("admin.metrics.note")}</p>
       </div>
     </>
   );

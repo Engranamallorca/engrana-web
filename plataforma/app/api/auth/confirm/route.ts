@@ -17,7 +17,8 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
     if (!error) {
       // En recuperación de contraseña, siempre a la pantalla de nueva contraseña.
-      const target = type === "recovery" && !next.endsWith("/reset-password") ? "/es/reset-password" : next;
+      const target =
+        type === "recovery" && !next.endsWith("/reset-password") ? "/es/reset-password" : next;
       return NextResponse.redirect(new URL(target, url.origin));
     }
   }

@@ -2,7 +2,7 @@ import { Brand } from "@/components/app/brand";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col bg-surface">
+    <div className="bg-surface flex min-h-dvh flex-col">
       <header className="px-6 py-5">
         <Brand />
       </header>

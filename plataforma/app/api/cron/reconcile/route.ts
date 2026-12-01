@@ -32,7 +32,9 @@ export async function POST(request: NextRequest) {
     async listOrgsWithSubscription() {
       const { data } = await db
         .from("organizations")
-        .select("id, name, status, grace_until, canceled_at, stripe_customer_id, stripe_subscription_id")
+        .select(
+          "id, name, status, grace_until, canceled_at, stripe_customer_id, stripe_subscription_id",
+        )
         .not("stripe_subscription_id", "is", null);
       return (data ?? []) as OrgRecord[];
     },
@@ -45,13 +47,17 @@ export async function POST(request: NextRequest) {
       }
     },
     async latestInvoice(sub: Stripe.Subscription) {
-      const id = typeof sub.latest_invoice === "string" ? sub.latest_invoice : sub.latest_invoice?.id;
+      const id =
+        typeof sub.latest_invoice === "string" ? sub.latest_invoice : sub.latest_invoice?.id;
       return id ? stripe.invoices.retrieve(id) : null;
     },
   });
 
   const pendingSent = await deps.notifier.dispatchPending();
 
-  return NextResponse.json({ maintenance: maintenance.data ?? null, reconcile: report, notifications: pendingSent });
+  return NextResponse.json({
+    maintenance: maintenance.data ?? null,
+    reconcile: report,
+    notifications: pendingSent,
+  });
 }
-

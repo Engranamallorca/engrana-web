@@ -37,7 +37,11 @@ export function CommandMenu({ slug }: { slug: string }) {
   function go(hit: SearchHit) {
     setOpen(false);
     setQuery("");
-    router.push(hit.type === "company" ? `/${slug}/companies?open=${hit.id}` : `/${slug}/contacts?open=${hit.id}`);
+    router.push(
+      hit.type === "company"
+        ? `/${slug}/companies?open=${hit.id}`
+        : `/${slug}/contacts?open=${hit.id}`,
+    );
   }
 
   const visible = query.trim().length >= 2 ? hits : [];
@@ -49,20 +53,22 @@ export function CommandMenu({ slug }: { slug: string }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-8 w-full max-w-sm items-center gap-2 rounded-md border bg-surface px-2.5 text-[13px] text-muted-foreground hover:bg-muted"
+        className="bg-surface text-muted-foreground hover:bg-muted flex h-8 w-full max-w-sm items-center gap-2 rounded-md border px-2.5 text-[13px]"
       >
         <Search className="size-4" />
         <span className="flex-1 text-left">{t("search.placeholder")}</span>
-        <kbd className="hidden rounded border bg-background px-1.5 text-[11px] sm:inline">Ctrl K</kbd>
+        <kbd className="bg-background hidden rounded border px-1.5 text-[11px] sm:inline">
+          Ctrl K
+        </kbd>
       </button>
       <D.Root open={open} onOpenChange={setOpen}>
         <D.Portal>
           <D.Overlay className="fixed inset-0 z-50 bg-black/30" />
-          <D.Content className="fixed top-[15%] left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-lg border bg-background shadow-lg">
+          <D.Content className="bg-background fixed top-[15%] left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-lg border shadow-lg">
             <D.Title className="sr-only">{t("search.title")}</D.Title>
             <Command shouldFilter={false} label={t("search.title")}>
               <div className="flex items-center gap-2 border-b px-3">
-                <Search className="size-4 text-muted-foreground" />
+                <Search className="text-muted-foreground size-4" />
                 <Command.Input
                   value={query}
                   onValueChange={setQuery}
@@ -72,20 +78,30 @@ export function CommandMenu({ slug }: { slug: string }) {
               </div>
               <Command.List className="max-h-80 overflow-y-auto p-1">
                 {query.trim().length >= 2 && !pending && visible.length === 0 ? (
-                  <Command.Empty className="px-3 py-6 text-center text-[13px] text-muted-foreground">{t("search.empty")}</Command.Empty>
+                  <Command.Empty className="text-muted-foreground px-3 py-6 text-center text-[13px]">
+                    {t("search.empty")}
+                  </Command.Empty>
                 ) : null}
                 {query.trim().length < 2 ? (
-                  <p className="px-3 py-6 text-center text-[13px] text-muted-foreground">{t("search.hint")}</p>
+                  <p className="text-muted-foreground px-3 py-6 text-center text-[13px]">
+                    {t("search.hint")}
+                  </p>
                 ) : null}
                 {companies.length > 0 ? (
-                  <Command.Group heading={t("nav.companies")} className="px-1 py-1 text-xs text-muted-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1">
+                  <Command.Group
+                    heading={t("nav.companies")}
+                    className="text-muted-foreground px-1 py-1 text-xs [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1"
+                  >
                     {companies.map((h) => (
                       <Item key={h.id} hit={h} onSelect={() => go(h)} icon={<Building2 />} />
                     ))}
                   </Command.Group>
                 ) : null}
                 {contacts.length > 0 ? (
-                  <Command.Group heading={t("nav.contacts")} className="px-1 py-1 text-xs text-muted-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1">
+                  <Command.Group
+                    heading={t("nav.contacts")}
+                    className="text-muted-foreground px-1 py-1 text-xs [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1"
+                  >
                     {contacts.map((h) => (
                       <Item key={h.id} hit={h} onSelect={() => go(h)} icon={<User />} />
                     ))}
@@ -100,16 +116,26 @@ export function CommandMenu({ slug }: { slug: string }) {
   );
 }
 
-function Item({ hit, onSelect, icon }: { hit: SearchHit; onSelect: () => void; icon: React.ReactNode }) {
+function Item({
+  hit,
+  onSelect,
+  icon,
+}: {
+  hit: SearchHit;
+  onSelect: () => void;
+  icon: React.ReactNode;
+}) {
   return (
     <Command.Item
       value={`${hit.type}-${hit.id}`}
       onSelect={onSelect}
-      className="flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-[13px] text-foreground data-[selected=true]:bg-muted [&_svg]:size-4 [&_svg]:text-muted-foreground"
+      className="text-foreground data-[selected=true]:bg-muted [&_svg]:text-muted-foreground flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-[13px] [&_svg]:size-4"
     >
       {icon}
       <span className="truncate">{hit.title}</span>
-      {hit.subtitle ? <span className="ml-auto truncate text-xs text-muted-foreground">{hit.subtitle}</span> : null}
+      {hit.subtitle ? (
+        <span className="text-muted-foreground ml-auto truncate text-xs">{hit.subtitle}</span>
+      ) : null}
     </Command.Item>
   );
 }

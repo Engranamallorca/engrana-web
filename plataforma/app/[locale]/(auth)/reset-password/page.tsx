@@ -7,7 +7,11 @@ export async function generateMetadata() {
   return { title: t("auth.reset.title") };
 }
 
-export default async function ResetPasswordPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function ResetPasswordPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   setRequestLocale((await params).locale);
   await requireUser("/reset-password");
   return <ResetPasswordForm />;

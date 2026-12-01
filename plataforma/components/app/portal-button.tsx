@@ -7,7 +7,15 @@ import { Button, type ButtonProps } from "@/components/ui/button";
 import { FormError } from "@/components/app/form-error";
 import { openCustomerPortal } from "@/lib/actions/billing";
 
-export function PortalButton({ slug, label, variant }: { slug: string; label?: string; variant?: ButtonProps["variant"] }) {
+export function PortalButton({
+  slug,
+  label,
+  variant,
+}: {
+  slug: string;
+  label?: string;
+  variant?: ButtonProps["variant"];
+}) {
   const t = useTranslations();
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();

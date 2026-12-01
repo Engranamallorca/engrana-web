@@ -27,7 +27,8 @@ export default async function ActivateModulePage({
   setRequestLocale(locale);
   if (!isModuleKey(module)) notFound();
   const ctx = await requireUsableOrg(org);
-  if (ctx.entitlements.modules[module].enabled) redirect({ href: `/${org}/${MODULE_ROUTES[module]}`, locale });
+  if (ctx.entitlements.modules[module].enabled)
+    redirect({ href: `/${org}/${MODULE_ROUTES[module]}`, locale });
 
   const t = await getTranslations();
   const format = await getFormatter();
@@ -42,17 +43,22 @@ export default async function ActivateModulePage({
         <Card>
           <CardContent className="grid gap-5 py-5">
             <div className="flex items-start gap-3">
-              <Lock className="mt-0.5 size-4 text-muted-foreground" />
+              <Lock className="text-muted-foreground mt-0.5 size-4" />
               <div className="grid gap-1">
                 <p className="text-[14px] font-medium">{t("activate.notContracted")}</p>
-                <p className="max-w-prose text-[13px] text-muted-foreground">{t(`modules.${module}.longDescription`)}</p>
+                <p className="text-muted-foreground max-w-prose text-[13px]">
+                  {t(`modules.${module}.longDescription`)}
+                </p>
               </div>
             </div>
             {pricing ? (
               <>
-                <p className="text-[13px] tabular">
+                <p className="tabular text-[13px]">
                   <span className="text-[20px] font-semibold">
-                    {format.number(pricing.monthlyPerSeatCents / 100, { style: "currency", currency: "EUR" })}
+                    {format.number(pricing.monthlyPerSeatCents / 100, {
+                      style: "currency",
+                      currency: "EUR",
+                    })}
                   </span>{" "}
                   <span className="text-muted-foreground">{t("activate.perSeatMonth")}</span>
                 </p>

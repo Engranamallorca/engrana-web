@@ -36,8 +36,28 @@ describe("normalización", () => {
 describe("detectColumns", () => {
   it("reconoce cabeceras en español e inglés", () => {
     expect(
-      detectColumns(["Empresa", "CIF", "Teléfono", "Correo", "Web", "Provincia", "Contacto", "Cargo", "Otra"]),
-    ).toEqual(["name", "tax_id", "phone", "email", "website", "region", "contact_name", "contact_role", null]);
+      detectColumns([
+        "Empresa",
+        "CIF",
+        "Teléfono",
+        "Correo",
+        "Web",
+        "Provincia",
+        "Contacto",
+        "Cargo",
+        "Otra",
+      ]),
+    ).toEqual([
+      "name",
+      "tax_id",
+      "phone",
+      "email",
+      "website",
+      "region",
+      "contact_name",
+      "contact_role",
+      null,
+    ]);
     expect(detectColumns(["Company name", "VAT ID", "Phone", "Email"])).toEqual([
       "name",
       "tax_id",
@@ -82,7 +102,11 @@ describe("analyzeImport", () => {
     expect(out[1]).toMatchObject({ status: "exists", field: "tax_id", existingId: "c1" });
     expect(out[2]).toMatchObject({ status: "exists", field: "phone", existingId: "c1" });
     expect(out[3]).toMatchObject({ status: "exists", field: "email", existingId: "c1" });
-    expect(out[4]).toMatchObject({ status: "possible_duplicate", field: "domain", existingName: "Acme SL" });
+    expect(out[4]).toMatchObject({
+      status: "possible_duplicate",
+      field: "domain",
+      existingName: "Acme SL",
+    });
     expect(out[5]).toEqual({ status: "duplicate_in_file", field: "tax_id", firstRow: 0 });
     expect(out[6]).toEqual({ status: "invalid", reason: "missing_name" });
     expect(out[7]).toEqual({ status: "new" });

@@ -10,14 +10,21 @@ export async function generateMetadata() {
 }
 
 /** Módulo Pipeline (fase 1: esqueleto). */
-export default async function PipelinePage({ params }: { params: Promise<{ locale: string; org: string }> }) {
+export default async function PipelinePage({
+  params,
+}: {
+  params: Promise<{ locale: string; org: string }>;
+}) {
   const { locale, org } = await params;
   setRequestLocale(locale);
   await requireModule(org, "pipeline");
   const t = await getTranslations();
   return (
     <>
-      <PageHeader title={t("modules.pipeline.name")} description={t("modules.pipeline.description")} />
+      <PageHeader
+        title={t("modules.pipeline.name")}
+        description={t("modules.pipeline.description")}
+      />
       <EmptyState
         title={t("modules.pipeline.emptyTitle")}
         description={t("modules.pipeline.emptyDescription")}

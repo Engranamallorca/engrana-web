@@ -3,12 +3,7 @@ import type { ModuleKey } from "@/config/modules";
 import type { ModuleSource, ModuleStatus, OrgStatus } from "@/lib/entitlements-core";
 
 export type NotificationType =
-  | "new_sale"
-  | "module_added"
-  | "payment_failed"
-  | "locked"
-  | "reactivated"
-  | "canceled";
+  "new_sale" | "module_added" | "payment_failed" | "locked" | "reactivated" | "canceled";
 
 export interface OrgRecord {
   id: string;
@@ -34,7 +29,9 @@ export interface OrgModuleRecord {
   unit_amount_cents: number | null;
 }
 
-export type OrgPatch = Partial<Omit<OrgRecord, "id" | "name">> & { scheduled_deletion_at?: string | null };
+export type OrgPatch = Partial<Omit<OrgRecord, "id" | "name">> & {
+  scheduled_deletion_at?: string | null;
+};
 
 export interface NotificationPayload {
   organization_name: string;

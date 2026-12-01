@@ -8,12 +8,7 @@
 import type Stripe from "stripe";
 import type { ModuleKey } from "@/config/modules";
 import { isModuleRowEnabled } from "@/lib/entitlements-core";
-import {
-  idOf,
-  subscriptionOrgId,
-  syncSubscription,
-  type SyncResult,
-} from "./subscription-sync";
+import { idOf, subscriptionOrgId, syncSubscription, type SyncResult } from "./subscription-sync";
 import type { BillingDeps, NotificationPayload, NotificationType, OrgRecord } from "./types";
 
 export const HANDLED_EVENTS = [
@@ -30,7 +25,10 @@ export type ProcessResult =
   | { status: "duplicate" }
   | { status: "ignored"; reason: string };
 
-export async function processStripeEvent(event: Stripe.Event, deps: BillingDeps): Promise<ProcessResult> {
+export async function processStripeEvent(
+  event: Stripe.Event,
+  deps: BillingDeps,
+): Promise<ProcessResult> {
   if (!(HANDLED_EVENTS as readonly string[]).includes(event.type)) {
     return { status: "ignored", reason: "unhandled_type" };
   }
@@ -48,7 +46,10 @@ export async function processStripeEvent(event: Stripe.Event, deps: BillingDeps)
 }
 
 /** Aplica un evento sin control de idempotencia (lo usa también la reconciliación). */
-export async function applyStripeEvent(event: Stripe.Event, deps: BillingDeps): Promise<ProcessResult> {
+export async function applyStripeEvent(
+  event: Stripe.Event,
+  deps: BillingDeps,
+): Promise<ProcessResult> {
   return dispatch(event, deps);
 }
 
@@ -166,14 +167,21 @@ async function onSubscriptionChanged(
   kind: "created" | "updated",
   deps: BillingDeps,
 ): Promise<ProcessResult> {
-  const org = await resolveOrg(deps, { orgId: subscriptionOrgId(sub), customerId: idOf(sub.customer) });
+  const org = await resolveOrg(deps, {
+    orgId: subscriptionOrgId(sub),
+    customerId: idOf(sub.customer),
+  });
   if (!org) return { status: "ignored", reason: "organization_not_found" };
 
   const now = deps.now();
   const patch: Parameters<typeof deps.repo.updateOrg>[1] = {};
   const customerId = idOf(sub.customer);
   if (customerId && org.stripe_customer_id !== customerId) patch.stripe_customer_id = customerId;
-  if (sub.status !== "canceled" && sub.status !== "incomplete_expired" && org.stripe_subscription_id !== sub.id) {
+  if (
+    sub.status !== "canceled" &&
+    sub.status !== "incomplete_expired" &&
+    org.stripe_subscription_id !== sub.id
+  ) {
     patch.stripe_subscription_id = sub.id;
   }
   // Una organización dada de baja que vuelve a contratar se reactiva.
@@ -210,8 +218,14 @@ async function onSubscriptionChanged(
   return { status: "processed", organizationId: org.id };
 }
 
-async function onSubscriptionDeleted(sub: Stripe.Subscription, deps: BillingDeps): Promise<ProcessResult> {
-  const org = await resolveOrg(deps, { orgId: subscriptionOrgId(sub), customerId: idOf(sub.customer) });
+async function onSubscriptionDeleted(
+  sub: Stripe.Subscription,
+  deps: BillingDeps,
+): Promise<ProcessResult> {
+  const org = await resolveOrg(deps, {
+    orgId: subscriptionOrgId(sub),
+    customerId: idOf(sub.customer),
+  });
   if (!org) return { status: "ignored", reason: "organization_not_found" };
   const now = deps.now();
 
@@ -242,17 +256,30 @@ async function onSubscriptionDeleted(sub: Stripe.Subscription, deps: BillingDeps
     actor_user_id: null,
     organization_id: org.id,
     action: "billing.subscription_deleted",
-    details: { subscription_id: sub.id, canceled_modules: canceledKeys, organization_canceled: remaining.length === 0 },
+    details: {
+      subscription_id: sub.id,
+      canceled_modules: canceledKeys,
+      organization_canceled: remaining.length === 0,
+    },
   });
   await notify(deps, "canceled", org, {
-    modules: canceledKeys.map((key) => ({ key, seats: modules.find((m) => m.module_key === key)?.seats ?? 0 })),
+    modules: canceledKeys.map((key) => ({
+      key,
+      seats: modules.find((m) => m.module_key === key)?.seats ?? 0,
+    })),
   });
 
   return { status: "processed", organizationId: org.id };
 }
 
-async function onInvoicePaymentFailed(invoice: Stripe.Invoice, deps: BillingDeps): Promise<ProcessResult> {
-  const org = await resolveOrg(deps, { orgId: invoiceOrgId(invoice), customerId: idOf(invoice.customer) });
+async function onInvoicePaymentFailed(
+  invoice: Stripe.Invoice,
+  deps: BillingDeps,
+): Promise<ProcessResult> {
+  const org = await resolveOrg(deps, {
+    orgId: invoiceOrgId(invoice),
+    customerId: idOf(invoice.customer),
+  });
   if (!org) return { status: "ignored", reason: "organization_not_found" };
   const now = deps.now();
 
@@ -285,7 +312,12 @@ async function onInvoicePaymentFailed(invoice: Stripe.Invoice, deps: BillingDeps
       actor_user_id: null,
       organization_id: org.id,
       action: "billing.payment_retry_failed",
-      details: { invoice_id: invoice.id, amount_due: invoice.amount_due, attempt_count: invoice.attempt_count, org_status: org.status },
+      details: {
+        invoice_id: invoice.id,
+        amount_due: invoice.amount_due,
+        attempt_count: invoice.attempt_count,
+        org_status: org.status,
+      },
     });
   }
 
@@ -293,7 +325,10 @@ async function onInvoicePaymentFailed(invoice: Stripe.Invoice, deps: BillingDeps
 }
 
 async function onInvoicePaid(invoice: Stripe.Invoice, deps: BillingDeps): Promise<ProcessResult> {
-  const org = await resolveOrg(deps, { orgId: invoiceOrgId(invoice), customerId: idOf(invoice.customer) });
+  const org = await resolveOrg(deps, {
+    orgId: invoiceOrgId(invoice),
+    customerId: idOf(invoice.customer),
+  });
   if (!org) return { status: "ignored", reason: "organization_not_found" };
 
   if (org.status === "past_due" || org.status === "locked") {
@@ -308,7 +343,11 @@ async function onInvoicePaid(invoice: Stripe.Invoice, deps: BillingDeps): Promis
       actor_user_id: null,
       organization_id: org.id,
       action: "billing.reactivated",
-      details: { invoice_id: invoice.id, amount_paid: invoice.amount_paid, previous_status: org.status },
+      details: {
+        invoice_id: invoice.id,
+        amount_paid: invoice.amount_paid,
+        previous_status: org.status,
+      },
     });
     await notify(deps, "reactivated", org, {
       amount_cents: invoice.amount_paid,

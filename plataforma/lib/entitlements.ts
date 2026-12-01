@@ -10,23 +10,31 @@ export * from "@/lib/entitlements-core";
  * módulos habilitados, asientos y si la cuenta está en gracia o bloqueada.
  * Lee con la sesión del usuario (RLS): si no es miembro ni superadmin, devuelve null.
  */
-export const getEntitlements = cache(async (organizationId: string): Promise<Entitlements | null> => {
-  const supabase = await createClient();
+export const getEntitlements = cache(
+  async (organizationId: string): Promise<Entitlements | null> => {
+    const supabase = await createClient();
 
-  const [{ data: org }, { data: modules }, { data: usage }] = await Promise.all([
-    supabase.from("organizations").select("status, grace_until").eq("id", organizationId).maybeSingle(),
-    supabase
-      .from("organization_modules")
-      .select("module_key, seats, status, source, trial_ends_at, current_period_end, cancel_at_period_end")
-      .eq("organization_id", organizationId),
-    supabase.rpc("get_seat_usage", { org_id: organizationId }).maybeSingle(),
-  ]);
+    const [{ data: org }, { data: modules }, { data: usage }] = await Promise.all([
+      supabase
+        .from("organizations")
+        .select("status, grace_until")
+        .eq("id", organizationId)
+        .maybeSingle(),
+      supabase
+        .from("organization_modules")
+        .select(
+          "module_key, seats, status, source, trial_ends_at, current_period_end, cancel_at_period_end",
+        )
+        .eq("organization_id", organizationId),
+      supabase.rpc("get_seat_usage", { org_id: organizationId }).maybeSingle(),
+    ]);
 
-  if (!org) return null;
+    if (!org) return null;
 
-  return computeEntitlements({
-    org,
-    modules: (modules ?? []) as OrgModuleRow[],
-    seatsUsed: usage?.used ?? 0,
-  });
-});
+    return computeEntitlements({
+      org,
+      modules: (modules ?? []) as OrgModuleRow[],
+      seatsUsed: usage?.used ?? 0,
+    });
+  },
+);

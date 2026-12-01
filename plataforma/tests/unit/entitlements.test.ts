@@ -48,10 +48,25 @@ describe("isModuleRowEnabled", () => {
   const cases: Array<[string, OrgModuleRow, OrgBillingState, boolean]> = [
     ["active en org activa", row({ module_key: "pipeline" }), active, true],
     ["trialing sin fecha", row({ module_key: "pipeline", status: "trialing" }), active, true],
-    ["trialing vigente", row({ module_key: "pipeline", status: "trialing", trial_ends_at: FUTURE }), active, true],
-    ["trialing caducada", row({ module_key: "pipeline", status: "trialing", trial_ends_at: PAST }), active, false],
+    [
+      "trialing vigente",
+      row({ module_key: "pipeline", status: "trialing", trial_ends_at: FUTURE }),
+      active,
+      true,
+    ],
+    [
+      "trialing caducada",
+      row({ module_key: "pipeline", status: "trialing", trial_ends_at: PAST }),
+      active,
+      false,
+    ],
     ["past_due en gracia", row({ module_key: "pipeline", status: "past_due" }), inGrace, true],
-    ["past_due con gracia vencida", row({ module_key: "pipeline", status: "past_due" }), graceExpired, false],
+    [
+      "past_due con gracia vencida",
+      row({ module_key: "pipeline", status: "past_due" }),
+      graceExpired,
+      false,
+    ],
     ["locked", row({ module_key: "pipeline", status: "locked" }), active, false],
     ["canceled", row({ module_key: "pipeline", status: "canceled" }), active, false],
     ["active en org bloqueada", row({ module_key: "pipeline" }), locked, false],
@@ -99,7 +114,11 @@ describe("computeEntitlements", () => {
       now: NOW,
     });
     expect(e.enabledModules).toEqual(["captacion_reactivacion"]);
-    expect(e.modules.captacion_reactivacion).toMatchObject({ enabled: true, seats: 4, source: "stripe" });
+    expect(e.modules.captacion_reactivacion).toMatchObject({
+      enabled: true,
+      seats: 4,
+      source: "stripe",
+    });
     expect(e.seats).toEqual({ limit: 4, used: 2, available: 2 });
     expect(e.graceUntil).toBeNull();
     expect(e.isLocked).toBe(false);
@@ -156,8 +175,18 @@ describe("computeEntitlements", () => {
     const e = computeEntitlements({
       org: active,
       modules: [
-        row({ module_key: "pipeline", status: "trialing", source: "manual", trial_ends_at: FUTURE }),
-        row({ module_key: "captacion_reactivacion", status: "trialing", source: "manual", trial_ends_at: PAST }),
+        row({
+          module_key: "pipeline",
+          status: "trialing",
+          source: "manual",
+          trial_ends_at: FUTURE,
+        }),
+        row({
+          module_key: "captacion_reactivacion",
+          status: "trialing",
+          source: "manual",
+          trial_ends_at: PAST,
+        }),
       ],
       seatsUsed: 1,
       now: NOW,

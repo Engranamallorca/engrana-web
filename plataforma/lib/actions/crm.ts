@@ -10,29 +10,66 @@ import { companySchema, contactSchema, formToObject } from "@/lib/schemas/crm";
 import { mapRows, IMPORT_FIELDS, type ImportField } from "@/lib/import/columns";
 import { analyzeImport, type AnalyzedRow, type ExistingCompanyKey } from "@/lib/import/dedupe";
 
-const COMPANY_KEYS = ["name", "tax_id", "website", "region", "country", "sector", "phone", "email", "source", "consent_basis"] as const;
-const CONTACT_KEYS = ["name", "company_id", "email", "phone", "role", "source", "consent_basis"] as const;
+const COMPANY_KEYS = [
+  "name",
+  "tax_id",
+  "website",
+  "region",
+  "country",
+  "sector",
+  "phone",
+  "email",
+  "source",
+  "consent_basis",
+] as const;
+const CONTACT_KEYS = [
+  "name",
+  "company_id",
+  "email",
+  "phone",
+  "role",
+  "source",
+  "consent_basis",
+] as const;
 
 function revalidateCrm(slug: string) {
   revalidatePath(`/[locale]/${slug}/companies`, "page");
   revalidatePath(`/[locale]/${slug}/contacts`, "page");
 }
 
-export async function saveCompany(slug: string, id: string | null, _: unknown, formData: FormData): Promise<ActionResult<{ id: string }>> {
+export async function saveCompany(
+  slug: string,
+  id: string | null,
+  _: unknown,
+  formData: FormData,
+): Promise<ActionResult<{ id: string }>> {
   return runAction(async () => {
     const ctx = await requireWritableOrg(slug);
     const input = companySchema.parse(formToObject(formData, COMPANY_KEYS));
-    const row = { ...input, phone_normalized: normalizePhone(input.phone, input.country ?? ctx.org.country) };
+    const row = {
+      ...input,
+      phone_normalized: normalizePhone(input.phone, input.country ?? ctx.org.country),
+    };
     const supabase = await createClient();
     if (id) {
-      const { error } = await supabase.from("companies").update(row).eq("id", id).eq("organization_id", ctx.org.id);
+      const { error } = await supabase
+        .from("companies")
+        .update(row)
+        .eq("id", id)
+        .eq("organization_id", ctx.org.id);
       dbError(error);
       revalidateCrm(slug);
       return { id };
     }
     const { data, error } = await supabase
       .from("companies")
-      .insert({ ...row, organization_id: ctx.org.id, created_by: ctx.userId, owner_user_id: ctx.userId, source: row.source ?? "manual" })
+      .insert({
+        ...row,
+        organization_id: ctx.org.id,
+        created_by: ctx.userId,
+        owner_user_id: ctx.userId,
+        source: row.source ?? "manual",
+      })
       .select("id")
       .single();
     dbError(error);
@@ -45,28 +82,48 @@ export async function deleteCompany(slug: string, id: string): Promise<ActionRes
   return runAction(async () => {
     const ctx = await requireWritableOrg(slug, ["owner", "admin", "manager"]);
     const supabase = await createClient();
-    const { data, error } = await supabase.from("companies").delete().eq("id", id).eq("organization_id", ctx.org.id).select("id");
+    const { data, error } = await supabase
+      .from("companies")
+      .delete()
+      .eq("id", id)
+      .eq("organization_id", ctx.org.id)
+      .select("id");
     dbError(error);
     if (!data?.length) throw new ActionError("errors.forbidden");
     revalidateCrm(slug);
   });
 }
 
-export async function saveContact(slug: string, id: string | null, _: unknown, formData: FormData): Promise<ActionResult<{ id: string }>> {
+export async function saveContact(
+  slug: string,
+  id: string | null,
+  _: unknown,
+  formData: FormData,
+): Promise<ActionResult<{ id: string }>> {
   return runAction(async () => {
     const ctx = await requireWritableOrg(slug);
     const input = contactSchema.parse(formToObject(formData, CONTACT_KEYS));
     const row = { ...input, phone_normalized: normalizePhone(input.phone, ctx.org.country) };
     const supabase = await createClient();
     if (id) {
-      const { error } = await supabase.from("contacts").update(row).eq("id", id).eq("organization_id", ctx.org.id);
+      const { error } = await supabase
+        .from("contacts")
+        .update(row)
+        .eq("id", id)
+        .eq("organization_id", ctx.org.id);
       dbError(error);
       revalidateCrm(slug);
       return { id };
     }
     const { data, error } = await supabase
       .from("contacts")
-      .insert({ ...row, organization_id: ctx.org.id, created_by: ctx.userId, owner_user_id: ctx.userId, source: row.source ?? "manual" })
+      .insert({
+        ...row,
+        organization_id: ctx.org.id,
+        created_by: ctx.userId,
+        owner_user_id: ctx.userId,
+        source: row.source ?? "manual",
+      })
       .select("id")
       .single();
     dbError(error);
@@ -79,7 +136,12 @@ export async function deleteContact(slug: string, id: string): Promise<ActionRes
   return runAction(async () => {
     const ctx = await requireWritableOrg(slug, ["owner", "admin", "manager"]);
     const supabase = await createClient();
-    const { data, error } = await supabase.from("contacts").delete().eq("id", id).eq("organization_id", ctx.org.id).select("id");
+    const { data, error } = await supabase
+      .from("contacts")
+      .delete()
+      .eq("id", id)
+      .eq("organization_id", ctx.org.id)
+      .select("id");
     dbError(error);
     if (!data?.length) throw new ActionError("errors.forbidden");
     revalidateCrm(slug);
@@ -87,7 +149,11 @@ export async function deleteContact(slug: string, id: string): Promise<ActionRes
 }
 
 /** Marca o quita la baja de comunicaciones comerciales (RGPD). */
-export async function setContactUnsubscribed(slug: string, id: string, unsubscribed: boolean): Promise<ActionResult> {
+export async function setContactUnsubscribed(
+  slug: string,
+  id: string,
+  unsubscribed: boolean,
+): Promise<ActionResult> {
   return runAction(async () => {
     const ctx = await requireWritableOrg(slug);
     const supabase = await createClient();
@@ -146,7 +212,13 @@ export async function analyzeImportRows(
 /** Paso 2: importa solo las filas nuevas (y, si se pide, los posibles duplicados por dominio). */
 export async function commitImport(
   slug: string,
-  payload: { rows: string[][]; mapping: Array<ImportField | null>; includePossibleDuplicates: boolean; source: string; consentBasis: string },
+  payload: {
+    rows: string[][];
+    mapping: Array<ImportField | null>;
+    includePossibleDuplicates: boolean;
+    source: string;
+    consentBasis: string;
+  },
 ): Promise<ActionResult<{ companies: number; contacts: number; skipped: number }>> {
   return runAction(async () => {
     const ctx = await requireWritableOrg(slug);
@@ -154,13 +226,21 @@ export async function commitImport(
       .extend({
         includePossibleDuplicates: z.boolean(),
         source: z.string().trim().min(1).max(120),
-        consentBasis: z.enum(["legitimate_interest", "consent", "contract", "public_source", "other"]),
+        consentBasis: z.enum([
+          "legitimate_interest",
+          "consent",
+          "contract",
+          "public_source",
+          "other",
+        ]),
       })
       .parse(payload);
     const existing = await loadExistingKeys(ctx.org.id);
     const analyzed = analyzeImport(mapRows(input.rows, input.mapping), existing, ctx.org.country);
     const toInsert = analyzed.filter(
-      (r) => r.verdict.status === "new" || (input.includePossibleDuplicates && r.verdict.status === "possible_duplicate"),
+      (r) =>
+        r.verdict.status === "new" ||
+        (input.includePossibleDuplicates && r.verdict.status === "possible_duplicate"),
     );
 
     const supabase = await createClient();
@@ -177,7 +257,8 @@ export async function commitImport(
             tax_id: row.tax_id ?? null,
             website: row.website ?? null,
             region: row.region ?? null,
-            country: row.country && /^[A-Za-z]{2}$/.test(row.country) ? row.country.toUpperCase() : null,
+            country:
+              row.country && /^[A-Za-z]{2}$/.test(row.country) ? row.country.toUpperCase() : null,
             sector: row.sector ?? null,
             phone: row.phone ?? null,
             phone_normalized: row.phone_normalized,

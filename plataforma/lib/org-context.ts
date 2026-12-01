@@ -46,19 +46,27 @@ export const getOrgContext = cache(async (slug: string): Promise<OrgContext> => 
 
   const { data: org } = await supabase
     .from("organizations")
-    .select("id, name, slug, country, vat_id, timezone, locale, status, grace_until, stripe_customer_id, stripe_subscription_id")
+    .select(
+      "id, name, slug, country, vat_id, timezone, locale, status, grace_until, stripe_customer_id, stripe_subscription_id",
+    )
     .eq("slug", slug)
     .maybeSingle();
   if (!org) notFound();
 
   const [{ data: membership }, profile, support] = await Promise.all([
-    supabase.from("memberships").select("role").eq("organization_id", org.id).eq("user_id", user.id).maybeSingle(),
+    supabase
+      .from("memberships")
+      .select("role")
+      .eq("organization_id", org.id)
+      .eq("user_id", user.id)
+      .maybeSingle(),
     getProfile(),
     getSupportSession(),
   ]);
 
   const isSuperadmin = profile?.is_superadmin ?? false;
-  const supportMode = !membership && isSuperadmin && support?.orgId === org.id && support.userId === user.id;
+  const supportMode =
+    !membership && isSuperadmin && support?.orgId === org.id && support.userId === user.id;
   if (!membership && !supportMode) notFound();
 
   const entitlements = await getEntitlements(org.id);

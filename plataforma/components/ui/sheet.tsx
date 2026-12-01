@@ -21,14 +21,17 @@ export function SheetContent({
       <D.Overlay className="fixed inset-0 z-50 bg-black/20" />
       <D.Content
         className={cn(
-          "fixed inset-y-0 z-50 flex w-full flex-col border-l bg-background shadow-lg sm:max-w-lg",
+          "bg-background fixed inset-y-0 z-50 flex w-full flex-col border-l shadow-lg sm:max-w-lg",
           side === "right" ? "right-0" : "left-0 border-r border-l-0",
           className,
         )}
         {...props}
       >
         {children}
-        <D.Close className="absolute top-3 right-3 rounded-sm p-1 text-muted-foreground hover:bg-muted" aria-label={closeLabel}>
+        <D.Close
+          className="text-muted-foreground hover:bg-muted absolute top-3 right-3 rounded-sm p-1"
+          aria-label={closeLabel}
+        >
           <X className="size-4" />
         </D.Close>
       </D.Content>
@@ -48,6 +51,11 @@ export function SheetFooter({ className, ...props }: React.HTMLAttributes<HTMLDi
 export function SheetTitle({ className, ...props }: React.ComponentProps<typeof D.Title>) {
   return <D.Title className={cn("text-[15px] font-semibold", className)} {...props} />;
 }
-export function SheetDescription({ className, ...props }: React.ComponentProps<typeof D.Description>) {
-  return <D.Description className={cn("text-[13px] text-muted-foreground", className)} {...props} />;
+export function SheetDescription({
+  className,
+  ...props
+}: React.ComponentProps<typeof D.Description>) {
+  return (
+    <D.Description className={cn("text-muted-foreground text-[13px]", className)} {...props} />
+  );
 }

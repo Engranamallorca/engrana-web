@@ -12,8 +12,17 @@ export class FakeRepo implements BillingRepo {
   events = new Map<string, string>();
   orgs = new Map<string, OrgRecord>();
   modules: OrgModuleRecord[] = [];
-  notifications: Array<{ id: string; type: NotificationType; organization_id: string | null; payload: NotificationPayload }> = [];
-  audit: Array<{ action: string; organization_id: string | null; details: Record<string, unknown> }> = [];
+  notifications: Array<{
+    id: string;
+    type: NotificationType;
+    organization_id: string | null;
+    payload: NotificationPayload;
+  }> = [];
+  audit: Array<{
+    action: string;
+    organization_id: string | null;
+    details: Record<string, unknown>;
+  }> = [];
 
   async claimEvent(eventId: string, type: string) {
     if (this.events.has(eventId)) return false;
@@ -44,12 +53,21 @@ export class FakeRepo implements BillingRepo {
     if (i >= 0) this.modules[i] = { ...row };
     else this.modules.push({ ...row });
   }
-  async insertNotification(n: { type: NotificationType; organization_id: string | null; payload: NotificationPayload }) {
+  async insertNotification(n: {
+    type: NotificationType;
+    organization_id: string | null;
+    payload: NotificationPayload;
+  }) {
     const id = `n${this.notifications.length + 1}`;
     this.notifications.push({ id, ...n });
     return id;
   }
-  async insertAudit(a: { actor_user_id: string | null; organization_id: string | null; action: string; details: Record<string, unknown> }) {
+  async insertAudit(a: {
+    actor_user_id: string | null;
+    organization_id: string | null;
+    action: string;
+    details: Record<string, unknown>;
+  }) {
     this.audit.push(a);
   }
   module(orgId: string, key: string) {
@@ -57,7 +75,11 @@ export class FakeRepo implements BillingRepo {
   }
 }
 
-export function makeDeps(repo: FakeRepo, subs: Record<string, Stripe.Subscription> = {}, now = new Date("2026-12-01T12:00:00Z")) {
+export function makeDeps(
+  repo: FakeRepo,
+  subs: Record<string, Stripe.Subscription> = {},
+  now = new Date("2026-12-01T12:00:00Z"),
+) {
   const dispatched: string[] = [];
   const deps: BillingDeps = {
     repo,
@@ -120,11 +142,20 @@ export function subscription(opts: {
   } as unknown as Stripe.Subscription;
 }
 
-export function event<T>(type: string, object: T, id = `evt_${Math.random().toString(36).slice(2)}`): Stripe.Event {
+export function event<T>(
+  type: string,
+  object: T,
+  id = `evt_${Math.random().toString(36).slice(2)}`,
+): Stripe.Event {
   return { id, object: "event", type, data: { object } } as unknown as Stripe.Event;
 }
 
-export function invoice(opts: { customer?: string; amountDue?: number; amountPaid?: number; id?: string }): Stripe.Invoice {
+export function invoice(opts: {
+  customer?: string;
+  amountDue?: number;
+  amountPaid?: number;
+  id?: string;
+}): Stripe.Invoice {
   return {
     id: opts.id ?? "in_1",
     object: "invoice",
@@ -135,7 +166,11 @@ export function invoice(opts: { customer?: string; amountDue?: number; amountPai
     attempt_count: 1,
     billing_reason: "subscription_cycle",
     metadata: {},
-    parent: { type: "subscription_details", quote_details: null, subscription_details: { subscription: "sub_1", metadata: {} } },
+    parent: {
+      type: "subscription_details",
+      quote_details: null,
+      subscription_details: { subscription: "sub_1", metadata: {} },
+    },
   } as unknown as Stripe.Invoice;
 }
 

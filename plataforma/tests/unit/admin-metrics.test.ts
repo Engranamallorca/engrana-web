@@ -1,17 +1,33 @@
 import { describe, expect, it } from "vitest";
-import { computeAdminMetrics, monthlyFeeCents, type MetricsModule, type MetricsOrg } from "@/lib/admin/metrics";
+import {
+  computeAdminMetrics,
+  monthlyFeeCents,
+  type MetricsModule,
+  type MetricsOrg,
+} from "@/lib/admin/metrics";
 
 const NOW = new Date("2026-12-15T12:00:00Z");
 
 const orgs: MetricsOrg[] = [
   { id: "a", status: "active", grace_until: null, created_at: "2026-10-01T00:00:00Z" },
-  { id: "b", status: "past_due", grace_until: "2026-12-18T00:00:00Z", created_at: "2026-11-01T00:00:00Z" },
+  {
+    id: "b",
+    status: "past_due",
+    grace_until: "2026-12-18T00:00:00Z",
+    created_at: "2026-11-01T00:00:00Z",
+  },
   { id: "c", status: "locked", grace_until: null, created_at: "2026-09-01T00:00:00Z" },
   { id: "d", status: "canceled", grace_until: null, created_at: "2026-08-01T00:00:00Z" },
   { id: "e", status: "active", grace_until: null, created_at: "2026-12-02T00:00:00Z" },
 ];
 
-const mod = (o: string, key: string, seats: number, amount: number | null, extra: Partial<MetricsModule> = {}): MetricsModule => ({
+const mod = (
+  o: string,
+  key: string,
+  seats: number,
+  amount: number | null,
+  extra: Partial<MetricsModule> = {},
+): MetricsModule => ({
   organization_id: o,
   module_key: key,
   seats,
@@ -29,7 +45,11 @@ const modules: MetricsModule[] = [
   mod("b", "pipeline", 2, 3900, { status: "past_due" }),
   mod("c", "pipeline", 5, 3900, { status: "locked" }),
   mod("d", "pipeline", 4, 3900, { status: "canceled" }),
-  mod("e", "captacion_reactivacion", 2, null, { source: "manual", status: "trialing", trial_ends_at: "2026-12-30T00:00:00Z" }),
+  mod("e", "captacion_reactivacion", 2, null, {
+    source: "manual",
+    status: "trialing",
+    trial_ends_at: "2026-12-30T00:00:00Z",
+  }),
 ];
 
 describe("computeAdminMetrics", () => {

@@ -5,3 +5,4 @@ lib/supabase/database.types.ts
 supabase/.temp
 playwright-report
 test-results
+supabase/config.jsonc

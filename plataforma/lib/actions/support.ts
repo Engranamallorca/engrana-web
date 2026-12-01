@@ -10,7 +10,11 @@ import { endSupportSession, getSupportSession, startSupportSession } from "@/lib
 export async function enterSupportMode(organizationId: string) {
   const admin = await requireSuperadmin();
   const db = createAdminClient();
-  const { data: org } = await db.from("organizations").select("id, slug, name").eq("id", organizationId).single();
+  const { data: org } = await db
+    .from("organizations")
+    .select("id, slug, name")
+    .eq("id", organizationId)
+    .single();
   if (!org) throw new Error("not_found");
   await startSupportSession(org.id, admin.id);
   await db.from("audit_log").insert({
@@ -33,5 +37,8 @@ export async function exitSupportMode() {
       details: {},
     });
   }
-  redirect({ href: session ? `/admin/customers/${session.orgId}` : "/admin", locale: await getLocale() });
+  redirect({
+    href: session ? `/admin/customers/${session.orgId}` : "/admin",
+    locale: await getLocale(),
+  });
 }

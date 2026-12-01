@@ -32,13 +32,23 @@ export default async function OrgLayout({
 
   return (
     <div className="min-h-dvh">
-      <Sidebar slug={slug} orgName={ctx.org.name} orgs={orgs} modules={modules} canUseApp={ctx.entitlements.canUseApp} />
+      <Sidebar
+        slug={slug}
+        orgName={ctx.org.name}
+        orgs={orgs}
+        modules={modules}
+        canUseApp={ctx.entitlements.canUseApp}
+      />
       <div className="flex min-h-dvh flex-col lg:pl-60">
         <OrgBanners ctx={ctx} />
         <header className="flex h-12 items-center gap-3 border-b px-4 pl-12 lg:pl-4">
           {ctx.entitlements.canUseApp ? <CommandMenu slug={slug} /> : <div className="flex-1" />}
           <div className="ml-auto">
-            <UserMenu name={profile?.full_name ?? ""} email={profile?.email ?? ""} isSuperadmin={profile?.is_superadmin ?? false} />
+            <UserMenu
+              name={profile?.full_name ?? ""}
+              email={profile?.email ?? ""}
+              isSuperadmin={profile?.is_superadmin ?? false}
+            />
           </div>
         </header>
         <main className="flex-1">{children}</main>

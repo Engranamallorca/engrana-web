@@ -19,7 +19,9 @@ export function toIso(unix: number | null | undefined): string | null {
 }
 
 /** Estado de módulo a partir del estado de la suscripción. null = no dar acceso aún. */
-export function moduleStatusFromSubscription(status: Stripe.Subscription.Status): ModuleStatus | null {
+export function moduleStatusFromSubscription(
+  status: Stripe.Subscription.Status,
+): ModuleStatus | null {
   switch (status) {
     case "active":
       return "active";

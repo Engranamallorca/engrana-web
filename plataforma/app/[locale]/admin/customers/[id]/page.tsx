@@ -14,7 +14,11 @@ import { monthlyFeeCents } from "@/lib/admin/metrics";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isLiveKey, stripeDashboardUrl } from "@/lib/stripe/client";
 
-export default async function AdminCustomerDetail({ params }: { params: Promise<{ locale: string; id: string }> }) {
+export default async function AdminCustomerDetail({
+  params,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+}) {
   const { locale, id } = await params;
   setRequestLocale(locale);
   const [t, format] = await Promise.all([getTranslations(), getFormatter()]);
@@ -22,12 +26,25 @@ export default async function AdminCustomerDetail({ params }: { params: Promise<
   const [{ data: org }, { data: modules }, { data: members }, { data: log }] = await Promise.all([
     db.from("organizations").select("*").eq("id", id).maybeSingle(),
     db.from("organization_modules").select("*").eq("organization_id", id),
-    db.from("memberships").select("role, created_at, profiles(full_name, email)").eq("organization_id", id).order("created_at"),
-    db.from("audit_log").select("id, action, details, created_at, actor_user_id").eq("organization_id", id).order("created_at", { ascending: false }).limit(30),
+    db
+      .from("memberships")
+      .select("role, created_at, profiles(full_name, email)")
+      .eq("organization_id", id)
+      .order("created_at"),
+    db
+      .from("audit_log")
+      .select("id, action, details, created_at, actor_user_id")
+      .eq("organization_id", id)
+      .order("created_at", { ascending: false })
+      .limit(30),
   ]);
   if (!org) notFound();
 
-  const ent = computeEntitlements({ org, modules: (modules ?? []) as OrgModuleRow[], seatsUsed: members?.length ?? 0 });
+  const ent = computeEntitlements({
+    org,
+    modules: (modules ?? []) as OrgModuleRow[],
+    seatsUsed: members?.length ?? 0,
+  });
   const money = (c: number) => format.number(c / 100, { style: "currency", currency: "EUR" });
   const date = (iso: string | null) => (iso ? format.dateTime(new Date(iso), "short") : "—");
   const monthly = monthlyFeeCents(org.id, (modules ?? []) as never, org);
@@ -35,7 +52,10 @@ export default async function AdminCustomerDetail({ params }: { params: Promise<
   return (
     <>
       <div className="px-6 pt-4">
-        <Link href="/admin/customers" className="inline-flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground">
+        <Link
+          href="/admin/customers"
+          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-[13px]"
+        >
           <ArrowLeft className="size-4" /> {t("admin.nav.customers")}
         </Link>
       </div>
@@ -48,7 +68,11 @@ export default async function AdminCustomerDetail({ params }: { params: Promise<
             orgName={org.name}
             locked={org.status === "locked"}
             hasSubscription={Boolean(org.stripe_subscription_id)}
-            stripeUrl={org.stripe_customer_id ? stripeDashboardUrl(`/customers/${org.stripe_customer_id}`, isLiveKey()) : null}
+            stripeUrl={
+              org.stripe_customer_id
+                ? stripeDashboardUrl(`/customers/${org.stripe_customer_id}`, isLiveKey())
+                : null
+            }
           />
         }
       />
@@ -56,7 +80,12 @@ export default async function AdminCustomerDetail({ params }: { params: Promise<
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {(
             [
-              [t("billing.status"), <Badge key="s" variant={ORG_STATUS_VARIANT[org.status]}>{t(`orgStatus.${org.status}`)}</Badge>],
+              [
+                t("billing.status"),
+                <Badge key="s" variant={ORG_STATUS_VARIANT[org.status]}>
+                  {t(`orgStatus.${org.status}`)}
+                </Badge>,
+              ],
               [t("admin.customers.monthly"), money(monthly)],
               [t("admin.customers.graceUntil"), date(org.grace_until)],
               [t("admin.customers.since"), date(org.created_at)],
@@ -64,8 +93,8 @@ export default async function AdminCustomerDetail({ params }: { params: Promise<
           ).map(([label, value]) => (
             <Card key={label}>
               <CardContent className="py-3">
-                <p className="text-xs text-muted-foreground">{label}</p>
-                <div className="mt-1 text-[15px] font-medium tabular">{value}</div>
+                <p className="text-muted-foreground text-xs">{label}</p>
+                <div className="tabular mt-1 text-[15px] font-medium">{value}</div>
               </CardContent>
             </Card>
           ))}
@@ -92,12 +121,35 @@ export default async function AdminCustomerDetail({ params }: { params: Promise<
                 return (
                   <TR key={k}>
                     <TD className="pl-4 font-medium">{t(`modules.${k}.name`)}</TD>
-                    <TD>{m.status ? <Badge variant={m.enabled ? "success" : "default"}>{t(`moduleStatus.${m.status}`)}</Badge> : <span className="text-muted-foreground">{t("admin.customers.notContracted")}</span>}</TD>
-                    <TD className="text-muted-foreground">{m.source ? t(`admin.source.${m.source}`) : "—"}</TD>
-                    <TD className="text-right">{m.seats || "—"}</TD>
-                    <TD className="text-muted-foreground">{m.status === "trialing" ? t("billing.trialUntil", { date: date(m.trialEndsAt) }) : date(m.currentPeriodEnd)}</TD>
                     <TD>
-                      <ModuleRowActions orgId={org.id} moduleKey={k} moduleName={t(`modules.${k}.name`)} enabled={m.enabled} source={m.source} seats={m.seats} />
+                      {m.status ? (
+                        <Badge variant={m.enabled ? "success" : "default"}>
+                          {t(`moduleStatus.${m.status}`)}
+                        </Badge>
+                      ) : (
+                        <span className="text-muted-foreground">
+                          {t("admin.customers.notContracted")}
+                        </span>
+                      )}
+                    </TD>
+                    <TD className="text-muted-foreground">
+                      {m.source ? t(`admin.source.${m.source}`) : "—"}
+                    </TD>
+                    <TD className="text-right">{m.seats || "—"}</TD>
+                    <TD className="text-muted-foreground">
+                      {m.status === "trialing"
+                        ? t("billing.trialUntil", { date: date(m.trialEndsAt) })
+                        : date(m.currentPeriodEnd)}
+                    </TD>
+                    <TD>
+                      <ModuleRowActions
+                        orgId={org.id}
+                        moduleKey={k}
+                        moduleName={t(`modules.${k}.name`)}
+                        enabled={m.enabled}
+                        source={m.source}
+                        seats={m.seats}
+                      />
                     </TD>
                   </TR>
                 );
@@ -130,14 +182,21 @@ export default async function AdminCustomerDetail({ params }: { params: Promise<
             <ul className="divide-y text-[13px]">
               {(log ?? []).map((l) => (
                 <li key={l.id} className="flex gap-3 px-4 py-2">
-                  <span className="w-28 shrink-0 text-muted-foreground tabular">{date(l.created_at)}</span>
+                  <span className="text-muted-foreground tabular w-28 shrink-0">
+                    {date(l.created_at)}
+                  </span>
                   <span className="font-mono text-xs">{l.action}</span>
                 </li>
               ))}
-              {(log ?? []).length === 0 ? <li className="px-4 py-3 text-muted-foreground">{t("admin.audit.empty")}</li> : null}
+              {(log ?? []).length === 0 ? (
+                <li className="text-muted-foreground px-4 py-3">{t("admin.audit.empty")}</li>
+              ) : null}
             </ul>
             <CardContent>
-              <Link href={`/admin/audit?org=${org.id}`} className="text-[13px] text-primary hover:underline">
+              <Link
+                href={`/admin/audit?org=${org.id}`}
+                className="text-primary text-[13px] hover:underline"
+              >
                 {t("admin.audit.viewAll")}
               </Link>
             </CardContent>

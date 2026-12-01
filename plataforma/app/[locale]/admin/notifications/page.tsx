@@ -10,7 +10,11 @@ export async function generateMetadata() {
   return { title: t("admin.nav.notifications") };
 }
 
-export default async function AdminNotifications({ params }: { params: Promise<{ locale: string }> }) {
+export default async function AdminNotifications({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   setRequestLocale((await params).locale);
   const t = await getTranslations();
   const { data } = await createAdminClient()

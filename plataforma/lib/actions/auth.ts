@@ -18,16 +18,22 @@ async function origin(): Promise<string> {
   return host ? `${proto}://${host}` : env().APP_URL;
 }
 
-const emailSchema = z.email().max(254).transform((v) => v.trim().toLowerCase());
+const emailSchema = z
+  .email()
+  .max(254)
+  .transform((v) => v.trim().toLowerCase());
 const passwordSchema = z.string().min(10).max(128);
 
 function authError(message: string): never {
   const m = message.toLowerCase();
   if (m.includes("invalid login")) throw new ActionError("errors.invalidCredentials");
   if (m.includes("email not confirmed")) throw new ActionError("errors.emailNotConfirmed");
-  if (m.includes("already registered") || m.includes("already been registered")) throw new ActionError("errors.emailTaken");
-  if (m.includes("rate limit") || m.includes("security purposes")) throw new ActionError("errors.rateLimited");
-  if (m.includes("weak") || m.includes("password should")) throw new ActionError("errors.weakPassword");
+  if (m.includes("already registered") || m.includes("already been registered"))
+    throw new ActionError("errors.emailTaken");
+  if (m.includes("rate limit") || m.includes("security purposes"))
+    throw new ActionError("errors.rateLimited");
+  if (m.includes("weak") || m.includes("password should"))
+    throw new ActionError("errors.weakPassword");
   throw new ActionError("errors.unexpected");
 }
 
@@ -45,7 +51,10 @@ export async function signInWithPassword(_: unknown, formData: FormData): Promis
   return result;
 }
 
-export async function signUp(_: unknown, formData: FormData): Promise<ActionResult<{ needsConfirmation: boolean }>> {
+export async function signUp(
+  _: unknown,
+  formData: FormData,
+): Promise<ActionResult<{ needsConfirmation: boolean }>> {
   const locale = await getLocale();
   const next = safeNext(formData.get("next") as string | null, `/${locale}/onboarding`);
   const result = await runAction(async () => {
@@ -91,13 +100,17 @@ export async function sendMagicLink(_: unknown, formData: FormData): Promise<Act
       },
     });
     // No revelamos si el email existe.
-    if (error && !error.message.toLowerCase().includes("signups not allowed")) authError(error.message);
+    if (error && !error.message.toLowerCase().includes("signups not allowed"))
+      authError(error.message);
   });
 }
 
 export async function signInWithOAuth(provider: "google" | "azure", nextPath?: string) {
   const e = env();
-  if ((provider === "google" && !e.AUTH_GOOGLE_ENABLED) || (provider === "azure" && !e.AUTH_MICROSOFT_ENABLED)) {
+  if (
+    (provider === "google" && !e.AUTH_GOOGLE_ENABLED) ||
+    (provider === "azure" && !e.AUTH_MICROSOFT_ENABLED)
+  ) {
     throw new Error("provider_disabled");
   }
   const next = safeNext(nextPath, "/");
@@ -128,7 +141,8 @@ export async function requestPasswordReset(_: unknown, formData: FormData): Prom
 export async function updatePassword(_: unknown, formData: FormData): Promise<ActionResult> {
   const result = await runAction(async () => {
     const password = passwordSchema.parse(formData.get("password"));
-    if (password !== formData.get("password_confirm")) throw new ActionError("errors.passwordMismatch");
+    if (password !== formData.get("password_confirm"))
+      throw new ActionError("errors.passwordMismatch");
     const supabase = await createClient();
     const { data } = await supabase.auth.getUser();
     if (!data.user) throw new ActionError("errors.sessionExpired");
@@ -148,7 +162,10 @@ export async function signOut() {
 export async function verifyMfa(_: unknown, formData: FormData): Promise<ActionResult> {
   const next = safeNext(formData.get("next") as string | null, "/");
   const result = await runAction(async () => {
-    const code = z.string().regex(/^\d{6}$/).parse(String(formData.get("code") ?? "").replace(/\s/g, ""));
+    const code = z
+      .string()
+      .regex(/^\d{6}$/)
+      .parse(String(formData.get("code") ?? "").replace(/\s/g, ""));
     const supabase = await createClient();
     const { data: factors } = await supabase.auth.mfa.listFactors();
     const factor = factors?.totp.find((f) => f.status === "verified");

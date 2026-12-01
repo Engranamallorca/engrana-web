@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTableElement>) {
   return (
     <div className="relative w-full overflow-x-auto">
-      <table className={cn("w-full caption-bottom text-[13px] tabular", className)} {...props} />
+      <table className={cn("tabular w-full caption-bottom text-[13px]", className)} {...props} />
     </div>
   );
 }
@@ -15,12 +15,20 @@ export function TBody({ className, ...props }: React.HTMLAttributes<HTMLTableSec
   return <tbody className={cn("[&_tr:last-child]:border-0", className)} {...props} />;
 }
 export function TR({ className, ...props }: React.HTMLAttributes<HTMLTableRowElement>) {
-  return <tr className={cn("border-b transition-colors data-[state=selected]:bg-primary-soft", className)} {...props} />;
+  return (
+    <tr
+      className={cn("data-[state=selected]:bg-primary-soft border-b transition-colors", className)}
+      {...props}
+    />
+  );
 }
 export function TH({ className, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) {
   return (
     <th
-      className={cn("h-8 px-3 text-left align-middle text-xs font-medium whitespace-nowrap text-muted-foreground", className)}
+      className={cn(
+        "text-muted-foreground h-8 px-3 text-left align-middle text-xs font-medium whitespace-nowrap",
+        className,
+      )}
       {...props}
     />
   );

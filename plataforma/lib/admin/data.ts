@@ -21,12 +21,29 @@ export interface CustomerRow {
 export async function loadAdminData() {
   const db = createAdminClient();
   const [orgs, modules, events] = await Promise.all([
-    db.from("organizations").select("id, name, slug, country, status, grace_until, created_at, stripe_customer_id").order("created_at", { ascending: false }),
-    db.from("organization_modules").select("organization_id, module_key, seats, status, source, trial_ends_at, current_period_end, cancel_at_period_end, unit_amount_cents"),
-    db.from("admin_notifications").select("type, organization_id, created_at").gte("created_at", new Date(Date.now() - 62 * 86400_000).toISOString()),
+    db
+      .from("organizations")
+      .select("id, name, slug, country, status, grace_until, created_at, stripe_customer_id")
+      .order("created_at", { ascending: false }),
+    db
+      .from("organization_modules")
+      .select(
+        "organization_id, module_key, seats, status, source, trial_ends_at, current_period_end, cancel_at_period_end, unit_amount_cents",
+      ),
+    db
+      .from("admin_notifications")
+      .select("type, organization_id, created_at")
+      .gte("created_at", new Date(Date.now() - 62 * 86400_000).toISOString()),
   ]);
   return {
-    orgs: (orgs.data ?? []) as Array<MetricsOrg & { name: string; slug: string; country: string; stripe_customer_id: string | null }>,
+    orgs: (orgs.data ?? []) as Array<
+      MetricsOrg & {
+        name: string;
+        slug: string;
+        country: string;
+        stripe_customer_id: string | null;
+      }
+    >,
     modules: (modules.data ?? []) as Array<MetricsModule & { current_period_end: string | null }>,
     events: events.data ?? [],
   };
@@ -57,6 +74,9 @@ export function buildCustomerRows(data: Awaited<ReturnType<typeof loadAdminData>
 }
 
 export async function unreadNotificationsCount(): Promise<number> {
-  const { count } = await createAdminClient().from("admin_notifications").select("id", { count: "exact", head: true }).is("read_at", null);
+  const { count } = await createAdminClient()
+    .from("admin_notifications")
+    .select("id", { count: "exact", head: true })
+    .is("read_at", null);
   return count ?? 0;
 }

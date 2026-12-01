@@ -11,14 +11,20 @@ export async function generateMetadata() {
 }
 
 /** Panel de administración: solo is_superadmin (comprobado en servidor). */
-export default async function AdminLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
+export default async function AdminLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
   const { locale } = await params;
   setRequestLocale(locale);
   const profile = await requireSuperadmin();
   const [t, unread] = await Promise.all([getTranslations(), unreadNotificationsCount()]);
   return (
     <div className="min-h-dvh">
-      <aside className="fixed inset-y-0 left-0 hidden w-56 flex-col gap-4 border-r bg-surface px-3 py-3 lg:flex">
+      <aside className="bg-surface fixed inset-y-0 left-0 hidden w-56 flex-col gap-4 border-r px-3 py-3 lg:flex">
         <Brand className="px-1 text-[14px]" product={t("admin.brand")} />
         <AdminNav unread={unread} />
       </aside>

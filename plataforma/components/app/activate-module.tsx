@@ -39,10 +39,10 @@ export function ActivateModuleForm({
           max={500}
           value={seats}
           onChange={(e) => setSeats(Number.parseInt(e.target.value, 10) || 1)}
-          className="w-28 tabular"
+          className="tabular w-28"
         />
       </Field>
-      <p className="text-[13px] tabular">
+      <p className="tabular text-[13px]">
         {t("billing.monthlyTotal")}:{" "}
         <strong>{format.number(total / 100, { style: "currency", currency: "EUR" })}</strong>{" "}
         <span className="text-muted-foreground">{t("billing.plusVat")}</span>
@@ -64,7 +64,9 @@ export function ActivateModuleForm({
           {hasSubscription ? t("activate.addToSubscription") : t("activate.checkout")}
         </Button>
       </div>
-      {hasSubscription ? <p className="text-xs text-muted-foreground">{t("activate.prorationNote")}</p> : null}
+      {hasSubscription ? (
+        <p className="text-muted-foreground text-xs">{t("activate.prorationNote")}</p>
+      ) : null}
     </div>
   );
 }

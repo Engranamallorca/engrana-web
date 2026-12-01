@@ -12,9 +12,14 @@ const priceCache = new Map<string, string>();
 export async function priceIdForLookupKey(lookupKey: string): Promise<string> {
   const cached = priceCache.get(lookupKey);
   if (cached) return cached;
-  const { data } = await getStripe().prices.list({ lookup_keys: [lookupKey], active: true, limit: 1 });
+  const { data } = await getStripe().prices.list({
+    lookup_keys: [lookupKey],
+    active: true,
+    limit: 1,
+  });
   const price = data[0];
-  if (!price) throw new Error(`Precio ${lookupKey} no encontrado en Stripe. Ejecuta "pnpm stripe:setup".`);
+  if (!price)
+    throw new Error(`Precio ${lookupKey} no encontrado en Stripe. Ejecuta "pnpm stripe:setup".`);
   priceCache.set(lookupKey, price.id);
   return price.id;
 }
@@ -31,7 +36,10 @@ interface OrgForBilling {
 }
 
 /** Cliente de Stripe de la organización (se crea la primera vez). */
-export async function ensureStripeCustomer(org: OrgForBilling, email: string | null): Promise<string> {
+export async function ensureStripeCustomer(
+  org: OrgForBilling,
+  email: string | null,
+): Promise<string> {
   if (org.stripe_customer_id) return org.stripe_customer_id;
   const customer = await getStripe().customers.create(
     {
@@ -92,7 +100,9 @@ export async function startModulePurchase(opts: {
     }
   }
 
-  const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [{ price: priceId, quantity: opts.seats }];
+  const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [
+    { price: priceId, quantity: opts.seats },
+  ];
   if (setupFeeEnabled() && SETUP_FEE) {
     lineItems.push({ price: await priceIdForLookupKey(SETUP_FEE.lookupKey), quantity: 1 });
   }
@@ -119,7 +129,11 @@ export async function startModulePurchase(opts: {
   return { kind: "checkout", url: session.url };
 }
 
-export async function createPortalUrl(org: OrgForBilling, email: string | null, locale: string): Promise<string> {
+export async function createPortalUrl(
+  org: OrgForBilling,
+  email: string | null,
+  locale: string,
+): Promise<string> {
   const customerId = await ensureStripeCustomer(org, email);
   const base = env().APP_URL.replace(/\/$/, "");
   const portal = await getStripe().billingPortal.sessions.create({

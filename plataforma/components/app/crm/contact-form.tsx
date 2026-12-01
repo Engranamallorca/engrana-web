@@ -41,10 +41,18 @@ export function ContactForm({
 
   return (
     <form action={action} className="grid gap-3">
-      {state && !state.ok && state.error !== "errors.validation" ? <FormError error={state.error} /> : null}
+      {state && !state.ok && state.error !== "errors.validation" ? (
+        <FormError error={state.error} />
+      ) : null}
       <fieldset disabled={disabled} className="grid gap-3">
         <Field label={t("fields.contactName")} htmlFor="p-name" error={fe(errs, "name")}>
-          <Input id="p-name" name="name" defaultValue={contact?.name ?? ""} required autoFocus={!contact} />
+          <Input
+            id="p-name"
+            name="name"
+            defaultValue={contact?.name ?? ""}
+            required
+            autoFocus={!contact}
+          />
         </Field>
         {fixedCompanyId ? (
           <input type="hidden" name="company_id" value={fixedCompanyId} />
@@ -75,7 +83,11 @@ export function ContactForm({
           </Field>
         </div>
         <Field label={t("fields.consentBasis")} htmlFor="p-consent" hint={t("crm.consentHint")}>
-          <NativeSelect id="p-consent" name="consent_basis" defaultValue={contact?.consent_basis ?? ""}>
+          <NativeSelect
+            id="p-consent"
+            name="consent_basis"
+            defaultValue={contact?.consent_basis ?? ""}
+          >
             <option value="">—</option>
             {CONSENT_BASES.map((c) => (
               <option key={c} value={c}>

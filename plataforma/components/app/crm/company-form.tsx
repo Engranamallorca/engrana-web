@@ -39,10 +39,18 @@ export function CompanyForm({
 
   return (
     <form action={action} className="grid gap-3">
-      {state && !state.ok && state.error !== "errors.validation" ? <FormError error={state.error} /> : null}
+      {state && !state.ok && state.error !== "errors.validation" ? (
+        <FormError error={state.error} />
+      ) : null}
       <fieldset disabled={disabled} className="grid gap-3">
         <Field label={t("fields.companyName")} htmlFor="c-name" error={fe(errs, "name")}>
-          <Input id="c-name" name="name" defaultValue={company?.name ?? ""} required autoFocus={!company} />
+          <Input
+            id="c-name"
+            name="name"
+            defaultValue={company?.name ?? ""}
+            required
+            autoFocus={!company}
+          />
         </Field>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label={t("fields.taxId")} htmlFor="c-tax" error={fe(errs, "tax_id")}>
@@ -64,14 +72,24 @@ export function CompanyForm({
             <Input id="c-region" name="region" defaultValue={company?.region ?? ""} />
           </Field>
           <Field label={t("fields.countryCode")} htmlFor="c-country" error={fe(errs, "country")}>
-            <Input id="c-country" name="country" maxLength={2} defaultValue={company?.country ?? defaultCountry} className="uppercase" />
+            <Input
+              id="c-country"
+              name="country"
+              maxLength={2}
+              defaultValue={company?.country ?? defaultCountry}
+              className="uppercase"
+            />
           </Field>
           <Field label={t("fields.source")} htmlFor="c-source">
             <Input id="c-source" name="source" defaultValue={company?.source ?? ""} />
           </Field>
         </div>
         <Field label={t("fields.consentBasis")} htmlFor="c-consent" hint={t("crm.consentHint")}>
-          <NativeSelect id="c-consent" name="consent_basis" defaultValue={company?.consent_basis ?? ""}>
+          <NativeSelect
+            id="c-consent"
+            name="consent_basis"
+            defaultValue={company?.consent_basis ?? ""}
+          >
             <option value="">—</option>
             {CONSENT_BASES.map((c) => (
               <option key={c} value={c}>

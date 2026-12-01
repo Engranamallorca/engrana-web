@@ -270,7 +270,7 @@
     "module": "Module",
     "seats": "Seats",
     "seatsHint": "One seat per sales rep who will use the module.",
-    "seatsUsage": "{used} of {limit} seats in use",
+    "seatsUsage": "{used} of {limit, plural, one {# seat} other {# seats}} in use",
     "renewal": "Renewal",
     "plusVat": "+ VAT",
     "monthlyTotal": "Monthly total",
@@ -429,7 +429,7 @@
     "remove": "Remove from organization",
     "removeTitle": "Remove {name}?",
     "removeDescription": "They will lose access to this organization. Their records are kept.",
-    "noSeats": "You have used all {limit} subscribed seats.",
+    "noSeats": "{limit, plural, one {You have used your only subscribed seat.} other {You have used all # subscribed seats.}}",
     "addSeats": "Add seats"
   },
   "email": {

@@ -7,7 +7,11 @@ import { ToastProvider } from "@/components/ui/toast";
 import { ServiceWorkerRegister } from "@/components/app/sw-register";
 import "../globals.css";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale });
   return {
@@ -42,7 +46,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale}>
-      <body className="min-h-dvh bg-background">
+      <body className="bg-background min-h-dvh">
         <NextIntlClientProvider>
           <ToastProvider>{children}</ToastProvider>
           <ServiceWorkerRegister />
