@@ -1,0 +1,259 @@
+{
+ "almacen-fertilizantes": {
+  "w": 1152,
+  "h": 890,
+  "widths": [
+   640,
+   1152
+  ],
+  "kind": "real"
+ },
+ "muro-aerea": {
+  "w": 1920,
+  "h": 1280,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "kind": "real"
+ },
+ "muro-vista": {
+  "w": 1620,
+  "h": 1080,
+  "widths": [
+   640,
+   1280,
+   1620
+  ],
+  "kind": "real"
+ },
+ "inox-pipeline": {
+  "w": 1536,
+  "h": 777,
+  "widths": [
+   640,
+   1280,
+   1536
+  ],
+  "kind": "captura"
+ },
+ "inox-panel": {
+  "w": 1536,
+  "h": 767,
+  "widths": [
+   640,
+   1280,
+   1536
+  ],
+  "kind": "captura"
+ },
+ "taxi25-admin": {
+  "w": 706,
+  "h": 1536,
+  "widths": [
+   640,
+   706
+  ],
+  "kind": "captura"
+ },
+ "taxi25-acceso": {
+  "w": 706,
+  "h": 1536,
+  "widths": [
+   640,
+   706
+  ],
+  "kind": "captura"
+ },
+ "ep01-portada": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "kind": "propio"
+ },
+ "ep02-portada": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "kind": "propio"
+ },
+ "st-telefono": {
+  "w": 2400,
+  "h": 1350,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "kind": "archivo-licenciado"
+ },
+ "st-papeles": {
+  "w": 2400,
+  "h": 1350,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "kind": "archivo-licenciado"
+ },
+ "st-hoja-calculo": {
+  "w": 2400,
+  "h": 1266,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "kind": "archivo-licenciado"
+ },
+ "st-teclado": {
+  "w": 2400,
+  "h": 1350,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "kind": "archivo-licenciado"
+ },
+ "st-preparacion": {
+  "w": 2400,
+  "h": 1350,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "kind": "archivo-licenciado"
+ },
+ "st-escaneo": {
+  "w": 2400,
+  "h": 1350,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "kind": "archivo-licenciado"
+ },
+ "st-equipo": {
+  "w": 2400,
+  "h": 1350,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "kind": "archivo-licenciado"
+ },
+ "st-revision": {
+  "w": 2400,
+  "h": 1266,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "kind": "archivo-licenciado"
+ },
+ "st-inspeccion": {
+  "w": 2400,
+  "h": 1350,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "kind": "archivo-licenciado"
+ },
+ "st-terminales": {
+  "w": 2400,
+  "h": 1350,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "kind": "archivo-licenciado"
+ },
+ "st-nave": {
+  "w": 2400,
+  "h": 1350,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "kind": "archivo-licenciado"
+ },
+ "st-responsable": {
+  "w": 2400,
+  "h": 1350,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "kind": "archivo-licenciado"
+ },
+ "st-pasillo": {
+  "w": 2400,
+  "h": 1266,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "kind": "archivo-licenciado"
+ },
+ "st-crimpado": {
+  "w": 2400,
+  "h": 1350,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "kind": "archivo-licenciado"
+ },
+ "logo-engrana-claro": {
+  "w": 1044,
+  "h": 300,
+  "ratio": 3.48,
+  "kind": "logo"
+ },
+ "logo-engrana-oscuro": {
+  "w": 1042,
+  "h": 300,
+  "ratio": 3.4733,
+  "kind": "logo"
+ },
+ "idea-01": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   640,
+   1080
+  ],
+  "kind": "propio"
+ },
+ "idea-02": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   640,
+   1080
+  ],
+  "kind": "propio"
+ }
+}
