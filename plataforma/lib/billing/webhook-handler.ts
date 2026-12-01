@@ -47,6 +47,11 @@ export async function processStripeEvent(event: Stripe.Event, deps: BillingDeps)
   }
 }
 
+/** Aplica un evento sin control de idempotencia (lo usa también la reconciliación). */
+export async function applyStripeEvent(event: Stripe.Event, deps: BillingDeps): Promise<ProcessResult> {
+  return dispatch(event, deps);
+}
+
 async function dispatch(event: Stripe.Event, deps: BillingDeps): Promise<ProcessResult> {
   switch (event.type) {
     case "checkout.session.completed":

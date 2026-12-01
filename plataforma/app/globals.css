@@ -1,26 +1,80 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Sistema visual de Engrana: sobrio, escritorio primero.
+ * Fondo blanco / gris muy claro, texto casi negro, un único acento (azul acero).
+ */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --surface: #f7f8fa;
+  --foreground: #14171c;
+  --muted: #f1f3f6;
+  --muted-foreground: #5b6472;
+  --border: #e3e6eb;
+  --input: #d6dae1;
+  --ring: #3a6a95;
+  --primary: #2f5f8a;          /* azul acero */
+  --primary-hover: #284f73;
+  --primary-foreground: #ffffff;
+  --primary-soft: #eaf1f7;
+  --destructive: #b42318;
+  --destructive-soft: #fdecea;
+  --warning: #8a5a00;
+  --warning-soft: #fff6e0;
+  --success: #1f6f43;
+  --success-soft: #e8f5ee;
+  --radius: 6px;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --radius-sm: 4px;
+  --radius-md: var(--radius);
+  --radius-lg: 8px;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--border);
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  /* Foco visible y consistente (accesibilidad). */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
 }

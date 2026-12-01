@@ -130,6 +130,10 @@ create table public.memberships (
 
 create index memberships_user_idx on public.memberships (user_id);
 
+-- Relación con profiles para poder incluir nombre/email del miembro en las consultas.
+alter table public.memberships
+  add constraint memberships_user_profile_fkey foreign key (user_id) references public.profiles (id) on delete cascade;
+
 -- ---------------------------------------------------------------------
 -- invitations
 -- ---------------------------------------------------------------------
