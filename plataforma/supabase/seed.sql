@@ -1,0 +1,4 @@
+-- Datos de desarrollo local. El catálogo de módulos se crea en las migraciones.
+-- Para hacerte superadmin en local tras registrarte:
+--   update public.profiles set is_superadmin = true where email = 'tu@email';
+-- (o ejecuta: pnpm superadmin)
