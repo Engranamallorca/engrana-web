@@ -68,3 +68,23 @@ No aparecen correos, teléfonos, conversaciones reales ni empresas reales. El an
 | ElevenLabs | 1.115 créditos (una sola toma de locución y su transcripción para los tiempos) |
 | Adobe Stock | 8 clips de vídeo con licencia gratuita del plan. La música ya estaba licenciada en el episodio 02. |
 | Runway y generación de imagen o vídeo con IA | 0 |
+
+## Control de calidad (5 de diciembre de 2026)
+- **Duración:** 66,5 s en los dos formatos, por debajo del máximo de 70 s.
+- **Formato del vídeo:** H.264 a 30 fps, en 1080×1920 y 1920×1080.
+- **Audio:** AAC a 320 kb/s en el máster y a 192 kb/s en la versión ligera.
+- **Sonoridad medida en el archivo final:** −14,0 LUFS integrados, pico −1,4 dBFS.
+- **Tamaño de los archivos:**
+
+  | Archivo | Tamaño |
+  |---|---|
+  | Máster vertical | 563 MB (crf 14) |
+  | Máster horizontal | 555 MB (crf 14) |
+  | Versión ligera (cada formato) | 68 MB |
+
+- **Revisión visual:** 16 fotogramas por formato, del gancho al cierre:
+  - Los subtítulos ocupan dos líneas como máximo y llevan las palabras clave en dorado.
+  - Las interfaces se integran en las pantallas, con las personas delante.
+  - El logotipo solo aparece en el cierre.
+- **Datos:** todos los nombres son ficticios y no hay cifras de resultados.
+- **Secuencias de Premiere:** los XML están bien formados. No se han podido abrir en Premiere desde este entorno.
