@@ -53,7 +53,8 @@ C = dict(
 S = []
 def seg(**k): S.append(k)
 
-seg(kind='screen', t0=0.0, t1=2.9, id='593707321', idh='537122279', src=1.0, srch=2.2, ui='db', uimode='hook', move='in', z0=1.0, z1=1.12)
+# Plano único y estable (monitor con marcadores, sin personas): continúa sin corte en el plano siguiente
+seg(kind='screen', t0=0.0, t1=2.9, id='2061531689', src=4.1, ui='db', uimode='hook', move='in', z0=1.0, z1=1.0, fx=0.5)
 seg(kind='screen', t0=2.9, t1=C['piensa'], id='2061531689', src=7.0, ui='db', uimode='hook2', move='in', z0=1.0, z1=1.18, fx=0.5, xf=0.25)
 seg(kind='gfx', t0=C['piensa'], t1=C['pero'], scene='olvido', xf=0.35)
 seg(kind='clip', t0=C['pero'], t1=C['con_el_tiempo'], id='692892068', src=0.2, speed=0.8, move='in', fx=0.5, xf=0.3)
@@ -65,7 +66,7 @@ seg(kind='gfx', t0=C['deja'] - 0.35, t1=C['decida'] + 0.1, scene='revision', xf=
 seg(kind='clip', t0=C['decida'] + 0.1, t1=C['enviarlos'] + 0.75, id='391423777', src=3.2, speed=1.0, move='in', fx=0.42, xf=0.0)
 seg(kind='gfx', t0=C['enviarlos'] + 0.75, t1=C['asi'] + 0.55, scene='revision', xf=0.0)
 seg(kind='clip', t0=C['asi'] + 0.55, t1=C['porque'], id='484631392', src=6.0, speed=1.0, move='in', fx=0.62, xf=0.3)
-seg(kind='screen', t0=C['porque'], t1=C['estan'], id='593707321', idh='537122279', src=3.6, srch=3.5, ui='db', uimode='lit', move='out', z0=1.18, z1=1.0, xf=0.35)
+seg(kind='screen', t0=C['porque'], t1=C['estan'], id='2061531689', src=9.65, speed=0.84, ui='db', uimode='lit', move='in', z0=1.0, z1=1.05, fx=0.5, xf=0.35)
 seg(kind='gfx', t0=C['estan'], t1=DURATION, scene='cierre', xf=0.5)
 
 

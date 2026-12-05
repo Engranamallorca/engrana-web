@@ -46,9 +46,7 @@ Los textos de la interfaz se cambian en `MOTION_GRAPHICS/ui/ui.html`. Después s
 ### Metraje (Adobe Stock)
 | ID | Uso |
 |---|---|
-| 593707321 | Monitor con pantalla verde, vertical (gancho y «base de datos») |
-| 537122279 | Hombre ante un monitor con pantalla verde (lo mismo en horizontal) |
-| 2061531689 | Monitor con marcadores, acercamiento (pregunta del gancho) |
+| 2061531689 | Monitor con marcadores, sin personas: abre el anuncio (gancho) y vuelve en «están dentro de tu propia base de datos» |
 | 692892068 | Archivadores apilados («con el tiempo…») |
 | 942128864 | Mujer pensativa («olvidados en una base de datos») |
 | 480976950 | Portátil con pantalla verde («En Engrana…») |
@@ -88,3 +86,8 @@ No aparecen correos, teléfonos, conversaciones reales ni empresas reales. El an
   - El logotipo solo aparece en el cierre.
 - **Datos:** todos los nombres son ficticios y no hay cifras de resultados.
 - **Secuencias de Premiere:** los XML están bien formados. No se han podido abrir en Premiere desde este entorno.
+
+### Cambios tras la revisión del cliente (5 de diciembre de 2026)
+- Se han quitado los planos del hombre ante la pantalla verde (Adobe Stock 593707321 y 537122279), porque se notaba el montaje y la imagen se movía demasiado.
+- En su lugar va el plano estable del monitor sin personas (2061531689), al principio y al final.
+- La causa del temblor estaba en el código: el encuadre seguía el centro de la pantalla fotograma a fotograma. Ahora todos los planos con pantalla usan un encuadre fijo.
