@@ -1,0 +1,20 @@
+Tus próximos clientes podrían estar ya en tu base de datos.
+
+En casi todas las empresas hay cientos de contactos que se quedaron a medias: un presupuesto que nadie siguió, un cliente que dejó de comprar, una conversación en una feria que no tuvo continuidad. No es falta de interés. Es falta de tiempo.
+
+En Engrana hemos desarrollado un sistema de captación y reactivación de clientes con inteligencia artificial:
+
+1. Consulta la base de datos comercial y localiza empresas sin una conversación reciente.
+2. Revisa el historial de llamadas, correos y presupuestos y reconstruye el contexto.
+3. Distingue si es un caso de captación o de reactivación.
+4. Prepara un mensaje personalizado para cada empresa, teniendo en cuenta lo que se habló.
+5. Lo deja como borrador en el correo y registra el seguimiento en el panel comercial.
+6. Evita repetir contactos y respeta los seguimientos recientes.
+
+El comercial revisa cada mensaje y decide cuándo enviarlo. No es un envío masivo: es recuperar conversaciones, una a una, con contexto.
+
+Lo hemos utilizado en una empresa de distribución industrial y nos ha permitido retomar el contacto con empresas que prácticamente ya se habían olvidado de nosotros.
+
+Si quieres ver cómo encajaría en tu empresa: www.engrana-mallorca.com
+
+#InteligenciaArtificial #VentasB2B #CRM #Automatización #DesarrolloDeNegocio #Pymes

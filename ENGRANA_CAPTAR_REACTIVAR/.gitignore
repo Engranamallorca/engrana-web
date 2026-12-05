@@ -1,0 +1,16 @@
+# Medios con licencia Adobe Stock: no redistribuir sueltos
+VIDEO_CLIPS/
+AUDIO/musica/
+# Archivos pesados (se entregan aparte)
+AUDIO/stems/
+AUDIO/mezcla_final_48k.wav
+VIDEO_FINAL/
+MOTION_GRAPHICS/*.mov
+MOTION_GRAPHICS/escenas/
+IMAGENES/*.png
+__pycache__/
+AUDIO/ambientes/
+AUDIO/locucion_editada_48k.wav
+PROYECTO_EDITABLE/build/
+MOTION_GRAPHICS/_base_sin_rotulos_*.mp4
+PORTADAS/_fondo_*.jpg

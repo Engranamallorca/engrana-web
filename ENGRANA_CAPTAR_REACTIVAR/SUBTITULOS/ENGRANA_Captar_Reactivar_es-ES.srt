@@ -1,0 +1,133 @@
+1
+00:00:00,440 --> 00:00:02,255
+¿Sabes cuántos clientes potenciales
+
+2
+00:00:02,255 --> 00:00:04,221
+puede estar perdiendo tu empresa…
+
+3
+00:00:04,221 --> 00:00:05,626
+sin darse cuenta?
+
+4
+00:00:05,626 --> 00:00:07,083
+Piensa en todas esas empresas
+
+5
+00:00:07,083 --> 00:00:08,714
+con las que hablaste hace meses.
+
+6
+00:00:08,714 --> 00:00:10,207
+Clientes que compraron.
+
+7
+00:00:10,207 --> 00:00:12,113
+Empresas que pidieron presupuesto.
+
+8
+00:00:12,113 --> 00:00:14,302
+O contactos que mostraron interés…
+
+9
+00:00:14,302 --> 00:00:16,759
+pero con los que nunca
+volviste a hablar.
+
+10
+00:00:16,759 --> 00:00:18,458
+Con el tiempo, esos contactos
+
+11
+00:00:18,458 --> 00:00:20,738
+quedan olvidados en una base de datos.
+
+12
+00:00:20,738 --> 00:00:22,817
+En Engrana hemos
+desarrollado un sistema
+
+13
+00:00:22,817 --> 00:00:25,873
+que utiliza inteligencia
+artificial para cambiar esto.
+
+14
+00:00:25,873 --> 00:00:27,788
+Analiza tu historial comercial,
+
+15
+00:00:27,788 --> 00:00:30,100
+identifica empresas
+con las que hace tiempo
+
+16
+00:00:30,100 --> 00:00:31,587
+que no existe contacto,
+
+17
+00:00:31,587 --> 00:00:33,873
+y estudia qué ocurrió en cada caso.
+
+18
+00:00:33,873 --> 00:00:36,627
+Después, prepara
+mensajes personalizados,
+
+19
+00:00:36,627 --> 00:00:39,165
+teniendo en cuenta las
+conversaciones anteriores,
+
+20
+00:00:39,165 --> 00:00:41,968
+las consultas y las
+oportunidades pendientes.
+
+21
+00:00:41,968 --> 00:00:43,003
+Y los deja preparados
+
+22
+00:00:43,003 --> 00:00:44,785
+para que tu comercial los revise…
+
+23
+00:00:44,785 --> 00:00:46,596
+y decida cuándo enviarlos.
+
+24
+00:00:46,596 --> 00:00:48,707
+Así hemos conseguido
+recuperar el contacto
+
+25
+00:00:48,707 --> 00:00:50,406
+con muchas empresas que prácticamente
+
+26
+00:00:50,406 --> 00:00:52,401
+ya se habían olvidado de nosotros.
+
+27
+00:00:52,401 --> 00:00:53,435
+Porque muchas veces,
+
+28
+00:00:53,435 --> 00:00:55,272
+tus próximas oportunidades comerciales
+
+29
+00:00:55,272 --> 00:00:57,795
+no están fuera, buscando
+nuevos clientes.
+
+30
+00:00:57,795 --> 00:01:00,645
+Están dentro de tu
+propia base de datos.
+
+31
+00:01:00,645 --> 00:01:04,291
+Engrana. Captar y reactivar clientes.

@@ -1,0 +1,983 @@
+{
+"words": [
+{
+"text": "¿Sabes",
+"type": "word",
+"start": 0.0,
+"end": 0.348
+},
+{
+"text": "cuántos",
+"type": "word",
+"start": 0.391,
+"end": 0.728
+},
+{
+"text": "clientes",
+"type": "word",
+"start": 0.76,
+"end": 1.161
+},
+{
+"text": "potenciales",
+"type": "word",
+"start": 1.204,
+"end": 1.763
+},
+{
+"text": "puede",
+"type": "word",
+"start": 1.815,
+"end": 2.026
+},
+{
+"text": "estar",
+"type": "word",
+"start": 2.069,
+"end": 2.301
+},
+{
+"text": "perdiendo",
+"type": "word",
+"start": 2.365,
+"end": 2.786
+},
+{
+"text": "tu",
+"type": "word",
+"start": 2.828,
+"end": 2.892
+},
+{
+"text": "empresa…",
+"type": "word",
+"start": 2.945,
+"end": 3.599
+},
+{
+"text": "sin",
+"type": "word",
+"start": 3.781,
+"end": 3.981
+},
+{
+"text": "darse",
+"type": "word",
+"start": 4.024,
+"end": 4.255
+},
+{
+"text": "cuenta?",
+"type": "word",
+"start": 4.287,
+"end": 4.805
+},
+{
+"text": "Piensa",
+"type": "word",
+"start": 5.186,
+"end": 5.503
+},
+{
+"text": "en",
+"type": "word",
+"start": 5.545,
+"end": 5.598
+},
+{
+"text": "todas",
+"type": "word",
+"start": 5.662,
+"end": 5.894
+},
+{
+"text": "esas",
+"type": "word",
+"start": 5.946,
+"end": 6.136
+},
+{
+"text": "empresas",
+"type": "word",
+"start": 6.189,
+"end": 6.59
+},
+{
+"text": "con",
+"type": "word",
+"start": 6.643,
+"end": 6.738
+},
+{
+"text": "las",
+"type": "word",
+"start": 6.77,
+"end": 6.865
+},
+{
+"text": "que",
+"type": "word",
+"start": 6.907,
+"end": 6.97
+},
+{
+"text": "hablaste",
+"type": "word",
+"start": 6.991,
+"end": 7.34
+},
+{
+"text": "hace",
+"type": "word",
+"start": 7.382,
+"end": 7.572
+},
+{
+"text": "meses.",
+"type": "word",
+"start": 7.614,
+"end": 8.11
+},
+{
+"text": "Clientes",
+"type": "word",
+"start": 8.274,
+"end": 8.748
+},
+{
+"text": "que",
+"type": "word",
+"start": 8.791,
+"end": 8.854
+},
+{
+"text": "compraron.",
+"type": "word",
+"start": 8.906,
+"end": 9.604
+},
+{
+"text": "Empresas",
+"type": "word",
+"start": 9.767,
+"end": 10.242
+},
+{
+"text": "que",
+"type": "word",
+"start": 10.285,
+"end": 10.348
+},
+{
+"text": "pidieron",
+"type": "word",
+"start": 10.39,
+"end": 10.717
+},
+{
+"text": "presupuesto.",
+"type": "word",
+"start": 10.759,
+"end": 11.509
+},
+{
+"text": "O",
+"type": "word",
+"start": 11.673,
+"end": 11.746
+},
+{
+"text": "contactos",
+"type": "word",
+"start": 11.821,
+"end": 12.295
+},
+{
+"text": "que",
+"type": "word",
+"start": 12.338,
+"end": 12.401
+},
+{
+"text": "mostraron",
+"type": "word",
+"start": 12.443,
+"end": 12.875
+},
+{
+"text": "interés…",
+"type": "word",
+"start": 12.928,
+"end": 13.625
+},
+{
+"text": "pero",
+"type": "word",
+"start": 13.862,
+"end": 14.063
+},
+{
+"text": "con",
+"type": "word",
+"start": 14.115,
+"end": 14.221
+},
+{
+"text": "los",
+"type": "word",
+"start": 14.263,
+"end": 14.39
+},
+{
+"text": "que",
+"type": "word",
+"start": 14.453,
+"end": 14.537
+},
+{
+"text": "nunca",
+"type": "word",
+"start": 14.611,
+"end": 14.907
+},
+{
+"text": "volviste",
+"type": "word",
+"start": 14.949,
+"end": 15.393
+},
+{
+"text": "a",
+"type": "word",
+"start": 15.445,
+"end": 15.466
+},
+{
+"text": "hablar.",
+"type": "word",
+"start": 15.487,
+"end": 16.046
+},
+{
+"text": "Con",
+"type": "word",
+"start": 16.319,
+"end": 16.467
+},
+{
+"text": "el",
+"type": "word",
+"start": 16.509,
+"end": 16.573
+},
+{
+"text": "tiempo,",
+"type": "word",
+"start": 16.625,
+"end": 17.175
+},
+{
+"text": "esos",
+"type": "word",
+"start": 17.237,
+"end": 17.512
+},
+{
+"text": "contactos",
+"type": "word",
+"start": 17.554,
+"end": 17.986
+},
+{
+"text": "quedan",
+"type": "word",
+"start": 18.018,
+"end": 18.23
+},
+{
+"text": "olvidados",
+"type": "word",
+"start": 18.293,
+"end": 18.757
+},
+{
+"text": "en",
+"type": "word",
+"start": 18.81,
+"end": 18.863
+},
+{
+"text": "una",
+"type": "word",
+"start": 18.926,
+"end": 19.032
+},
+{
+"text": "base",
+"type": "word",
+"start": 19.074,
+"end": 19.285
+},
+{
+"text": "de",
+"type": "word",
+"start": 19.338,
+"end": 19.412
+},
+{
+"text": "datos.",
+"type": "word",
+"start": 19.454,
+"end": 19.971
+},
+{
+"text": "En",
+"type": "word",
+"start": 20.298,
+"end": 20.435
+},
+{
+"text": "Engrana",
+"type": "word",
+"start": 20.498,
+"end": 20.91
+},
+{
+"text": "hemos",
+"type": "word",
+"start": 20.974,
+"end": 21.237
+},
+{
+"text": "desarrollado",
+"type": "word",
+"start": 21.279,
+"end": 21.817
+},
+{
+"text": "un",
+"type": "word",
+"start": 21.849,
+"end": 21.892
+},
+{
+"text": "sistema",
+"type": "word",
+"start": 21.945,
+"end": 22.335
+},
+{
+"text": "que",
+"type": "word",
+"start": 22.377,
+"end": 22.451
+},
+{
+"text": "utiliza",
+"type": "word",
+"start": 22.493,
+"end": 22.873
+},
+{
+"text": "inteligencia",
+"type": "word",
+"start": 22.925,
+"end": 23.591
+},
+{
+"text": "artificial",
+"type": "word",
+"start": 23.612,
+"end": 24.182
+},
+{
+"text": "para",
+"type": "word",
+"start": 24.245,
+"end": 24.404
+},
+{
+"text": "cambiar",
+"type": "word",
+"start": 24.435,
+"end": 24.773
+},
+{
+"text": "esto.",
+"type": "word",
+"start": 24.825,
+"end": 25.269
+},
+{
+"text": "Analiza",
+"type": "word",
+"start": 25.433,
+"end": 25.928
+},
+{
+"text": "tu",
+"type": "word",
+"start": 25.971,
+"end": 26.055
+},
+{
+"text": "historial",
+"type": "word",
+"start": 26.087,
+"end": 26.488
+},
+{
+"text": "comercial,",
+"type": "word",
+"start": 26.541,
+"end": 27.185
+},
+{
+"text": "identifica",
+"type": "word",
+"start": 27.348,
+"end": 28.003
+},
+{
+"text": "empresas",
+"type": "word",
+"start": 28.024,
+"end": 28.541
+},
+{
+"text": "con",
+"type": "word",
+"start": 28.605,
+"end": 28.721
+},
+{
+"text": "las",
+"type": "word",
+"start": 28.774,
+"end": 28.889
+},
+{
+"text": "que",
+"type": "word",
+"start": 28.942,
+"end": 29.016
+},
+{
+"text": "hace",
+"type": "word",
+"start": 29.058,
+"end": 29.248
+},
+{
+"text": "tiempo",
+"type": "word",
+"start": 29.291,
+"end": 29.618
+},
+{
+"text": "que",
+"type": "word",
+"start": 29.66,
+"end": 29.724
+},
+{
+"text": "no",
+"type": "word",
+"start": 29.765,
+"end": 29.839
+},
+{
+"text": "existe",
+"type": "word",
+"start": 29.882,
+"end": 30.283
+},
+{
+"text": "contacto,",
+"type": "word",
+"start": 30.335,
+"end": 30.947
+},
+{
+"text": "y",
+"type": "word",
+"start": 31.147,
+"end": 31.211
+},
+{
+"text": "estudia",
+"type": "word",
+"start": 31.285,
+"end": 31.675
+},
+{
+"text": "qué",
+"type": "word",
+"start": 31.738,
+"end": 31.855
+},
+{
+"text": "ocurrió",
+"type": "word",
+"start": 31.928,
+"end": 32.372
+},
+{
+"text": "en",
+"type": "word",
+"start": 32.425,
+"end": 32.488
+},
+{
+"text": "cada",
+"type": "word",
+"start": 32.562,
+"end": 32.762
+},
+{
+"text": "caso.",
+"type": "word",
+"start": 32.805,
+"end": 33.269
+},
+{
+"text": "Después,",
+"type": "word",
+"start": 33.433,
+"end": 34.055
+},
+{
+"text": "prepara",
+"type": "word",
+"start": 34.219,
+"end": 34.546
+},
+{
+"text": "mensajes",
+"type": "word",
+"start": 34.588,
+"end": 35.074
+},
+{
+"text": "personalizados,",
+"type": "word",
+"start": 35.126,
+"end": 36.024
+},
+{
+"text": "teniendo",
+"type": "word",
+"start": 36.187,
+"end": 36.577
+},
+{
+"text": "en",
+"type": "word",
+"start": 36.609,
+"end": 36.651
+},
+{
+"text": "cuenta",
+"type": "word",
+"start": 36.704,
+"end": 36.978
+},
+{
+"text": "las",
+"type": "word",
+"start": 37.01,
+"end": 37.105
+},
+{
+"text": "conversaciones",
+"type": "word",
+"start": 37.147,
+"end": 37.781
+},
+{
+"text": "anteriores,",
+"type": "word",
+"start": 37.834,
+"end": 38.562
+},
+{
+"text": "las",
+"type": "word",
+"start": 38.725,
+"end": 38.863
+},
+{
+"text": "consultas",
+"type": "word",
+"start": 38.905,
+"end": 39.506
+},
+{
+"text": "y",
+"type": "word",
+"start": 39.675,
+"end": 39.739
+},
+{
+"text": "las",
+"type": "word",
+"start": 39.813,
+"end": 39.908
+},
+{
+"text": "oportunidades",
+"type": "word",
+"start": 39.971,
+"end": 40.615
+},
+{
+"text": "pendientes.",
+"type": "word",
+"start": 40.657,
+"end": 41.365
+},
+{
+"text": "Y",
+"type": "word",
+"start": 41.528,
+"end": 41.581
+},
+{
+"text": "los",
+"type": "word",
+"start": 41.665,
+"end": 41.782
+},
+{
+"text": "deja",
+"type": "word",
+"start": 41.814,
+"end": 41.993
+},
+{
+"text": "preparados",
+"type": "word",
+"start": 42.025,
+"end": 42.499
+},
+{
+"text": "para",
+"type": "word",
+"start": 42.563,
+"end": 42.711
+},
+{
+"text": "que",
+"type": "word",
+"start": 42.764,
+"end": 42.826
+},
+{
+"text": "tu",
+"type": "word",
+"start": 42.879,
+"end": 42.954
+},
+{
+"text": "comercial",
+"type": "word",
+"start": 42.995,
+"end": 43.407
+},
+{
+"text": "los",
+"type": "word",
+"start": 43.449,
+"end": 43.555
+},
+{
+"text": "revise…",
+"type": "word",
+"start": 43.607,
+"end": 44.145
+},
+{
+"text": "y",
+"type": "word",
+"start": 44.345,
+"end": 44.462
+},
+{
+"text": "decida",
+"type": "word",
+"start": 44.546,
+"end": 44.874
+},
+{
+"text": "cuándo",
+"type": "word",
+"start": 44.915,
+"end": 45.19
+},
+{
+"text": "enviarlos.",
+"type": "word",
+"start": 45.211,
+"end": 45.865
+},
+{
+"text": "Así",
+"type": "word",
+"start": 46.156,
+"end": 46.473
+},
+{
+"text": "hemos",
+"type": "word",
+"start": 46.515,
+"end": 46.705
+},
+{
+"text": "conseguido",
+"type": "word",
+"start": 46.757,
+"end": 47.19
+},
+{
+"text": "recuperar",
+"type": "word",
+"start": 47.265,
+"end": 47.665
+},
+{
+"text": "el",
+"type": "word",
+"start": 47.707,
+"end": 47.76
+},
+{
+"text": "contacto",
+"type": "word",
+"start": 47.824,
+"end": 48.225
+},
+{
+"text": "con",
+"type": "word",
+"start": 48.267,
+"end": 48.362
+},
+{
+"text": "muchas",
+"type": "word",
+"start": 48.394,
+"end": 48.678
+},
+{
+"text": "empresas",
+"type": "word",
+"start": 48.732,
+"end": 49.143
+},
+{
+"text": "que",
+"type": "word",
+"start": 49.195,
+"end": 49.259
+},
+{
+"text": "prácticamente",
+"type": "word",
+"start": 49.301,
+"end": 49.914
+},
+{
+"text": "ya",
+"type": "word",
+"start": 49.966,
+"end": 50.072
+},
+{
+"text": "se",
+"type": "word",
+"start": 50.125,
+"end": 50.188
+},
+{
+"text": "habían",
+"type": "word",
+"start": 50.22,
+"end": 50.473
+},
+{
+"text": "olvidado",
+"type": "word",
+"start": 50.525,
+"end": 50.948
+},
+{
+"text": "de",
+"type": "word",
+"start": 51.001,
+"end": 51.054
+},
+{
+"text": "nosotros.",
+"type": "word",
+"start": 51.095,
+"end": 51.729
+},
+{
+"text": "Porque",
+"type": "word",
+"start": 51.961,
+"end": 52.204
+},
+{
+"text": "muchas",
+"type": "word",
+"start": 52.235,
+"end": 52.489
+},
+{
+"text": "veces,",
+"type": "word",
+"start": 52.531,
+"end": 52.975
+},
+{
+"text": "tus",
+"type": "word",
+"start": 52.995,
+"end": 53.122
+},
+{
+"text": "próximas",
+"type": "word",
+"start": 53.165,
+"end": 53.565
+},
+{
+"text": "oportunidades",
+"type": "word",
+"start": 53.629,
+"end": 54.252
+},
+{
+"text": "comerciales",
+"type": "word",
+"start": 54.294,
+"end": 54.779
+},
+{
+"text": "no",
+"type": "word",
+"start": 54.832,
+"end": 54.895
+},
+{
+"text": "están",
+"type": "word",
+"start": 54.937,
+"end": 55.127
+},
+{
+"text": "fuera,",
+"type": "word",
+"start": 55.18,
+"end": 55.645
+},
+{
+"text": "buscando",
+"type": "word",
+"start": 55.761,
+"end": 56.162
+},
+{
+"text": "nuevos",
+"type": "word",
+"start": 56.204,
+"end": 56.468
+},
+{
+"text": "clientes.",
+"type": "word",
+"start": 56.489,
+"end": 57.154
+},
+{
+"text": "Están",
+"type": "word",
+"start": 57.355,
+"end": 57.755
+},
+{
+"text": "dentro",
+"type": "word",
+"start": 57.84,
+"end": 58.22
+},
+{
+"text": "de",
+"type": "word",
+"start": 58.273,
+"end": 58.336
+},
+{
+"text": "tu",
+"type": "word",
+"start": 58.378,
+"end": 58.463
+},
+{
+"text": "propia",
+"type": "word",
+"start": 58.505,
+"end": 58.832
+},
+{
+"text": "base",
+"type": "word",
+"start": 58.875,
+"end": 59.127
+},
+{
+"text": "de",
+"type": "word",
+"start": 59.191,
+"end": 59.255
+},
+{
+"text": "datos.",
+"type": "word",
+"start": 59.307,
+"end": 59.94
+},
+{
+"text": "Engrana.",
+"type": "word",
+"start": 60.205,
+"end": 60.869
+},
+{
+"text": "Captar",
+"type": "word",
+"start": 61.233,
+"end": 61.76
+},
+{
+"text": "y",
+"type": "word",
+"start": 61.813,
+"end": 61.834
+},
+{
+"text": "reactivar",
+"type": "word",
+"start": 61.908,
+"end": 62.425
+},
+{
+"text": "clientes.",
+"type": "word",
+"start": 62.478,
+"end": 63.291
+}
+],
+"nota": "tiempos tras acortar pausas y tempo x1.1"
+}

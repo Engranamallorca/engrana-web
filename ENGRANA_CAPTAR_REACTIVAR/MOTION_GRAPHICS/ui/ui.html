@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Engrana · interfaz ficticia para el anuncio</title>
+<!-- Interfaz FICTICIA de demostración. Todas las empresas, personas y datos son inventados. -->
+<style>
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-wght-normal.woff2) format('woff2');font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-ext-wght-normal.woff2) format('woff2');font-weight:200 800;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--g9:#082820;--g8:#103D33;--g7:#1B5244;--g5:#3E7A69;--gold:#E5A52F;--gold2:#F3C46A;--cream:#F5F3EC;--paper:#FBFAF6;--ink:#17231F;--mut:#66736E;--line:#E4E1D6;--amber:#C9821A;--blue:#3B6E8F}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+#root{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+/* ---------- aplicación (pantallas) ---------- */
+.app{position:absolute;inset:0;background:var(--cream);display:flex;overflow:hidden}
+.side{width:15%;background:var(--g8);color:#DCE7E2;padding:2.2% 1.4%;display:flex;flex-direction:column;gap:1.1em;font-size:1em}
+.side .brandmark{display:flex;align-items:center;gap:.6em;color:#fff;font-weight:800;font-size:1.05em;margin-bottom:1.2em;letter-spacing:.01em}
+.side .brandmark i{width:1.4em;height:1.4em;border-radius:.4em;background:var(--g5);display:inline-block}
+.side .nav{display:flex;align-items:center;gap:.7em;padding:.55em .7em;border-radius:.6em;opacity:.8;font-weight:600}
+.side .nav b{width:.9em;height:.9em;border-radius:.25em;border:2px solid currentColor;opacity:.8}
+.side .nav.on{background:rgba(255,255,255,.12);opacity:1;color:#fff}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:9%;min-height:3.2em;display:flex;align-items:center;gap:1em;padding:0 2.4%;border-bottom:1px solid var(--line);background:var(--paper)}
+.top h1{font-size:1.45em;font-weight:800;letter-spacing:-.01em}
+.top .search{margin-left:auto;width:32%;height:2.2em;border:1px solid var(--line);border-radius:.6em;background:#fff;color:#9AA39F;display:flex;align-items:center;padding:0 .8em;font-size:.9em}
+.top .avatar{width:2.1em;height:2.1em;border-radius:50%;background:#D9D3C3;color:var(--g8);font-weight:800;display:grid;place-items:center;font-size:.85em}
+.filters{display:flex;gap:.6em;padding:1.1% 2.4%;font-size:.88em}
+.chip{display:inline-flex;align-items:center;gap:.45em;padding:.32em .8em;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:600;color:var(--mut);white-space:nowrap}
+.chip.on{background:var(--g8);color:#fff;border-color:var(--g8)}
+.chip.gold{background:#FDF1DA;color:#8A5A07;border-color:#F0D49A}
+.chip.green{background:#E1EFE9;color:#1B5244;border-color:#BBD9CC}
+.chip.grey{background:#EFEDE6;color:#77807C;border-color:#E2DFD5}
+.chip.slate{background:#E6EDF1;color:#2E5770;border-color:#C9D8E1}
+.chip.amber{background:#fff;color:#A0650C;border-color:#E9B864;border-style:dashed}
+.chip .dot{width:.55em;height:.55em;border-radius:50%;background:currentColor}
+.tablewrap{flex:1;position:relative;overflow:hidden;margin:0 2.4% 2%;background:#fff;border:1px solid var(--line);border-radius:.9em}
+.thead,.row{display:grid;grid-template-columns:2.3fr 1.6fr 1.35fr 1.5fr;align-items:center;padding:0 1.6em}
+.thead{height:2.7em;font-size:.78em;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line);background:var(--paper);position:relative;z-index:2}
+.rows{position:absolute;left:0;right:0;top:2.1em}
+.row{height:3.05em;border-bottom:1px solid #F0EEE7;font-size:1em;position:relative}
+.row .co{font-weight:700;display:flex;align-items:center;gap:.7em;white-space:nowrap;overflow:hidden}
+.row .co .lg{width:1.85em;height:1.85em;border-radius:.45em;display:grid;place-items:center;font-size:.72em;font-weight:800;color:#fff;flex:none}
+.row .sec{color:var(--mut);font-size:.92em;white-space:nowrap}
+.age{font-weight:700;display:flex;align-items:center;gap:.45em;white-space:nowrap}
+.age.old{color:#B36F0D}.age.recent{color:var(--g5)}
+.age .clk{width:.85em;height:.85em;border:2px solid currentColor;border-radius:50%;position:relative}
+.row .glow{position:absolute;inset:0;background:linear-gradient(90deg,rgba(229,165,47,.22),rgba(229,165,47,.04));opacity:0}
+.row .bar{position:absolute;left:0;top:12%;bottom:12%;width:.32em;border-radius:0 4px 4px 0;background:var(--gold);opacity:0}
+/* ---------- kanban ---------- */
+.kan{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2%;padding:1.2% 2.4% 2.4%}
+.col{background:#EFECE3;border-radius:.9em;padding:.8em;display:flex;flex-direction:column;gap:.65em}
+.col h3{font-size:.82em;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);display:flex;justify-content:space-between;align-items:center;padding:.2em .2em .3em}
+.card{background:#fff;border-radius:.7em;padding:.75em .85em;box-shadow:0 1px 2px rgba(0,0,0,.06);border:1px solid #ECE9E0}
+.card .n{font-weight:800;font-size:.98em}
+.card .m{font-size:.8em;color:var(--mut);margin-top:.25em}
+.card .tags{margin-top:.5em;display:flex;gap:.35em;flex-wrap:wrap;font-size:.78em}
+/* ---------- escenas a pantalla completa ---------- */
+.stage{position:absolute;inset:0;overflow:hidden}
+.dark{background:radial-gradient(120% 90% at 50% 40%,#123F34 0%,#0A2C24 55%,#06201A 100%)}
+.grain{position:absolute;inset:0;opacity:.06;background-image:radial-gradient(rgba(255,255,255,.6) 1px,transparent 1px);background-size:3px 3px;mix-blend-mode:overlay}
+.paperbg{background:linear-gradient(180deg,#F7F5EF,#EFEBE1)}
+.win{position:absolute;background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(3,20,15,.35),0 4px 14px rgba(3,20,15,.18);overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+.win .wbar{height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--line);font-size:17px;font-weight:700;color:var(--mut)}
+.win .wbar i{width:12px;height:12px;border-radius:50%;background:#DDD8CB}
+.win .wbody{padding:22px 26px;font-size:21px;line-height:1.45}
+.lbl{font-size:15px;text-transform:uppercase;letter-spacing:.09em;font-weight:800;color:var(--mut)}
+.big{position:absolute;font-weight:800;letter-spacing:-.02em;color:var(--cream);text-transform:uppercase;line-height:.98}
+.gold{color:var(--gold)}
+.line{height:12px;border-radius:6px;background:#ECE9E1;margin:10px 0}
+.tl{position:relative;padding-left:34px}
+.tl:before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:#E2DED3}
+.ev{position:relative;margin-bottom:16px;border-radius:12px;padding:10px 14px;transition:none}
+.ev:before{content:"";position:absolute;left:-29px;top:16px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #BFC7C3}
+.ev .d{font-size:15px;color:var(--mut);font-weight:700}
+.ev .t{font-size:20px;font-weight:700;margin-top:2px}
+.ev.hot{background:#FDF3DF;outline:2px solid #EFC979}
+.ev.hot:before{border-color:var(--gold);background:var(--gold)}
+.step{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;letter-spacing:.05em;color:rgba(245,243,236,.42);text-transform:uppercase;white-space:nowrap}
+.step .n{width:34px;height:34px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:16px;flex:none}
+.step.on{color:var(--cream)}.step.on .n{background:var(--gold);border-color:var(--gold);color:var(--g9)}
+.step.done{color:rgba(245,243,236,.75)}.step.done .n{background:rgba(229,165,47,.25);border-color:var(--gold);color:var(--gold)}
+.arrow{height:2px;background:rgba(245,243,236,.25);position:relative;flex:1;min-width:20px}
+.arrow i{position:absolute;left:0;top:0;bottom:0;background:var(--gold)}
+.typing{white-space:pre-wrap}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--g8);vertical-align:-.15em;margin-left:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:12px;font-weight:800;font-size:20px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.btn.pri{background:var(--g8);color:#fff;border-color:var(--g8)}
+.cursor{position:absolute;width:34px;height:34px;z-index:50}
+.toast{position:absolute;border-radius:16px;background:#fff;box-shadow:0 22px 60px rgba(3,20,15,.35);padding:18px 22px;display:flex;gap:16px;align-items:flex-start}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;font-weight:800;color:#fff;font-size:19px}
+svg{overflow:visible}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// =====================================================================================================
+// Utilidades de animación (todo es determinista: render(escena, T) dibuja el fotograma del instante T)
+// =====================================================================================================
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const rp=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const st=(el,o)=>{if(el)for(const k in o)el.style[k]=o[k]};
+let C={}, FMT='h', BUILT='';
+const W=()=>innerWidth, H=()=>innerHeight;
+
+// ---------------------------------------------------------------- datos ficticios
+const PAL=['#2F6B5A','#7A5C2E','#3B6E8F','#8A4B3C','#4F5D75','#6B7F3A','#9A6A1B','#5A4E7A'];
+const COMP=[
+ ['Metalúrgica Orvalle','Calderería','hace 14 meses','old','Sin seguimiento','grey'],
+ ['Hidrotec Brumal','Mantenimiento industrial','hace 13 meses','old','Sin seguimiento','grey'],
+ ['Suministros Alcaire','Ferretería profesional','hace 2 años','old','Presupuesto sin respuesta','grey'],
+ ['Climatización Ventisca','Instalaciones','hace 11 meses','old','Sin seguimiento','grey'],
+ ['Envases Lunar','Packaging','hace 12 días','recent','Seguimiento reciente','green'],
+ ['Maderas Roblecano','Carpintería','hace 18 meses','old','Sin seguimiento','grey'],
+ ['Electro Fadrell','Material eléctrico','hace 9 meses','old','Interesado','gold'],
+ ['Transportes Cierzo Sur','Logística','hace 16 meses','old','Sin seguimiento','grey'],
+ ['Agroquímica Senda','Agrícola','hace 3 semanas','recent','Cliente','green'],
+ ['Recambios Tordera Nova','Automoción','hace 20 meses','old','Sin seguimiento','grey'],
+ ['Inox Canterol','Acero inoxidable','hace 10 meses','old','Presupuesto sin respuesta','grey'],
+ ['Pinturas Almagre','Pinturas','hace 15 meses','old','Sin seguimiento','grey'],
+ ['Talleres Marfuz','Mecanizado','hace 8 meses','old','Contactado','slate'],
+ ['Fontanería Aljibe','Fontanería','hace 2 años','old','Sin seguimiento','grey'],
+ ['Bombas Riscal','Bombeo','hace 12 meses','old','Sin seguimiento','grey'],
+ ['Plásticos Ondel','Inyección de plástico','hace 17 meses','old','Interesado','gold'],
+ ['Ferrallas Quiroa','Construcción','hace 7 meses','old','Sin seguimiento','grey'],
+ ['Distribuciones Albercia','Distribución','hace 19 meses','old','Cliente','green'],
+ ['Hostelería Brisamar','Hostelería','hace 11 meses','old','Sin seguimiento','grey'],
+ ['Construcciones Peñalta','Construcción','hace 2 años','old','Presupuesto sin respuesta','grey'],
+ ['Cerámicas Torrebaja','Cerámica','hace 14 meses','old','Sin seguimiento','grey'],
+ ['Vidrios Lumbral','Vidrio técnico','hace 9 meses','old','Sin seguimiento','grey'],
+ ['Grúas Altamar','Elevación','hace 13 meses','old','Contactado','slate'],
+ ['Embalajes Corbera','Packaging','hace 2 años','old','Sin seguimiento','grey'],
+ ['Laboratorios Nivea Sur','Análisis','hace 10 meses','old','Sin seguimiento','grey'],
+ ['Aislamientos Ferral','Aislamiento','hace 15 meses','old','Interesado','gold'],
+ ['Carpintería Avellar','Carpintería metálica','hace 16 meses','old','Sin seguimiento','grey'],
+ ['Riegos Valdemora','Riego','hace 8 meses','old','Sin seguimiento','grey'],
+];
+COMP[24][0]='Laboratorios Nevasur';
+const ini=n=>n.split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('');
+
+function rowHTML(c,i){
+  return `<div class="row" data-i="${i}"><div class="glow"></div><div class="bar"></div>
+  <div class="co"><span class="lg" style="background:${PAL[i%PAL.length]}">${ini(c[0])}</span>${c[0]}</div>
+  <div class="sec">${c[1]}</div>
+  <div class="age ${c[3]}"><span class="clk"></span>${c[2]}</div>
+  <div><span class="chip ${c[5]} st">${c[4]}</span></div></div>`;
+}
+
+// =====================================================================================================
+// PANTALLAS (se incrustan en los monitores en croma)
+// =====================================================================================================
+function buildDB(mode){
+  const n=mode==='lit'?COMP.length:COMP.length*3;
+  let rows='';for(let i=0;i<n;i++)rows+=rowHTML(COMP[i%COMP.length],i);
+  $('#root').innerHTML=`<div class="app" style="font-size:${W()/80}px">
+   <div class="side"><div class="brandmark"><i></i>Panel comercial</div>
+    <div class="nav"><b></b>Inicio</div><div class="nav on"><b></b>Empresas</div><div class="nav"><b></b>Oportunidades</div>
+    <div class="nav"><b></b>Correo</div><div class="nav"><b></b>Seguimientos</div></div>
+   <div class="main"><div class="top"><h1>Empresas</h1><div class="search">Buscar empresa, sector o contacto…</div><div class="avatar">LC</div></div>
+    <div class="filters"><span class="chip on">Todas</span><span class="chip">Clientes</span><span class="chip">Presupuestos</span><span class="chip amber" id="fage">Sin contacto &gt; 6 meses</span><span class="chip" style="margin-left:auto">Ordenar: último contacto</span></div>
+    <div class="tablewrap"><div class="thead"><div>Empresa</div><div>Sector</div><div>Último contacto</div><div>Estado</div></div>
+    <div class="rows" id="rows">${rows}</div></div></div></div>`;
+}
+function renderDB(T,mode,t0){
+  const t=T-t0, rows=$('#rows'), rh=$('.row').offsetHeight;
+  if(mode==='hook'){ // desplazamiento lento por cientos de empresas
+    st(rows,{transform:`translateY(${-t*rh*1.6}px)`});
+  } else if(mode==='hook2'){ // más rápido: «cientos de empresas»; la columna de último contacto se destaca
+    st(rows,{transform:`translateY(${-(4*rh)-t*rh*3.2}px)`});
+    $$('.age.old').forEach(e=>st(e,{color:`rgb(${lerp(179,214,rp(t,.4,1.2))},${lerp(111,128,rp(t,.4,1.2))},13)`}));
+    st($('#fage'),{background:rp(t,.3,.8)>0?`rgba(229,165,47,${.18*rp(t,.3,.8)})`:''});
+  } else if(mode==='lit'){ // las oportunidades se iluminan dentro de la propia base de datos
+    st(rows,{transform:`translateY(${-t*rh*.35}px)`});
+    const lit=[0,3,6,10,13,15,19,22,25];
+    $$('.row').forEach(r=>{const i=+r.dataset.i,k=lit.indexOf(i); if(k<0){st(r,{opacity:lerp(1,.55,rp(t,.6,1.6))});return}
+      const a=eo(rp(t,.5+k*.42,1.0+k*.42));
+      st(r.querySelector('.glow'),{opacity:a});st(r.querySelector('.bar'),{opacity:a});
+      const s=r.querySelector('.st'); if(a>.3){s.className='chip st '+(k%3===1?'green':'gold');s.textContent=k%3===1?'Conversación activa':'Oportunidad detectada'}});
+  }
+}
+
+function buildPanel(full){
+  const cols=[['Cliente','green',['Agroquímica Senda','Distribuciones Albercia']],['Interesado','gold',['Electro Fadrell','Plásticos Ondel','Aislamientos Ferral']],
+    ['Contactado','slate',['Talleres Marfuz','Grúas Altamar']],['Seguimiento pendiente','amber',['Metalúrgica Orvalle','Hidrotec Brumal','Inox Canterol']]];
+  const meta={'Metalúrgica Orvalle':'Presupuesto · mar. 2025','Hidrotec Brumal':'Feria · oct. 2025','Inox Canterol':'Llamada · ene. 2026',
+   'Agroquímica Senda':'Pedido · hace 3 semanas','Distribuciones Albercia':'Última compra · 2025','Electro Fadrell':'Consulta · hace 9 meses',
+   'Plásticos Ondel':'Catálogo enviado','Aislamientos Ferral':'Visita · 2025','Talleres Marfuz':'Correo · hace 8 meses','Grúas Altamar':'Llamada · hace 13 meses'};
+  const v=V(); const fs=full?(v?25:22):W()/70;
+  const box=full?(v?'left:0;right:0;top:0;height:1150px':'left:0;top:0;bottom:0;width:66%'):'inset:0';
+  $('#root').innerHTML=`<div class="stage paperbg"></div><div class="app" style="font-size:${fs}px;${box}">
+   <div class="side" style="${full&&v?'display:none':''}"><div class="brandmark"><i></i>Panel comercial</div>
+    <div class="nav"><b></b>Inicio</div><div class="nav"><b></b>Empresas</div><div class="nav on"><b></b>Oportunidades</div>
+    <div class="nav"><b></b>Correo</div><div class="nav"><b></b>Seguimientos</div></div>
+   <div class="main"><div class="top"><h1>Oportunidades</h1><div class="search">Buscar…</div><div class="avatar">LC</div></div>
+   <div class="kan" style="${full&&v?'grid-template-columns:1fr 1fr;gap:16px':''}">${cols.map(([n,c,cs])=>`<div class="col"><h3><span>${n}</span><span class="chip ${c}" style="font-size:.85em;padding:.1em .6em">${cs.length}</span></h3>
+     ${cs.map((x,i)=>`<div class="card" data-n="${x}"><div class="n">${x}</div><div class="m">${meta[x]}</div><div class="tags"><span class="chip ${c}">${n}</span></div></div>`).join('')}</div>`).join('')}
+   </div></div></div>
+   <svg id="wire" class="abs" style="inset:0;width:100%;height:100%;pointer-events:none"></svg>
+   <div id="mail" class="win" style="opacity:0"></div>`;
+}
+function renderPanelLaptop(T,t0){
+  const t=T-t0;
+  $$('.card').forEach((c,i)=>{const a=eo(rp(t,.1+i*.09,.5+i*.09));st(c,{opacity:a,transform:`translateY(${(1-a)*14}px)`})});
+}
+
+// =====================================================================================================
+// ESCENAS A PANTALLA COMPLETA
+// =====================================================================================================
+const V=()=>FMT==='v';
+
+// ---------------------------------------------------------------- 2 · OLVIDO: lo que se queda atrás
+function buildOlvido(){
+  const v=V();
+  const P=v?{mail:[50,720,640],ficha:[420,850,610],presu:[70,1040,560],lista:[560,1120,480],act:[110,1260,620]}
+           :{mail:[880,90,640],ficha:[1340,240,520],presu:[980,450,520],lista:[1430,560,430],act:[900,690,560]};
+  const cards=[
+   {id:'mail',rot:-4,html:`<div class="wbar"><i></i><i></i><i></i>&nbsp;Correo</div><div class="wbody">
+     <div class="lbl">Re: Consulta de tarifas 2025</div><div style="margin-top:10px;font-weight:700">Marta · Metalúrgica Orvalle</div>
+     <div style="color:#55625D;margin-top:6px">«Gracias por el presupuesto. Lo revisamos y os decimos algo la semana que viene.»</div>
+     <div style="margin-top:14px" class="chip grey">14 feb. 2025 · sin respuesta posterior</div></div>`},
+   {id:'ficha',rot:3,html:`<div class="wbar"><i></i><i></i><i></i>&nbsp;Ficha de cliente</div><div class="wbody">
+     <div style="font-size:1.2em;font-weight:800">Distribuciones Albercia</div><div style="color:#66736E">Distribución · cliente desde 2021</div>
+     <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><span class="chip green">Cliente</span><span class="chip grey">Última compra: oct. 2024</span></div></div>`},
+   {id:'presu',rot:-2,html:`<div class="wbar"><i></i><i></i><i></i>&nbsp;Presupuesto P-0412.pdf</div><div class="wbody">
+     <div class="lbl">Presupuesto</div><div style="font-weight:800;font-size:1.12em;margin-top:6px">Suministros Alcaire</div>
+     <div class="line" style="width:92%"></div><div class="line" style="width:78%"></div><div class="line" style="width:85%"></div>
+     <div class="chip grey" style="margin-top:8px">Enviado · pendiente de respuesta</div></div>`},
+   {id:'lista',rot:2.5,html:`<div class="wbar"><i></i><i></i><i></i>&nbsp;Empresas</div><div class="wbody" style="padding:12px 20px">
+     ${[['Hidrotec Brumal','13 meses'],['Maderas Roblecano','18 meses'],['Pinturas Almagre','15 meses'],['Bombas Riscal','12 meses']].map(r=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #F0EEE7"><b>${r[0]}</b><span style="color:#B36F0D;font-weight:700">${r[1]}</span></div>`).join('')}</div>`},
+   {id:'act',rot:-3,html:`<div class="wbar"><i></i><i></i><i></i>&nbsp;Actividad</div><div class="wbody">
+     <div style="font-weight:800">Llamada registrada · Hidrotec Brumal</div><div style="color:#55625D;margin-top:4px">«Interesados. Llamar de nuevo en septiembre.»</div>
+     <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><span class="chip amber">Pendiente: volver a llamar</span><span class="chip grey">Sin seguimiento</span></div></div>`},
+  ];
+  const words=['Clientes.','Presupuestos.','Contactos.','Oportunidades.'];
+  $('#root').innerHTML=`<div class="stage dark"><div class="grain"></div>
+   ${cards.map(c=>{const p=P[c.id];return `<div class="win" id="c_${c.id}" style="left:${p[0]}px;top:${p[1]}px;width:${p[2]}px;font-size:${v?25:22}px">${c.html.replace(/class="wbody"/,'class="wbody" style="font-size:inherit"')}</div>`}).join('')}
+   <div class="abs" style="inset:0;background:radial-gradient(70% 60% at 50% 50%,transparent 40%,rgba(4,18,14,.55))"></div>
+   <div id="wd" class="abs" style="left:${v?70:110}px;top:${v?200:290}px"></div></div>`;
+  $('#wd').innerHTML=words.map((w,i)=>`<div class="big w" style="position:relative;font-size:${v?104:112}px;margin-top:${i?8:0}px">${i===3?`<span class="gold">${w}</span>`:w}</div>`).join('');
+  window._cards=cards;
+}
+function renderOlvido(T){
+  const v=V(), t0=C.piensa, t=T-t0;
+  const ent=[0,.35,.7,1.05,1.4];
+  _cards.forEach((c,i)=>{
+    const el=$('#c_'+c.id), a=eo(rp(t,ent[i],ent[i]+.9));
+    const back=eio(rp(T,C.clientes+.2+i*.55,C.pero+.1));
+    const s=lerp(1,.8,back)*lerp(.94,1,a), blur=back*5, gr=back*.9;
+    const dx=(i%2?1:-1)*back*26, dy=-back*34 + (1-a)*40;
+    st(el,{opacity:a*lerp(1,.5,back),transform:`translate(${dx}px,${dy}px) rotate(${c.rot*(1+back*.3)}deg) scale(${s})`,filter:`blur(${blur}px) grayscale(${gr})`});
+  });
+  const cuesW=[C.clientes,C.presupuesto-.1,C.contactos,C.interes+.25];
+  $$('#wd .w').forEach((w,i)=>{const a=eo(rp(T,cuesW[i]-.05,cuesW[i]+.35)); const dim=i<3?rp(T,cuesW[i+1],cuesW[i+1]+.4):0;
+    st(w,{opacity:a*lerp(1,.4,dim),transform:`translateY(${(1-a)*26}px)`})});
+  st($('#wd'),{opacity:1-rp(T,C.pero-.25,C.pero)});
+  st($('#root .stage'),{transform:`scale(${1+t*.006})`});
+}
+
+// ---------------------------------------------------------------- 3 · PANEL limpio + conexión CRM ↔ correo
+function renderPanelFull(T){
+  const t0=C.inteligencia+.2, t=T-t0, v=V();
+  const app=$('.app'); st(app,{transformOrigin:v?'50% 30%':'70% 45%',transform:`scale(${1+t*.012})`});
+  const mail=$('#mail');
+  const mw=v?W()-100:W()*.29, mx=v?50:W()*.685, my=v?1190:H()*.30;
+  if(!mail.dataset.b){mail.dataset.b=1;mail.innerHTML=`<div class="wbar"><i></i><i></i><i></i>&nbsp;Correo · Borradores</div><div class="wbody" style="font-size:${v?30:24}px">
+     <div style="display:flex;justify-content:space-between;align-items:center"><b>Metalúrgica Orvalle</b><span class="chip gold">Borrador</span></div>
+     <div style="color:#66736E;margin-top:4px">Plazos de entrega · válvulas inox</div>
+     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px"><b>Hidrotec Brumal</b><span class="chip gold">Borrador</span></div>
+     <div style="color:#66736E;margin-top:4px">Lo que hablamos en la feria</div></div>`}
+  const a=eo(rp(t,.2,.8));
+  st(mail,{left:mx+'px',top:my+'px',width:mw+'px',opacity:a,transform:`translateY(${(1-a)*30}px)`});
+  const svg=$('#wire');
+  const targets=['Metalúrgica Orvalle','Hidrotec Brumal'].map(n=>$(`.card[data-n="${n}"]`));
+  const mr=mail.getBoundingClientRect();
+  let html='';
+  targets.forEach((el,i)=>{const r=el.getBoundingClientRect();
+    const x1=v?r.left+r.width/2:r.right, y1=v?r.bottom:r.top+r.height/2, x2=v?mr.left+mr.width*(.25+i*.5):mr.left, y2=v?mr.top:mr.top+90+i*110;
+    const p=eio(rp(t,.55+i*.25,1.45+i*.25));
+    const d=v?`M${x1},${y1} C${x1},${(y1+y2)/2} ${x2},${(y1+y2)/2} ${x2},${y2}`:`M${x1},${y1} C${x1+90},${y1} ${x2-110},${y2} ${x2},${y2}`;
+    html+=`<path data-p="${p}" d="${d}" fill="none" stroke="#E5A52F" stroke-width="${v?6:5}" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-p}"/>`;
+    const k=rp(t,.35+i*.25,.65+i*.25); st(el,{outline:`${3*k}px solid rgba(229,165,47,${k})`});
+  });
+  svg.innerHTML=html;
+  [...svg.querySelectorAll('path')].forEach(pa=>{const p=+pa.dataset.p; if(p<=0)return; const L=pa.getTotalLength(), pt=pa.getPointAtLength(L*p);
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',v?12:10);c.setAttribute('fill','#E5A52F');svg.appendChild(c)});
+}
+
+// ---------------------------------------------------------------- 4 · FLUJO: del dato al mensaje personalizado
+const DRAFT1='Hola, Marta:\n\nEn primavera nos pedisteis presupuesto de válvulas de bola en inox y quedó pendiente revisar los plazos de entrega. Hemos mejorado esos plazos y queríamos saber si sigue siendo una necesidad para vosotros.\n\n¿Te va bien que lo hablemos esta semana?';
+const DRAFT2='Hola, Jordi:\n\nEn la feria de octubre nos comentaste que buscabais un proveedor de recambios con entrega rápida. Ahora podemos ayudaros con eso.\n\n¿Lo vemos en una llamada breve?';
+function buildFlujo(){
+  const v=V();
+  const steps=['Base de datos','Historial comercial','Análisis con IA','Identificación de oportunidades','Mensaje personalizado'];
+  const stepsHTML=v?`<div id="steps" class="abs" style="left:60px;top:200px;width:960px;display:grid;grid-template-columns:1fr 1fr;gap:16px 24px">${steps.map((s,i)=>`<div class="step" data-i="${i}" style="font-size:23px;${i===4?'grid-column:1/3':''}"><span class="n">${i+1}</span>${s}</div>`).join('')}</div>`
+    :`<div id="steps" class="abs" style="left:80px;right:80px;top:56px;display:flex;align-items:center;gap:14px">${steps.map((s,i)=>`${i?'<div class="arrow"><i></i></div>':''}<div class="step" data-i="${i}" style="font-size:20px"><span class="n">${i+1}</span>${s}</div>`).join('')}</div>`;
+  const hist=[['mar. 2025','Presupuesto enviado · válvulas de bola inox'],['abr. 2025','Llamada · pidió revisar plazos de entrega'],['may. 2025','Correo de seguimiento · sin respuesta'],['desde entonces','Sin contacto · 14 meses']];
+  const fs=v?31:25;
+  $('#root').innerHTML=`<div class="stage dark"><div class="grain"></div>${stepsHTML}
+   <div id="db" class="win" style="${v?'left:50px;top:430px;width:980px':'left:520px;top:180px;width:880px'};font-size:${fs}px"><div class="wbar"><i></i><i></i><i></i>&nbsp;Base de datos · Empresas</div><div class="wbody" style="padding:8px 26px;font-size:inherit">
+     ${[0,1,4,6,3,5,2,7].map(i=>{const c=COMP[i];return `<div class="dbr" data-i="${i}" style="display:flex;justify-content:space-between;align-items:center;padding:${v?17:12}px 0;border-bottom:1px solid #F0EEE7"><b>${c[0]}</b><span style="font-weight:700;color:${c[3]==='old'?'#B36F0D':'#3E7A69'}">${c[2]}</span></div>`}).join('')}
+     <div id="skip" class="chip green" style="margin:14px 0 8px;font-size:.8em;opacity:0">Envases Lunar · contacto hace 12 días → no se le vuelve a escribir</div></div></div>
+   <div id="card" class="win" style="${v?'left:50px;top:430px;width:980px':'left:80px;top:180px;width:660px'};opacity:0;font-size:${fs}px"><div class="wbar"><i></i><i></i><i></i>&nbsp;Ficha · Metalúrgica Orvalle</div><div class="wbody" style="font-size:inherit">
+     <div style="display:flex;gap:16px;align-items:center"><span class="ico" style="background:#2F6B5A">MO</span><div><div style="font-size:1.22em;font-weight:800">Metalúrgica Orvalle</div><div style="color:#66736E">Calderería · contacto: Marta</div></div></div>
+     <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;font-size:.85em"><span class="chip grey">Último contacto: hace 14 meses</span>
+     <span id="cls" class="chip gold" style="opacity:0"><span class="dot"></span>Reactivación</span></div></div></div>
+   <div id="hist" class="win" style="${v?'left:50px;top:730px;width:980px':'left:80px;top:440px;width:660px'};opacity:0;font-size:${fs}px"><div class="wbar"><i></i><i></i><i></i>&nbsp;Historial comercial</div><div class="wbody" style="font-size:inherit;padding-bottom:14px"><div class="tl">
+     ${hist.map((h,i)=>`<div class="ev" data-i="${i}" style="margin-bottom:${v?12:8}px;padding:${v?'10px 14px':'6px 12px'}"><div class="d" style="font-size:.72em">${h[0]}</div><div class="t" style="font-size:.95em">${h[1]}</div></div>`).join('')}</div>
+     <div id="found" class="chip gold" style="opacity:0;font-size:.75em">Conversación anterior encontrada · plazos pendientes</div></div></div>
+   <div id="draft" class="win" style="${v?'left:50px;top:730px;width:980px':'left:800px;top:180px;width:1040px'};opacity:0;font-size:${v?31:26}px"><div class="wbar"><i></i><i></i><i></i>&nbsp;Nuevo mensaje · borrador</div><div class="wbody" style="font-size:inherit">
+     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:.8em"><span class="chip gold">Reactivación</span><span class="chip">Para: Marta · Metalúrgica Orvalle</span></div>
+     <div style="font-weight:800;margin-bottom:10px">Asunto: Plazos de entrega de las válvulas inox</div>
+     <div id="ty1" class="typing" style="color:#2B3632;min-height:${v?470:390}px"></div>
+     <div id="saved" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;opacity:0;font-size:.75em"><span class="chip green">Guardado en borradores</span><span class="chip slate">Seguimiento registrado en el panel</span><span class="chip amber">Pendiente de revisión</span></div></div></div>
+   <div id="draft2" class="win" style="${v?'left:50px;top:1060px;width:980px':'left:990px;top:180px;width:850px'};opacity:0;font-size:${v?29:25}px"><div class="wbar"><i></i><i></i><i></i>&nbsp;Nuevo mensaje · borrador</div><div class="wbody" style="font-size:inherit">
+     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:.8em"><span class="chip slate">Captación</span><span class="chip">Para: Jordi · Hidrotec Brumal</span></div>
+     <div style="font-weight:800;margin-bottom:10px">Asunto: Lo que hablamos en la feria</div>
+     <div id="ty2" class="typing" style="color:#2B3632;min-height:${v?300:390}px"></div></div></div>
+   </div>`;
+}
+function typed(el,txt,p){const n=Math.floor(txt.length*cl(p)); el.innerHTML=txt.slice(0,n).replace(/&/g,'&amp;').replace(/</g,'&lt;')+(p>0&&p<1?'<span class="caret"></span>':'')}
+function renderFlujo(T){
+  const v=V(), t=T-C.analiza;
+  const sc=[C.analiza,C.historial,C.estudia,C.ocurrio+.3,C.prepara];
+  $$('.step').forEach((s,i)=>{const on=T>=sc[i]&&(i===4||T<sc[i+1]); const done=i<4&&T>=sc[i+1]; s.className='step'+(on?' on':done?' done':'');
+     st(s,{opacity:eo(rp(t,i*.08,.4+i*.08))})});
+  $$('.arrow i').forEach((a,i)=>st(a,{width:(100*eio(rp(T,sc[i+1]-.35,sc[i+1])))+'%'}));
+  // 1 · base de datos: se selecciona la empresa y se descarta la que tiene un contacto reciente
+  const selA=eo(rp(T,C.analiza+.25,C.analiza+.6));
+  $$('.dbr').forEach(r=>{const i=+r.dataset.i; if(i===0) st(r,{background:`rgba(229,165,47,${.24*selA})`,borderRadius:'8px',paddingLeft:(12*selA)+'px',paddingRight:(12*selA)+'px'});
+    if(i===4) st(r,{opacity:lerp(1,.4,rp(T,C.analiza+.9,C.analiza+1.3))})});
+  st($('#skip'),{opacity:eo(rp(T,C.analiza+1.0,C.analiza+1.4))});
+  if(v){const dbOut=eio(rp(T,C.historial+.5,C.historial+1.0));
+    st($('#db'),{opacity:(1-dbOut)*eo(rp(t,0,.35)),transform:`translateY(${dbOut*-30}px) scale(${1-dbOut*.04})`});}
+  else{const mv=eio(rp(T,C.historial+.4,C.historial+1.0)), out=eio(rp(T,C.prepara-.35,C.prepara+.1));
+    st($('#db'),{left:lerp(520,800,mv)+'px',width:lerp(880,1040,mv)+'px',opacity:(1-out)*eo(rp(t,0,.35))*lerp(1,.9,mv)});}
+  // 2 · ficha y historial
+  const cA=eo(rp(T,C.historial+.6,C.historial+1.1)), hA=eo(rp(T,C.historial+.9,C.historial+1.4));
+  $$('.ev').forEach((e,i)=>{const a=eo(rp(T,C.historial+1.2+i*.5,C.historial+1.6+i*.5)); st(e,{opacity:a,transform:`translateX(${(1-a)*-16}px)`});
+    const scan=rp(T,C.estudia-.1,C.estudia+.9), on=scan>(i+.5)/4&&scan<1;
+    e.className='ev'+(i===1&&T>C.ocurrio-.1?' hot':''); st(e,{background:i!==1&&on?'rgba(229,165,47,.08)':''})});
+  st($('#found'),{opacity:eo(rp(T,C.ocurrio,C.ocurrio+.4))});
+  st($('#cls'),{opacity:eo(rp(T,C.ocurrio+.35,C.ocurrio+.75))});
+  // 3 · borradores
+  const dA=eo(rp(T,C.prepara-.1,C.prepara+.45));
+  const par=eio(rp(T,C.conversaciones+.1,C.conversaciones+.7)); // segundo contacto en paralelo
+  if(v){
+    const up=eio(rp(T,C.prepara-.2,C.prepara+.45));
+    st($('#card'),{opacity:cA,transform:`translateY(${(1-cA)*30}px)`});
+    st($('#hist'),{opacity:hA*(1-up),transform:`translateY(${(1-hA)*30 + up*-40}px)`,filter:`blur(${up*4}px)`});
+    // el primer borrador sube y se compacta cuando entra el segundo
+    st($('#card'),{opacity:cA*(1-par)});
+    st($('#draft'),{opacity:dA,top:lerp(730,430,par)+'px',transform:`translateY(${(1-dA)*40}px) scale(${1-par*.03})`});
+    st($('#ty1'),{minHeight:lerp(470,300,par)+'px'});
+    st($('#draft2'),{opacity:par,transform:`translateY(${(1-par)*60}px)`});
+  } else {
+    st($('#card'),{opacity:cA*(1-par),transform:`translate(${-par*60}px,${(1-cA)*30}px)`});
+    st($('#hist'),{opacity:hA*(1-par),transform:`translate(${-par*60}px,${(1-hA)*30}px)`});
+    st($('#draft'),{opacity:dA,left:lerp(800,80,par)+'px',width:lerp(1040,860,par)+'px',transform:`translateY(${(1-dA)*40}px)`});
+    st($('#draft2'),{opacity:par,transform:`translateX(${(1-par)*80}px)`});
+  }
+  typed($('#ty1'),DRAFT1,rp(T,C.prepara+.4,C.conversaciones));
+  typed($('#ty2'),DRAFT2,rp(T,C.conversaciones+.6,C.oportunidades+.5));
+  st($('#saved'),{opacity:eo(rp(T,C.oportunidades+.6,C.oportunidades+1.0))});
+  st($('#root .stage'),{transform:`scale(${1+t*.003})`});
+}
+
+// ---------------------------------------------------------------- 5 · REVISIÓN HUMANA y aprobación
+function buildRevision(){
+  const v=V();
+  const x=v?40:150,y=v?150:80,w=v?1000:1620,h=v?1260:830, fs=v?33:27;
+  $('#root').innerHTML=`<div class="stage paperbg">
+   <div class="win" id="mailw" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:flex;flex-direction:column">
+    <div class="wbar"><i></i><i></i><i></i>&nbsp;Correo</div>
+    <div style="display:flex;flex:1;min-height:0">
+     ${v?'':`<div style="width:380px;border-right:1px solid #E4E1D6;background:#FBFAF6;padding:22px 18px;font-size:21px">
+       <div class="lbl" style="margin-bottom:14px">Borradores (2)</div>
+       <div style="background:#fff;border:2px solid #E5A52F;border-radius:12px;padding:14px"><b>Metalúrgica Orvalle</b><div style="color:#66736E;margin-top:4px">Plazos de entrega de las válvulas inox</div><div class="chip gold" style="margin-top:10px;font-size:16px">Reactivación</div></div>
+       <div style="border-radius:12px;padding:14px;margin-top:10px;border:1px solid #E4E1D6;background:#fff"><b>Hidrotec Brumal</b><div style="color:#66736E;margin-top:4px">Lo que hablamos en la feria</div><div class="chip slate" style="margin-top:10px;font-size:16px">Captación</div></div></div>`}
+     <div style="flex:1;padding:${v?'30px 38px':'28px 44px'};font-size:${fs}px;line-height:1.45;display:flex;flex-direction:column">
+      <div id="banner" style="border-radius:14px;padding:14px 18px;font-weight:800;display:flex;align-items:center;gap:12px;background:#FDF1DA;color:#7D5206;font-size:.8em">
+       <span id="bico" class="ico" style="width:38px;height:38px;font-size:18px;background:#E5A52F">!</span><span id="btxt">Preparado por el sistema · pendiente de revisión comercial</span></div>
+      <div style="margin-top:20px;color:#66736E;font-size:.85em">Para: <b style="color:#17231F">Marta · Metalúrgica Orvalle</b></div>
+      <div style="color:#66736E;font-size:.85em">Asunto: <b style="color:#17231F">Plazos de entrega de las válvulas inox</b></div>
+      <div class="typing" style="margin-top:16px;color:#2B3632;flex:1">${DRAFT1}</div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+       <span class="btn" style="font-size:${v?24:21}px;height:${v?64:56}px">Editar</span><span class="btn" style="font-size:${v?24:21}px;height:${v?64:56}px">Programar</span><span id="send" class="btn pri" style="margin-left:auto;font-size:${v?24:21}px;height:${v?64:56}px">Aprobar y enviar</span></div>
+     </div></div></div>
+   <svg id="cur" class="cursor" viewBox="0 0 24 24" style="width:${v?44:36}px;height:${v?44:36}px"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#17231F" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+   <div id="okt" class="toast" style="opacity:0;${v?'left:70px;right:70px;top:900px':'left:50%;margin-left:-420px;width:840px;top:700px'}">
+     <span class="ico" style="background:#1B5244">✓</span><div><div style="font-weight:800;font-size:${v?29:25}px">Revisado y aprobado por Laura (comercial)</div>
+     <div style="color:#66736E;font-size:${v?24:21}px;margin-top:4px">Un mensaje, una empresa · seguimiento registrado en el panel</div></div></div>
+  </div>`;
+}
+function renderRevision(T){
+  const v=V(); const t=T-(C.deja-.35);
+  const approved=T>=C.decida+.6;
+  const mw=$('#mailw'); const a=eo(rp(t,0,.45));
+  st(mw,{opacity:approved?1:a,transform:approved?'none':`translateY(${(1-a)*30}px)`});
+  const send=$('#send').getBoundingClientRect();
+  const sx=send.left+send.width*.6, sy=send.top+send.height*.55;
+  const p=eio(rp(T,C.comercial-.2,C.revise+.5));
+  const x0=v?W()*.7:W()*.55, y0=v?H()*.35:H()*.4;
+  st($('#cur'),{left:lerp(x0,sx,p)+'px',top:(lerp(y0,sy,p)-Math.sin(p*Math.PI)*60)+'px',opacity:approved?0:eo(rp(t,.3,.6))});
+  const hover=rp(T,C.revise+.4,C.revise+.6);
+  if(!approved){st($('#send'),{background:`rgb(${lerp(16,27,hover)},${lerp(61,82,hover)},${lerp(51,68,hover)})`,boxShadow:`0 0 0 ${7*hover}px rgba(229,165,47,.4)`});}
+  else{
+    $('#send').textContent='✓ Enviado tras revisión'; st($('#send'),{background:'#1B5244',boxShadow:'none'});
+    st($('#banner'),{background:'#E1EFE9',color:'#1B5244'}); $('#btxt').textContent='Revisado y aprobado por Laura · comercial'; $('#bico').textContent='✓'; st($('#bico'),{background:'#1B5244'});
+    const k=eo(rp(T,C.enviarlos+.8,C.enviarlos+1.1)); st($('#okt'),{opacity:k,transform:`translateY(${(1-k)*20}px)`});
+  }
+}
+
+
+// ---------------------------------------------------------------- 7 · CIERRE
+function buildCierre(){
+  const v=V();
+  $('#root').innerHTML=`<div class="stage" style="background:radial-gradient(110% 80% at 50% 45%,#0F3A30 0%,#082820 60%,#051B15 100%)"><div class="grain"></div>
+   <div id="hl" class="abs" style="left:0;right:0;text-align:center;font-weight:800;text-transform:uppercase;letter-spacing:-.015em;line-height:1.04;color:#F5F3EC;font-size:${v?96:88}px;padding:0 ${v?60:120}px">
+     <div id="h1">Tus próximos${v?'<br>':' '}clientes</div><div id="h2" style="font-size:.74em;margin-top:.22em">podrían estar ya${v?'<br>':' '}en <span class="gold">tu base de datos.</span></div></div>
+   <img id="logo" src="logo_engrana_blanco_limpio.png" class="abs" style="width:${v?560:600}px;left:50%;opacity:0">
+   <div id="sub" class="abs" style="left:0;right:0;text-align:center;color:#E5A52F;font-weight:800;letter-spacing:.24em;text-transform:uppercase;font-size:${v?36:34}px;opacity:0">Captar y reactivar clientes</div>
+   <div id="rule" class="abs" style="left:50%;height:2px;background:rgba(229,165,47,.6);width:0"></div>
+   <div id="cta" class="abs" style="left:0;right:0;text-align:center;color:#F5F3EC;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:${v?32:28}px;opacity:0;padding:0 60px">Descubre lo que podemos hacer por tu empresa.</div>
+   <div id="web" class="abs" style="left:0;right:0;text-align:center;color:#F5F3EC;font-weight:600;letter-spacing:.04em;font-size:${v?40:34}px;opacity:0">www.engrana-mallorca.com</div>
+  </div>`;
+}
+function renderCierre(T){
+  const v=V(), Hh=H();
+  const a1=eo(rp(T,C.estan-.05,C.estan+.5)), a2=eo(rp(T,C.propia-.6,C.propia-.1));
+  const up=eio(rp(T,C.engrana-.45,C.engrana+.25));
+  const hlY=lerp(v?Hh*.30:Hh*.36, v?Hh*.13:Hh*.12, up);
+  st($('#hl'),{top:hlY+'px',transform:`scale(${lerp(1,.72,up)})`});
+  st($('#h1'),{opacity:a1,transform:`translateY(${(1-a1)*24}px)`});
+  st($('#h2'),{opacity:a2,transform:`translateY(${(1-a2)*24}px)`});
+  const lg=eo(rp(T,C.engrana-.1,C.engrana+.5)); const lw=v?560:600, lh=lw*300/1044;
+  st($('#logo'),{opacity:lg,top:(v?Hh*.40:Hh*.36)+'px',transform:`translateX(-50%) scale(${lerp(.94,1,lg)})`});
+  const sb=eo(rp(T,C.captar-.1,C.captar+.4));
+  st($('#sub'),{opacity:sb,top:((v?Hh*.40:Hh*.36)+lh+(v?60:44))+'px',transform:`translateY(${(1-sb)*14}px)`});
+  const ru=eio(rp(T,C.captar+.3,C.captar+1.0));
+  st($('#rule'),{width:(v?320:360)*ru+'px',top:((v?Hh*.40:Hh*.36)+lh+(v?150:122))+'px',transform:'translateX(-50%)'});
+  const ct=eo(rp(T,C.fin_voz-.6,C.fin_voz-.1)), wb=eo(rp(T,C.fin_voz-.2,C.fin_voz+.35));
+  st($('#cta'),{opacity:ct,top:((v?Hh*.40:Hh*.36)+lh+(v?210:170))+'px'});
+  st($('#web'),{opacity:wb,top:((v?Hh*.40:Hh*.36)+lh+(v?290:230))+'px'});
+  st($('#root .stage'),{transform:`scale(${1+(T-C.estan)*.004})`});
+}
+
+// ---------------------------------------------------------------- CAPA SUPERIOR (fondo transparente): titular, avisos y subtítulos
+let SUBS=[];
+function buildOverlay(){
+  const v=V();
+  $('#root').innerHTML=`
+   <div id="hookshade" class="abs" style="left:0;right:0;top:0;height:${v?760:520}px;background:linear-gradient(180deg,rgba(4,22,17,.78),rgba(4,22,17,0))"></div>
+   <div id="hook" class="abs" style="left:${v?60:110}px;right:${v?60:110}px;top:${v?190:90}px;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:1.0;color:#F5F3EC;font-size:${v?104:96}px;text-shadow:0 4px 30px rgba(0,0,0,.35)">
+     ${'¿Cuántas oportunidades|estás perdiendo?'.split('|').map((l,i)=>`<div class="hl">${l.split(' ').map(w=>`<span class="hw" style="display:inline-block;margin-right:.22em">${i===0&&w==='oportunidades'?`<span class="gold">${w}</span>`:w}</span>`).join('')}</div>`).join('')}</div>
+   <div id="tag" class="toast abs" style="opacity:0;${v?'left:90px;top:1130px':'left:1220px;top:520px'};padding:16px 22px;align-items:center">
+     <span class="ico" style="background:#C9821A;width:40px;height:40px">⏱</span><div><div style="font-weight:800;font-size:${v?30:26}px">Último contacto: hace 16 meses</div>
+     <div style="color:#66736E;font-size:${v?24:21}px">Sin seguimiento registrado</div></div></div>
+   <div id="note" class="toast abs" style="opacity:0;${v?'left:60px;right:60px;top:250px':'left:110px;top:120px;width:760px'};flex-direction:column;gap:10px">
+     <div style="display:flex;gap:14px;align-items:center"><span class="ico" style="background:#2F6B5A">MO</span><div><div class="lbl" style="font-size:${v?18:16}px">Nueva respuesta</div><div style="font-weight:800;font-size:${v?30:26}px">Marta · Metalúrgica Orvalle</div></div></div>
+     <div style="font-size:${v?29:25}px;line-height:1.4;color:#2B3632">«Gracias por escribir. Justo estamos revisando proveedores para el próximo trimestre. ¿Nos llamáis el jueves?»</div>
+     <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:${v?21:18}px"><span class="chip green"><span class="dot"></span>Conversación activa</span><span class="chip slate">Seguimiento actualizado en el panel</span></div></div>
+   <div id="sub" class="abs" style="left:${v?70:200}px;right:${v?70:200}px;${v?'top:1440px':'bottom:64px'};text-align:center"></div>`;
+}
+function renderOverlay(T){
+  const v=V();
+  // gancho: impacto desde el primer fotograma
+  const words=$$('#hook .hw');
+  words.forEach((w,i)=>{const a=eo(rp(T,i*.09,i*.09+.35)); st(w,{opacity:a,transform:`translateY(${(1-a)*24}px)`})});
+  const hk=1-rp(T,C.piensa-.45,C.piensa-.1);
+  st($('#hook'),{opacity:hk}); st($('#hookshade'),{opacity:hk});
+  // etiqueta sobre el plano de la comercial
+  const tg=eo(rp(T,C.con_el_tiempo+.5,C.con_el_tiempo+.9))*(1-rp(T,C.en_engrana-.35,C.en_engrana-.05));
+  st($('#tag'),{opacity:tg,transform:`translateY(${(1-tg)*18}px)`});
+  // respuesta positiva sobre el plano del comercial
+  const t12=C.asi+.55; const nt=eo(rp(T,t12+.35,t12+.8))*(1-rp(T,C.porque-.3,C.porque));
+  st($('#note'),{opacity:nt,transform:`translateY(${(1-eo(rp(T,t12+.35,t12+.8)))*-30}px)`});
+  // subtítulos
+  const s=SUBS.find(x=>T>=x.t0&&T<x.t1&&T<C.engrana-.08);
+  const el=$('#sub');
+  if(!s){el.innerHTML='';return}
+  const key=s.t0+'';
+  if(el.dataset.k!==key){el.dataset.k=key;
+    el.innerHTML=`<span style="display:inline-block;max-width:100%;background:rgba(6,30,24,.74);border-radius:16px;padding:${v?'14px 26px':'10px 24px'};font-weight:700;font-size:${v?50:44}px;line-height:1.22;color:#F7F1E3;letter-spacing:-.005em">${s.words.map(w=>w.k?`<span style="color:#F2B43C">${w.t}</span>`:w.t).join(' ')}</span>`;}
+  const a=rp(T,s.t0,s.t0+.12)*(1-rp(T,s.t1-.08,s.t1));
+  st(el,{opacity:a});
+}
+
+// =====================================================================================================
+// API llamada desde el capturador
+// =====================================================================================================
+window.setup=(cues,fmt,subs)=>{C=cues;FMT=fmt;SUBS=subs||[];document.body.className=fmt};
+window.render=(scene,T,mode,t0)=>{
+  const key=scene+'|'+(mode||'')+'|'+FMT;
+  if(BUILT!==key){BUILT=key;
+    ({db:()=>buildDB(mode),panel:()=>buildPanel(mode!=='laptop'),olvido:buildOlvido,flujo:buildFlujo,revision:buildRevision,cierre:buildCierre,overlay:buildOverlay})[scene]();}
+  ({db:()=>renderDB(T,mode,t0),panel:()=>mode==='laptop'?renderPanelLaptop(T,t0):renderPanelFull(T),olvido:()=>renderOlvido(T),
+    flujo:()=>renderFlujo(T),revision:()=>renderRevision(T),cierre:()=>renderCierre(T),overlay:()=>renderOverlay(T)})[scene]();
+};
+</script>
+</body>
+</html>

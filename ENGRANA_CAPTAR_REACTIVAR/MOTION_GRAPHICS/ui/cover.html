@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Portada</title>
+<style>
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-wght-normal.woff2) format('woff2');font-weight:200 800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;font-family:Manrope,sans-serif}
+#bg{position:absolute;inset:0;background-size:cover;background-position:center}
+#shade{position:absolute;inset:0}
+#t{position:absolute;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:1.0;color:#F5F3EC;text-shadow:0 6px 40px rgba(0,0,0,.35)}
+#t .g{color:#E5A52F}
+#k{position:absolute;color:#E5A52F;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+#logo{position:absolute}
+</style></head><body><div id="bg"></div><div id="shade"></div><div id="k">Captar y reactivar clientes</div><div id="t"></div><img id="logo" src="logo_engrana_blanco_limpio.png">
+<script>
+window.make=(bg,fmt,title)=>{
+  const v=fmt==='v';
+  document.getElementById('bg').style.backgroundImage=`url(${bg})`;
+  document.getElementById('shade').style.background=v?'linear-gradient(180deg,rgba(5,25,20,.15) 0%,rgba(5,25,20,.35) 35%,rgba(5,25,20,.92) 68%,#072219 100%)'
+     :'linear-gradient(90deg,rgba(5,25,20,.94) 0%,rgba(5,25,20,.85) 42%,rgba(5,25,20,.2) 75%,rgba(5,25,20,.05) 100%)';
+  const t=document.getElementById('t'); t.innerHTML=title;
+  Object.assign(t.style,v?{left:'70px',right:'70px',top:'1060px',fontSize:'104px'}:{left:'110px',width:'1000px',top:'250px',fontSize:'94px'});
+  Object.assign(document.getElementById('k').style,v?{left:'72px',top:'990px',fontSize:'30px'}:{left:'112px',top:'190px',fontSize:'26px'});
+  Object.assign(document.getElementById('logo').style,v?{left:'70px',bottom:'110px',width:'380px'}:{left:'110px',bottom:'90px',width:'340px'});
+};
+</script></body></html>
