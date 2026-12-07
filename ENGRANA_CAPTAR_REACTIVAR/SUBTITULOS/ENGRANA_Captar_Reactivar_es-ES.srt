@@ -1,133 +1,133 @@
 1
-00:00:00,440 --> 00:00:02,255
+00:00:00,440 --> 00:00:02,263
 ¿Sabes cuántos clientes potenciales
 
 2
-00:00:02,255 --> 00:00:04,221
+00:00:02,263 --> 00:00:04,153
 puede estar perdiendo tu empresa…
 
 3
-00:00:04,221 --> 00:00:05,626
+00:00:04,153 --> 00:00:05,465
 sin darse cuenta?
 
 4
-00:00:05,626 --> 00:00:07,083
+00:00:05,465 --> 00:00:07,102
 Piensa en todas esas empresas
 
 5
-00:00:07,083 --> 00:00:08,714
+00:00:07,102 --> 00:00:08,976
 con las que hablaste hace meses.
 
 6
-00:00:08,714 --> 00:00:10,207
+00:00:08,976 --> 00:00:10,560
 Clientes que compraron.
 
 7
-00:00:10,207 --> 00:00:12,113
+00:00:10,560 --> 00:00:12,678
 Empresas que pidieron presupuesto.
 
 8
-00:00:12,113 --> 00:00:14,302
+00:00:12,678 --> 00:00:14,977
 O contactos que mostraron interés…
 
 9
-00:00:14,302 --> 00:00:16,759
+00:00:14,977 --> 00:00:17,195
 pero con los que nunca
 volviste a hablar.
 
 10
-00:00:16,759 --> 00:00:18,458
+00:00:17,195 --> 00:00:18,623
 Con el tiempo, esos contactos
 
 11
-00:00:18,458 --> 00:00:20,738
+00:00:18,623 --> 00:00:21,054
 quedan olvidados en una base de datos.
 
 12
-00:00:20,738 --> 00:00:22,817
+00:00:21,054 --> 00:00:23,260
 En Engrana hemos
 desarrollado un sistema
 
 13
-00:00:22,817 --> 00:00:25,873
+00:00:23,260 --> 00:00:26,605
 que utiliza inteligencia
 artificial para cambiar esto.
 
 14
-00:00:25,873 --> 00:00:27,788
+00:00:26,605 --> 00:00:28,428
 Analiza tu historial comercial,
 
 15
-00:00:27,788 --> 00:00:30,100
+00:00:28,428 --> 00:00:30,576
 identifica empresas
 con las que hace tiempo
 
 16
-00:00:30,100 --> 00:00:31,587
+00:00:30,576 --> 00:00:31,946
 que no existe contacto,
 
 17
-00:00:31,587 --> 00:00:33,873
+00:00:31,946 --> 00:00:34,395
 y estudia qué ocurrió en cada caso.
 
 18
-00:00:33,873 --> 00:00:36,627
+00:00:34,395 --> 00:00:36,844
 Después, prepara
 mensajes personalizados,
 
 19
-00:00:36,627 --> 00:00:39,165
+00:00:36,844 --> 00:00:39,364
 teniendo en cuenta las
 conversaciones anteriores,
 
 20
-00:00:39,165 --> 00:00:41,968
+00:00:39,364 --> 00:00:42,290
 las consultas y las
 oportunidades pendientes.
 
 21
-00:00:41,968 --> 00:00:43,003
+00:00:42,290 --> 00:00:43,358
 Y los deja preparados
 
 22
-00:00:43,003 --> 00:00:44,785
+00:00:43,358 --> 00:00:45,330
 para que tu comercial los revise…
 
 23
-00:00:44,785 --> 00:00:46,596
+00:00:45,330 --> 00:00:47,037
 y decida cuándo enviarlos.
 
 24
-00:00:46,596 --> 00:00:48,707
+00:00:47,037 --> 00:00:49,161
 Así hemos conseguido
 recuperar el contacto
 
 25
-00:00:48,707 --> 00:00:50,406
+00:00:49,161 --> 00:00:51,263
 con muchas empresas que prácticamente
 
 26
-00:00:50,406 --> 00:00:52,401
+00:00:51,263 --> 00:00:53,402
 ya se habían olvidado de nosotros.
 
 27
-00:00:52,401 --> 00:00:53,435
+00:00:53,402 --> 00:00:54,632
 Porque muchas veces,
 
 28
-00:00:53,435 --> 00:00:55,272
+00:00:54,632 --> 00:00:56,629
 tus próximas oportunidades comerciales
 
 29
-00:00:55,272 --> 00:00:57,795
+00:00:56,629 --> 00:00:59,499
 no están fuera, buscando
 nuevos clientes.
 
 30
-00:00:57,795 --> 00:01:00,645
+00:00:59,499 --> 00:01:02,024
 Están dentro de tu
 propia base de datos.
 
 31
-00:01:00,645 --> 00:01:04,291
+00:01:02,024 --> 00:01:05,814
 Engrana. Captar y reactivar clientes.

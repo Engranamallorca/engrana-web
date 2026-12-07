@@ -42,18 +42,16 @@ voice = load(os.path.join(AUD, 'locucion_editada_48k.wav'),
              'acompressor=threshold=-21dB:ratio=2.4:attack=6:release=110:makeup=1.5,loudnorm=I=-16:TP=-2:LRA=6')
 V = np.zeros((NS, 2), np.float32); place(V, voice, NARR_OFFSET)
 
-# ---------------------------------------------------------------- música: intriga → crece con la solución → cierre
-mus_dir = os.path.join(AUD, 'musica')
-main = load(os.path.join(mus_dir, 'AdobeStock_511567171_Ambient-Minimal-Corporate.wav'))
-pulse = load(os.path.join(mus_dir, 'AdobeStock_526738101_Aura-Pulses.wav'))
+# ---------------------------------------------------------------- música: cálida y motivadora (versión 2)
+# Adobe Stock 709715499 «Uplifting Success Story» (123 BPM). Su subida (s 32,4 de la fuente) cae en «En Engrana…».
+mus_dir = os.path.join(AUD, 'musica_v2')
+main = load(os.path.join(mus_dir, 'AdobeStock_709715499_Uplifting-Success-Story.wav'))
+BUILD_SRC = 32.4
+OFF = C['en_engrana'] - BUILD_SRC
 M = np.zeros((NS, 2), np.float32)
-OFF = C['en_engrana'] - 17.0        # el crecimiento de la pista (s 17 de la fuente) cae en «En Engrana hemos desarrollado…»
-mn = np.zeros((NS, 2), np.float32); place(mn, main, OFF)
-pu = np.zeros((NS, 2), np.float32); place(pu, pulse, 0.0, src0=2.0)
+place(M, main, max(OFF, 0.0), src0=max(-OFF, 0.0))
 tt = np.arange(NS) / SR
-xpu = np.clip((OFF + 2.5 - tt) / 2.5, 0, 1)        # pulsos de intriga al principio, se funden con la pista principal
-xmn = np.clip((tt - OFF) / 1.5, 0, 1)
-M = pu * (xpu * db(-4))[:, None] + mn * xmn[:, None]
+M *= np.clip(tt / 0.6, 0, 1)[:, None]               # entrada suave en el primer medio segundo
 
 # ducking por palabras (la voz siempre por encima)
 speech = np.zeros(int(DURATION * 100) + 1, bool)

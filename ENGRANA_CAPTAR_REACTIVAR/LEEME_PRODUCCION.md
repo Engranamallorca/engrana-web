@@ -91,3 +91,27 @@ No aparecen correos, teléfonos, conversaciones reales ni empresas reales. El an
 - Se han quitado los planos del hombre ante la pantalla verde (Adobe Stock 593707321 y 537122279), porque se notaba el montaje y la imagen se movía demasiado.
 - En su lugar va el plano estable del monitor sin personas (2061531689), al principio y al final.
 - La causa del temblor estaba en el código: el encuadre seguía el centro de la pantalla fotograma a fotograma. Ahora todos los planos con pantalla usan un encuadre fijo.
+
+### Versión 2 tras la revisión del cliente (7 de diciembre de 2026)
+- **Imagen:**
+  - Se eliminan todos los planos con la interfaz incrustada en la pantalla de un ordenador (2061531689, 480976950, 593707321 y 537122279).
+  - Se sustituyen por metraje real sin manipular, ya licenciado para los episodios anteriores:
+
+    | Clip de Adobe Stock | Contenido | Momento del anuncio |
+    |---|---|---|
+    | 178896307 | Directivo al teléfono | Gancho |
+    | 425001289 | Hombre revisando papeles | «…sin darse cuenta» |
+    | 298166757 | Equipo trabajando junto | «En Engrana…» |
+    | 1933231368 | Dos personas con portátiles junto a la ventana | «Porque muchas veces…» |
+    | 383416021 | Manos tecleando | «…no están fuera» |
+
+  - Las interfaces solo aparecen como grafismos a pantalla completa.
+- **Voz:**
+  - Nueva toma de ElevenLabs con la misma voz («Jaime – Confident, Clear and Warm», id 43h7ymOnaaYdWr3dRbsS, multilingual v2): velocidad nativa 1,1, estabilidad 0,45 y estilo 0,22, para una lectura más cálida.
+  - Ya no se usa estiramiento de tiempo (rubberband), que era lo que degradaba la voz. Solo se acortan pausas largas, 0,5 s en total.
+  - La toma anterior se guarda en `AUDIO/version_1/`.
+- **Música:**
+  - Adobe Stock 709715499 «Uplifting Success Story» (123 BPM), más cálida y motivadora. Se ha licenciado también 413928220 «Inspiring Motivational Optimistic Upbeat Corporate» como alternativa.
+  - La subida de la pista cae en «En Engrana…». La voz queda 11,5 dB por encima de la música.
+- **Duración:** 67,5 s.
+- **Créditos:** 1.115 de ElevenLabs más (2.230 en total para este anuncio). La transcripción no ha costado créditos y las licencias de Adobe Stock han sido gratuitas.
