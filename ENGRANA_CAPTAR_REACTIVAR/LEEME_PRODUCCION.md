@@ -115,3 +115,8 @@ No aparecen correos, teléfonos, conversaciones reales ni empresas reales. El an
   - La subida de la pista cae en «En Engrana…». La voz queda 11,5 dB por encima de la música.
 - **Duración:** 67,5 s.
 - **Créditos:** 1.115 de ElevenLabs más (2.230 en total para este anuncio). La transcripción no ha costado créditos y las licencias de Adobe Stock han sido gratuitas.
+- **Control de calidad de la v2:**
+  - Duración: 67,5 s en los dos formatos.
+  - Sonoridad: −14,0 LUFS, con pico de −1,1 dBFS.
+  - Revisión visual: 16 fotogramas por formato. No queda ningún plano con interfaz incrustada en una pantalla y los subtítulos están bien.
+  - Portadas, capas de rótulos y secuencias de Premiere regeneradas.
