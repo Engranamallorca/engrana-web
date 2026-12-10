@@ -261,7 +261,7 @@ function renderFooter(lang) {
 function netlifyForm(lang, formName, action, hiddenFields = {}, submitLabel, extraFieldsHtml = '', hintHtml = '') {
   const honeypot = `<input type="checkbox" name="bot-field" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">`;
   const hidden = Object.entries(hiddenFields).map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${escAttr(v)}">`).join('\n');
-  return `<form name="${formName}" method="POST" data-netlify="true" action="${esc(action)}" class="netlify-form">
+  return `<form name="${formName}" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="${esc(action)}" class="netlify-form">
   ${honeypot}
   ${hidden}
   ${extraFieldsHtml}
@@ -448,7 +448,7 @@ function renderProximamente(lang) {
   `).join('\n');
 
   const modalHtml = `<dialog id="waitlist-modal" class="modal">
-    <form method="POST" data-netlify="true" action="${'/' + lang + '/proximamente/'}" class="modal-content netlify-form" name="waitlist">
+    <form method="POST" data-netlify="true" netlify-honeypot="bot-field" action="${'/' + lang + '/proximamente/'}" class="modal-content netlify-form" name="waitlist">
       <input type="checkbox" name="bot-field" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="form-name" value="waitlist">
       <input type="hidden" name="producto_interes" id="modal-producto">
