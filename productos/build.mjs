@@ -50,7 +50,6 @@ function calcConIVA(base, ivaPct) {
 }
 
 function priceBlock(product, lang, tipo) {
-  // tipo: 'piloto' | 'normal'
   const p = product[`precio${tipo.charAt(0).toUpperCase() + tipo.slice(1)}`];
   if (!p) return '';
   const { setup, mensual, iva } = p;
@@ -60,8 +59,14 @@ function priceBlock(product, lang, tipo) {
   const conIvaLabel = textos.producto.conIva[lang];
   const setupLabel = textos.producto.setup[lang];
   const mensualLabel = textos.producto.mensual[lang];
+  const noSetup = { es: 'Sin coste de puesta en marcha', en: 'No setup fee', de: 'Keine Einrichtungsgebühr' };
 
-  let html = `<div class="price-row"><span class="price-label">${esc(setupLabel)}</span><span class="price-base">${formatEUR(setup)} <span class="price-iva">${esc(ivaLabel)}</span></span><span class="price-total">${formatEURDec(setupConIVA)} ${esc(conIvaLabel)}</span></div>`;
+  let html = '';
+  if (setup === 0) {
+    html += `<div class="price-row price-row--nosetup"><span class="price-label">${esc(setupLabel)}</span><span class="price-base">${esc(noSetup[lang])}</span></div>`;
+  } else {
+    html += `<div class="price-row"><span class="price-label">${esc(setupLabel)}</span><span class="price-base">${formatEUR(setup)} <span class="price-iva">${esc(ivaLabel)}</span></span><span class="price-total">${formatEURDec(setupConIVA)} ${esc(conIvaLabel)}</span></div>`;
+  }
   if (mensual > 0) {
     html += `<div class="price-row"><span class="price-label">${esc(mensualLabel)}</span><span class="price-base">${formatEUR(mensual)} <span class="price-iva">${esc(ivaLabel)}</span></span><span class="price-total">${formatEURDec(mensualConIVA)} ${esc(conIvaLabel)}</span></div>`;
   }
@@ -105,11 +110,10 @@ function markdownToHtml(md) {
 }
 
 function hreflangLinks(slugMap, currentLang) {
-  // slugMap = {es: '/concierge/', en: '/concierge/', de: '/concierge/'}
   return LANG_CODES.map(l => {
-    const href = `/${l}${slugMap[l]}`;
+    const href = `https://productos.engrana-mallorca.com/${l}${slugMap[l]}`;
     return `<link rel="alternate" hreflang="${l}" href="${esc(href)}">`;
-  }).join('\n    ') + `\n    <link rel="alternate" hreflang="x-default" href="${esc('/' + DEFAULT_LANG + slugMap[DEFAULT_LANG])}">`;
+  }).join('\n    ') + `\n    <link rel="alternate" hreflang="x-default" href="${esc('https://productos.engrana-mallorca.com/' + DEFAULT_LANG + slugMap[DEFAULT_LANG])}">`;
 }
 
 function langSwitcher(currentLang, slugMap) {
@@ -186,24 +190,16 @@ function baseTemplate({ lang, title, description, canonical, hreflang, htmlLang,
 function renderHeader(lang, slugMap) {
   const logoAlt = esc(empresa.nombre);
   const switcher = langSwitcher(lang, slugMap);
-  return `<header class="site-header">
-  <div class="container header-inner">
+  return `<header class="site-header"><div class="container header-inner">
     <a href="/${lang}/" class="logo" aria-label="${esc(textos.comunes.navInicio[lang])}">
       <picture>
-        <source type="image/webp" srcset="/assets/img/logo-engrana-claro-240.webp 240w, /assets/img/logo-engrana-claro-480.webp 480w">
-        <img src="/assets/img/logo-engrana-claro-240.png" width="120" height="40" alt="${logoAlt}" loading="eager">
+        <source type="image/webp" srcset="/assets/img/logo-engrana-oscuro-240.webp 240w, /assets/img/logo-engrana-oscuro-480.webp 480w">
+        <img src="/assets/img/logo-engrana-oscuro-240.png" width="120" height="40" alt="${logoAlt}" loading="eager">
       </picture>
     </a>
-    <nav class="nav" aria-label="${esc(textos.comunes.navPrincipal[lang])}">
-      <a href="/${lang}/#productos">${esc(textos.portada.ctaPrincipal[lang])}</a>
-      <a href="/${lang}/proximamente/">${esc(textos.proximamente.titulo[lang])}</a>
-      <a href="/${lang}/legal/aviso-legal/">${esc(textos.legal.avisoLegal.titulo[lang])}</a>
-    </nav>
-    <div class="lang-switcher" role="group" aria-label="${esc(textos.comunes.idioma[lang])}">
-      ${switcher}
-    </div>
-  </div>
-</header>`;
+    <nav class="nav" aria-label="${esc(textos.comunes.navPrincipal[lang])}"><a href="/${lang}/#productos">${esc(textos.portada.ctaPrincipal[lang])}</a><a href="/${lang}/proximamente/">${esc(textos.proximamente.titulo[lang])}</a><a href="/${lang}/legal/aviso-legal/">${esc(textos.legal.avisoLegal.titulo[lang])}</a></nav>
+    <div class="lang-switcher" role="group" aria-label="${esc(textos.comunes.idioma[lang])}">${switcher}</div>
+  </div></header>`;
 }
 
 function renderFooter(lang) {
@@ -293,9 +289,6 @@ function renderHerramientaEnlacesContent(lang) {
 // ─── RENDER: PORTADA (LANDING) ───────────────────────────────────────
 function renderLanding(lang) {
   const t = textos.portada;
-  const slugMap = {};
-  productos.forEach(p => { slugMap[p.slug[lang]] = `/${p.slug[lang]}/`; });
-  // para hreflang de la portada usamos '/'
   const hreflangMap = { es: '/', en: '/', de: '/' };
   const pathname = '/';
   const canonical = canonicalUrl(lang, pathname);
@@ -305,20 +298,21 @@ function renderLanding(lang) {
 
   const cards = productos.map(p => {
     const slug = p.slug[lang];
-    const url = `/${lang}${slug}/`;
+    const url = `/${lang}/${slug}/`;           // ← CORREGIDO: slash entre lang y slug
     const badge = pilotBadge(p, lang);
     let priceHtml = '';
     const spots = pilotSpots[p.id] ?? 0;
     const showPilot = p.precioPiloto && spots > 0;
     if (showPilot) {
-      priceHtml += `<div class="price-tag price-tag--pilot"><span class="price-label">${esc(textos.producto.precioPilotoEtiqueta[lang])}</span> ${priceBlock(p, lang, 'piloto')}</div>`;
+      priceHtml += `<div class="price-tag price-tag--pilot"><span class="price-label">${esc(textos.producto.precioPilotoEtiqueta[lang])}</span> ${priceBlock(p, lang, 'piloto')}</div>
+        <p class="pilot-note">${esc(textos.producto.meses[lang])}</p>`;   // A8
     }
     priceHtml += `<div class="price-tag price-tag--normal"><span class="price-label">${esc(textos.producto.precioNormalEtiqueta[lang])}</span> ${priceBlock(p, lang, 'normal')}</div>`;
 
     return `<article class="card" data-sector="${p.sector.es}">
       <div class="card-icon">${p.icono}</div>
-      <h3>${esc(getText(p.sector, lang))}</h3>
-      <h2>${esc(getText(p.nombre, lang))}</h2>
+      <p class="card-sector">${esc(getText(p.sector, lang))}</p>          <!-- A14: sector como p -->
+      <h2>${esc(getText(p.nombre, lang))}</h2>                             <!-- A14: nombre como h2 -->
       <p class="card-problema">${esc(getText(p.problema, lang).split('.')[0])}</p>
       ${badge}
       <div class="card-prices">${priceHtml}</div>
@@ -334,25 +328,13 @@ function renderLanding(lang) {
       <a href="#productos" class="btn btn--primary">${esc(t.ctaPrincipal[lang])}</a>
     </div>
   </section>
-
   <section id="productos" class="products-section">
-    <div class="container">
-      <div class="cards-grid">${cards}</div>
-    </div>
+    <div class="container"><div class="cards-grid">${cards}</div></div>
   </section>
-
-  <section class="engrana-link">
-    <div class="container">
-      <a href="${esc(empresa.web)}" target="_blank" rel="noopener">${esc(textos.producto.enlaceEngrana[lang])}</a>
-    </div>
-  </section>`;
+  <section class="engrana-link"><div class="container"><a href="${esc(empresa.web)}" target="_blank" rel="noopener">${esc(textos.producto.enlaceEngrana[lang]).replace(' →','')}</a></div></section>`; // A12
 
   const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
-
-  return baseTemplate({
-    lang, title: seo.title, description: seo.description, canonical, hreflang,
-    htmlLang: lang, bodyClass: 'page-landing', header, main, footer, scripts, noindex: false
-  });
+  return baseTemplate({ lang, title: seo.title, description: seo.description, canonical, hreflang, htmlLang: lang, bodyClass: 'page-landing', header, main, footer, scripts, noindex: false });
 }
 
 // ─── RENDER: PÁGINA DE PRODUCTO ──────────────────────────────────────
@@ -360,9 +342,6 @@ function renderProduct(product, lang) {
   const t = textos.producto;
   const slug = product.slug[lang];
   const pathname = `/${slug}/`;
-  // Mapa de slugs por idioma para hreflang
-  const slugMap = {};
-  productos.forEach(p => { slugMap[p.slug.es] = `/${p.slug.es}/`; slugMap[p.slug.en] = `/${p.slug.en}/`; slugMap[p.slug.de] = `/${p.slug.de}/`; });
   const hreflang = hreflangLinks({ es: `/${product.slug.es}/`, en: `/${product.slug.en}/`, de: `/${product.slug.de}/` }, lang);
   const canonical = canonicalUrl(lang, pathname);
   const header = renderHeader(lang, { es: `/${product.slug.es}/`, en: `/${product.slug.en}/`, de: `/${product.slug.de}/` });
@@ -374,23 +353,19 @@ function renderProduct(product, lang) {
 
   let priceHtml = '';
   if (showPilot) {
-    priceHtml += `<div class="price-tag price-tag--pilot"><span class="price-label">${esc(t.precioPilotoEtiqueta[lang])}</span> ${priceBlock(product, lang, 'piloto')}</div>`;
+    priceHtml += `<div class="price-tag price-tag--pilot"><span class="price-label">${esc(t.precioPilotoEtiqueta[lang])}</span> ${priceBlock(product, lang, 'piloto')}</div>
+      <p class="pilot-note">${esc(t.meses[lang])}</p>`;          // A8
   }
   priceHtml += `<div class="price-tag price-tag--normal"><span class="price-label">${esc(t.precioNormalEtiqueta[lang])}</span> ${priceBlock(product, lang, 'normal')}</div>`;
+  // A9: NO price-note suelto
 
-  // Vídeo
   const videoFileFound = videoFile(product.id, lang);
   let videoHtml = '';
   if (videoFileFound) {
     const poster = `/assets/img/${product.id}-poster.webp`;
-    videoHtml = `<div class="product-video">
-      <video controls preload="metadata" playsinline poster="${esc(poster)}" aria-label="${esc(t.videoAlt[lang])}">
-        <source src="/assets/video/${videoFileFound}" type="video/mp4">
-      </video>
-    </div>`;
+    videoHtml = `<div class="product-video"><video controls preload="metadata" playsinline poster="${esc(poster)}" aria-label="${esc(t.videoAlt[lang])}"><source src="/assets/video/${videoFileFound}" type="video/mp4"></video></div>`;
   }
 
-  // Botones CTA
   const pilotLink = stripePaymentLinks[product.id]?.piloto || '';
   const normalLink = stripePaymentLinks[product.id]?.normal || '';
   let contratarUrl = '';
@@ -412,75 +387,27 @@ function renderProduct(product, lang) {
     ${whatsappUrl ? `<a href="${esc(whatsappUrl)}" class="btn btn--whatsapp" target="_blank" rel="noopener">${esc(t.botonWhatsApp[lang])}</a>` : ''}
   </div>`;
 
-  // Demo slot
-  const demoHtml = `<section class="demo-section" id="demo-${product.id}" aria-label="${esc(t.demoTitulo[lang])}">
-    <h2>${esc(t.demoTitulo[lang])}</h2>
-    <p class="demo-aviso">${esc(t.demoAviso[lang])}</p>
-    <div id="demo-root-${product.id}" class="demo-root"></div>
-  </section>`;
+  const demoHtml = `<section class="demo-section" id="demo-${product.id}" aria-label="${esc(t.demoTitulo[lang])}"><h2>${esc(t.demoTitulo[lang])}</h2><p class="demo-aviso">${esc(t.demoAviso[lang])}</p><div id="demo-root-${product.id}" class="demo-root"></div></section>`;
 
-  // Qué incluye
   const incluyeHtml = `<ul class="checklist">${product.incluye[lang].map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
-
-  // Pasos
   const pasosHtml = `<ol class="steps">${product.pasos[lang].map((p, i) => `<li><span class="step-num">${i+1}</span>${esc(p)}</li>`).join('')}</ol>`;
+  const faqHtml = product.faq.map(f => `<details class="faq-item"><summary>${esc(getText(f.p, lang))}</summary><div class="faq-answer">${esc(getText(f.r, lang))}</div></details>`).join('');
 
-  // FAQ
-  const faqHtml = product.faq.map(f => `
-    <details class="faq-item">
-      <summary>${esc(getText(f.p, lang))}</summary>
-      <div class="faq-answer">${esc(getText(f.r, lang))}</div>
-    </details>
-  `).join('');
-
-  const main = `<article class="product-page">
-    <header class="product-header">
-      <span class="product-sector">${esc(getText(product.sector, lang))}</span>
-      <h1>${esc(getText(product.nombre, lang))}</h1>
-      <p class="product-problema">${esc(getText(product.problema, lang))}</p>
-      ${badge}
-    </header>
-
+  // A11: envuelto en .container
+  const main = `<div class="container"><article class="product-page">
+    <header class="product-header"><span class="product-sector">${esc(getText(product.sector, lang))}</span><h1>${esc(getText(product.nombre, lang))}</h1><p class="product-problema">${esc(getText(product.problema, lang))}</p>${badge}</header>
     ${videoHtml}
-
-    <div class="product-grid">
-      <div class="product-main">
-        ${demoHtml}
-
-        <section class="section">
-          <h2>${esc(t.incluyeTitulo[lang])}</h2>
-          ${incluyeHtml}
-        </section>
-
-        <section class="section">
-          <h2>${esc(t.pasosTitulo[lang])}</h2>
-          ${pasosHtml}
-        </section>
-
-        <section class="section">
-          <h2>${esc(t.precioTitulo[lang])}</h2>
-          <div class="prices-wrap">${priceHtml}</div>
-          <p class="price-note">${esc(t.iva[lang])}</p>
-          ${ctaButtons}
-        </section>
-
-        <section class="section faq-section">
-          <h2>${esc(t.faqTitulo[lang])}</h2>
-          ${faqHtml}
-        </section>
-
-        <p class="engrana-link"><a href="${esc(empresa.web)}" target="_blank" rel="noopener">${esc(textos.producto.enlaceEngrana[lang])}</a></p>
-      </div>
-    </div>
-  </article>`;
+    <div class="product-grid"><div class="product-main">
+      ${demoHtml}
+      <section class="section"><h2>${esc(t.incluyeTitulo[lang])}</h2>${incluyeHtml}</section>
+      <section class="section"><h2>${esc(t.pasosTitulo[lang])}</h2>${pasosHtml}</section>
+      <section class="section"><h2>${esc(t.precioTitulo[lang])}</h2><div class="prices-wrap">${priceHtml}</div>${ctaButtons}</section>   <!-- A9: sin price-note -->
+      <section class="section faq-section"><h2>${esc(t.faqTitulo[lang])}</h2>${faqHtml}</section>
+      <p class="engrana-link"><a href="${esc(empresa.web)}" target="_blank" rel="noopener">${esc(textos.producto.enlaceEngrana[lang]).replace(' →','')}</a></p>   <!-- A12 -->
+    </div></div></article></div>`;
 
   const scripts = `<script>document.documentElement.lang = "${lang}"; window.PRODUCT_ID = "${product.id}"; window.PRODUCT_LANG = "${lang}"; window.DEMO_CONFIG = ${JSON.stringify(product.demo)};</script>`;
-
-  return baseTemplate({
-    lang, title: pageTitle(lang, getText(product.nombre, lang)),
-    description: pageDescription(lang, getText(product.problema, lang)), canonical, hreflang,
-    htmlLang: lang, bodyClass: 'page-product', header, main, footer, scripts, noindex: false
-  });
+  return baseTemplate({ lang, title: pageTitle(lang, getText(product.nombre, lang)), description: pageDescription(lang, getText(product.problema, lang)), canonical, hreflang, htmlLang: lang, bodyClass: 'page-product', header, main, footer, scripts, noindex: false });
 }
 
 // ─── RENDER: PRÓXIMAMENTE ────────────────────────────────────────────
@@ -501,63 +428,26 @@ function renderProximamente(lang) {
     </article>
   `).join('\n');
 
-  // Modal waitlist con formulario Netlify dentro
-  const waitlistForm = netlifyForm(lang, 'waitlist', `/${lang}/proximamente/`, { 'form-name': 'waitlist' }, t.modalEnviar[lang], `
-    <input type="hidden" name="producto_interes" id="modal-producto">
-    <div class="form-row">
-      <label for="wl-nombre">${esc(t.modalCampos.nombre[lang])} *</label>
-      <input type="text" id="wl-nombre" name="nombre" required>
-    </div>
-    <div class="form-row">
-      <label for="wl-email">${esc(t.modalCampos.email[lang])} *</label>
-      <input type="email" id="wl-email" name="email" required>
-    </div>
-    <div class="form-row">
-      <label for="wl-negocio">${esc(t.modalCampos.negocio[lang])}</label>
-      <input type="text" id="wl-negocio" name="negocio">
-    </div>
-  `);
-
+  // Un solo formulario Netlify dentro del dialog, CON name="waitlist"
   const modalHtml = `<dialog id="waitlist-modal" class="modal">
-    <form method="POST" data-netlify="true" action="${esc('/' + lang + '/proximamente/')}" class="modal-content netlify-form">
-      <h3>${esc(t.modalTitulo[lang])}</h3>
+    <form method="POST" data-netlify="true" action="${esc('/' + lang + '/proximamente/')}" class="modal-content netlify-form" name="waitlist">
       <input type="checkbox" name="bot-field" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="form-name" value="waitlist">
       <input type="hidden" name="producto_interes" id="modal-producto">
-      <div class="form-row">
-        <label for="wl-nombre">${esc(t.modalCampos.nombre[lang])} *</label>
-        <input type="text" id="wl-nombre" name="nombre" required>
-      </div>
-      <div class="form-row">
-        <label for="wl-email">${esc(t.modalCampos.email[lang])} *</label>
-        <input type="email" id="wl-email" name="email" required>
-      </div>
-      <div class="form-row">
-        <label for="wl-negocio">${esc(t.modalCampos.negocio[lang])}</label>
-        <input type="text" id="wl-negocio" name="negocio">
-      </div>
+      <input type="hidden" name="ref" id="wl-ref">                                 <!-- A3 -->
+      <h3>${esc(t.modalTitulo[lang])}</h3>
+      <div class="form-row"><label for="wl-nombre">${esc(t.modalCampos.nombre[lang])} *</label><input type="text" id="wl-nombre" name="nombre" required></div>
+      <div class="form-row"><label for="wl-email">${esc(t.modalCampos.email[lang])} *</label><input type="email" id="wl-email" name="email" required></div>
+      <div class="form-row"><label for="wl-negocio">${esc(t.modalCampos.negocio[lang])}</label><input type="text" id="wl-negocio" name="negocio"></div>
       <button type="submit" class="btn btn--primary">${esc(t.modalEnviar[lang])}</button>
       <p class="form-status" aria-live="polite"></p>
     </form>
     <button type="button" class="btn btn--ghost modal-close" aria-label="${esc(textos.comunes.cerrar[lang])}">${esc(textos.comunes.cerrar[lang])}</button>
   </dialog>`;
 
-  const main = `<section class="coming-section">
-    <div class="container">
-      <h1>${esc(t.titulo[lang])}</h1>
-      <p class="lead">${esc(t.subtitulo[lang])}</p>
-      <p class="legal-notice">${esc(t.avisoLegal[lang])}</p>
-      <div class="cards-grid">${cards}</div>
-    </div>
-  </section>
-  ${modalHtml}`;
-
+  const main = `<section class="coming-section"><div class="container"><h1>${esc(t.titulo[lang])}</h1><p class="lead">${esc(t.subtitulo[lang])}</p><p class="legal-notice">${esc(t.avisoLegal[lang])}</p><div class="cards-grid">${cards}</div></div></section>${modalHtml}`;
   const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
-
-  return baseTemplate({
-    lang, title: `${esc(t.titulo[lang])} — ${seo.title}`, description: seo.description, canonical, hreflang,
-    htmlLang: lang, bodyClass: 'page-coming', header, main, footer, scripts, noindex: false
-  });
+  return baseTemplate({ lang, title: `${esc(t.titulo[lang])} — ${seo.title}`, description: seo.description, canonical, hreflang, htmlLang: lang, bodyClass: 'page-coming', header, main, footer, scripts, noindex: false });
 }
 
 // ─── RENDER: ALTA (formulario de alta) ───────────────────────────────
@@ -568,51 +458,20 @@ function renderAlta(lang) {
   const hreflang = hreflangLinks({ es: '/alta/', en: '/alta/', de: '/alta/' }, lang);
   const header = renderHeader(lang, { es: '/alta/', en: '/alta/', de: '/alta/' });
   const footer = renderFooter(lang);
-
   const productosOpts = productos.map(p => `<option value="${p.id}">${esc(getText(p.nombre, lang))}</option>`).join('');
 
   const extraFields = `
-    <div class="form-row">
-      <label for="alta-producto">${esc(t.campos.producto[lang])} *</label>
-      <select id="alta-producto" name="producto" required>
-        <option value="">${esc(textos.comunes.selectPlaceholder[lang])}</option>
-        ${productosOpts}
-      </select>
-    </div>
-    <div class="form-row">
-      <label for="alta-nombre">${esc(t.campos.nombre[lang])} *</label>
-      <input type="text" id="alta-nombre" name="nombre" required>
-    </div>
-    <div class="form-row">
-      <label for="alta-email">${esc(t.campos.email[lang])} *</label>
-      <input type="email" id="alta-email" name="email" required>
-    </div>
-    <div class="form-row">
-      <label for="alta-web">${esc(t.campos.web[lang])}</label>
-      <input type="url" id="alta-web" name="web">
-    </div>
-    <div class="form-row">
-      <label for="alta-notas">${esc(t.campos.notas[lang])}</label>
-      <textarea id="alta-notas" name="notas" rows="4"></textarea>
-    </div>
+    <input type="hidden" name="ref" id="alta-ref">                                   <!-- A3 -->
+    <div class="form-row"><label for="alta-producto">${esc(t.campos.producto[lang])} *</label><select id="alta-producto" name="producto" required><option value="">${esc(textos.comunes.selectPlaceholder[lang])}</option>${productosOpts}</select></div>
+    <div class="form-row"><label for="alta-nombre">${esc(t.campos.nombre[lang])} *</label><input type="text" id="alta-nombre" name="nombre" required></div>
+    <div class="form-row"><label for="alta-email">${esc(t.campos.email[lang])} *</label><input type="email" id="alta-email" name="email" required></div>
+    <div class="form-row"><label for="alta-web">${esc(t.campos.web[lang])}</label><input type="url" id="alta-web" name="web"></div>
+    <div class="form-row"><label for="alta-notas">${esc(t.campos.notas[lang])}</label><textarea id="alta-notas" name="notas" rows="4"></textarea></div>
   `;
-
   const altaForm = netlifyForm(lang, 'alta', `/${lang}/gracias/`, { 'form-name': 'alta' }, t.enviar[lang], extraFields);
-
-  const main = `<section class="form-page">
-    <div class="container">
-      <h1>${esc(t.titulo[lang])}</h1>
-      <p class="lead">${esc(t.subtitulo[lang])}</p>
-      ${altaForm}
-    </div>
-  </section>`;
-
+  const main = `<section class="form-page"><div class="container"><h1>${esc(t.titulo[lang])}</h1><p class="lead">${esc(t.subtitulo[lang])}</p>${altaForm}</div></section>`;
   const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
-
-  return baseTemplate({
-    lang, title: `${esc(t.titulo[lang])} — ${seo.title}`, description: '', canonical, hreflang,
-    htmlLang: lang, bodyClass: 'page-form page-alta', header, main, footer, scripts, noindex: true
-  });
+  return baseTemplate({ lang, title: `${esc(t.titulo[lang])} — ${seo.title}`, description: '', canonical, hreflang, htmlLang: lang, bodyClass: 'page-form page-alta', header, main, footer, scripts, noindex: true });
 }
 
 // ─── RENDER: LLAMADA (formulario de reserva de llamada) ──────────────
@@ -623,51 +482,20 @@ function renderLlamada(lang) {
   const hreflang = hreflangLinks({ es: '/llamada/', en: '/llamada/', de: '/llamada/' }, lang);
   const header = renderHeader(lang, { es: '/llamada/', en: '/llamada/', de: '/llamada/' });
   const footer = renderFooter(lang);
-
   const productosOpts = productos.map(p => `<option value="${p.id}">${esc(getText(p.nombre, lang))}</option>`).join('');
 
   const extraFields = `
-    <div class="form-row">
-      <label for="llamada-producto">${esc(t.campos.producto[lang])} *</label>
-      <select id="llamada-producto" name="producto" required>
-        <option value="">${esc(textos.comunes.selectPlaceholder[lang])}</option>
-        ${productosOpts}
-      </select>
-    </div>
-    <div class="form-row">
-      <label for="llamada-nombre">${esc(t.campos.nombre[lang])} *</label>
-      <input type="text" id="llamada-nombre" name="nombre" required>
-    </div>
-    <div class="form-row">
-      <label for="llamada-email">${esc(t.campos.email[lang])} *</label>
-      <input type="email" id="llamada-email" name="email" required>
-    </div>
-    <div class="form-row">
-      <label for="llamada-telefono">${esc(t.campos.telefono[lang])}</label>
-      <input type="tel" id="llamada-telefono" name="telefono">
-    </div>
-    <div class="form-row">
-      <label for="llamada-horario">${esc(t.campos.horario[lang])}</label>
-      <input type="text" id="llamada-horario" name="horario" placeholder="ej. mañanas, tardes">
-    </div>
+    <input type="hidden" name="ref" id="llamada-ref">                                <!-- A3 -->
+    <div class="form-row"><label for="llamada-producto">${esc(t.campos.producto[lang])} *</label><select id="llamada-producto" name="producto" required><option value="">${esc(textos.comunes.selectPlaceholder[lang])}</option>${productosOpts}</select></div>
+    <div class="form-row"><label for="llamada-nombre">${esc(t.campos.nombre[lang])} *</label><input type="text" id="llamada-nombre" name="nombre" required></div>
+    <div class="form-row"><label for="llamada-email">${esc(t.campos.email[lang])} *</label><input type="email" id="llamada-email" name="email" required></div>
+    <div class="form-row"><label for="llamada-telefono">${esc(t.campos.telefono[lang])}</label><input type="tel" id="llamada-telefono" name="telefono"></div>
+    <div class="form-row"><label for="llamada-horario">${esc(t.campos.horario[lang])}</label><input type="text" id="llamada-horario" name="horario" placeholder="${esc(t.campos.horarioPlaceholder[lang])}"></div>  <!-- A4 -->
   `;
-
   const llamadaForm = netlifyForm(lang, 'llamada', `/${lang}/gracias/`, { 'form-name': 'llamada' }, t.enviar[lang], extraFields);
-
-  const main = `<section class="form-page">
-    <div class="container">
-      <h1>${esc(t.titulo[lang])}</h1>
-      <p class="lead">${esc(t.subtitulo[lang])}</p>
-      ${llamadaForm}
-    </div>
-  </section>`;
-
+  const main = `<section class="form-page"><div class="container"><h1>${esc(t.titulo[lang])}</h1><p class="lead">${esc(t.subtitulo[lang])}</p>${llamadaForm}</div></section>`;
   const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
-
-  return baseTemplate({
-    lang, title: `${esc(t.titulo[lang])} — ${seo.title}`, description: '', canonical, hreflang,
-    htmlLang: lang, bodyClass: 'page-form page-llamada', header, main, footer, scripts, noindex: true
-  });
+  return baseTemplate({ lang, title: `${esc(t.titulo[lang])} — ${seo.title}`, description: '', canonical, hreflang, htmlLang: lang, bodyClass: 'page-form page-llamada', header, main, footer, scripts, noindex: true });
 }
 
 // ─── RENDER: GRACIAS ─────────────────────────────────────────────────
@@ -731,40 +559,24 @@ function renderLegal(lang, type) {
 function render404(lang) {
   const t = textos.error404;
   const pathname = '/404.html';
-  const canonical = canonicalUrl(lang, pathname);
-  const hreflang = hreflangLinks({ es: '/404.html', en: '/404.html', de: '/404.html' }, lang);
+  const canonical = '';                    // A13: sin canonical
+  const hreflang = '';                     // A13: sin hreflang
   const header = renderHeader(lang, { es: '/', en: '/', de: '/' });
   const footer = renderFooter(lang);
-
-  const main = `<section class="error-section">
-    <div class="container">
-      <h1>${esc(t.titulo[lang])}</h1>
-      <p>${esc(t.mensaje[lang])}</p>
-      <a href="/${lang}/" class="btn btn--primary">${esc(t.enlacePortada[lang])}</a>
-    </div>
-  </section>`;
-
+  const main = `<section class="error-section"><div class="container"><h1>${esc(t.titulo[lang])}</h1><p>${esc(t.mensaje[lang])}</p><a href="/${lang}/" class="btn btn--primary">${esc(t.enlacePortada[lang])}</a></div></section>`;
   const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
-
-  return baseTemplate({
-    lang, title: `${esc(t.titulo[lang])} — ${seo.title}`, description: '', canonical, hreflang,
-    htmlLang: lang, bodyClass: 'page-404', header, main, footer, scripts, noindex: true
-  });
+  return baseTemplate({ lang, title: `${esc(t.titulo[lang])} — ${seo.title}`, description: '', canonical, hreflang, htmlLang: lang, bodyClass: 'page-404', header, main, footer, scripts, noindex: true });
 }
 
 // ─── RENDER: HERRAMIENTA DE ENLACES (página interna, solo ES) ────────
-function renderHerramienta(lang) {
+function renderHerramienta(lang) {   // lang siempre DEFAULT_LANG ('es')
   const pathname = '/herramientas/enlaces/';
-  const canonical = canonicalUrl(lang, pathname);
-  const hreflang = hreflangLinks({ es: '/herramientas/enlaces/', en: '/herramientas/enlaces/', de: '/herramientas/enlaces/' }, lang);
-  const header = renderHeader(lang, { es: '/herramientas/enlaces/', en: '/herramientas/enlaces/', de: '/herramientas/enlaces/' });
+  const canonical = 'https://productos.engrana-mallorca.com/herramientas/enlaces/';  // absoluta, sin /es/
+  const header = renderHeader(lang, { es: pathname, en: pathname, de: pathname }); // selector apunta a sí misma
   const footer = renderFooter(lang);
   const main = `<div class="tool-page">${renderHerramientaEnlacesContent(lang)}</div>`;
   const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
-  return baseTemplate({
-    lang, title: `${esc(textos.herramientaEnlaces.titulo[lang])} — ${seo.title}`, description: '', canonical, hreflang,
-    htmlLang: lang, bodyClass: 'page-tool', header, main, footer, scripts, noindex: true
-  });
+  return baseTemplate({ lang, title: `${esc(textos.herramientaEnlaces.titulo[lang])} — ${seo.title}`, description: '', canonical, hreflang: '', htmlLang: lang, bodyClass: 'page-tool', header, main, footer, scripts, noindex: true });
 }
 
 // ─── ESCRITURA DE ARCHIVOS ───────────────────────────────────────────
@@ -774,50 +586,18 @@ function writePage(lang, pathname, html) {
   writeFileSync(join(dir, 'index.html'), html);
 }
 
-function write404(lang, html) {
-  const dir = join(DIST, lang);
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, '404.html'), html);
-}
+
 
 // 404 global para Netlify (en raíz de dist)
-function writeGlobal404(html) {
-  writeFileSync(join(DIST, '404.html'), html);
-}
+function writeGlobal404(html) { writeFileSync(join(DIST, '404.html'), html); }
 
 // index.html en raíz para redirección por idioma
 function writeRootIndex() {
-  const html = `<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(seo.title)}</title>
-  <meta name="description" content="${esc(seo.description)}">
-  <meta name="robots" content="index, follow">
-  <link rel="alternate" hreflang="es" href="https://productos.engrana-mallorca.com/es/">
-  <link rel="alternate" hreflang="en" href="https://productos.engrana-mallorca.com/en/">
-  <link rel="alternate" hreflang="de" href="https://productos.engrana-mallorca.com/de/">
-  <link rel="alternate" hreflang="x-default" href="https://productos.engrana-mallorca.com/es/">
-  <script>
-    (function() {
-      var lang = (navigator.language || navigator.userLanguage || 'es').toLowerCase().slice(0,2);
-      if (lang === 'ca') lang = 'es'; // mallorquín -> español
-      var target = (lang === 'en' || lang === 'de') ? lang : 'es';
-      window.location.replace('/' + target + '/');
-    })();
-  </script>
-</head>
-<body>
-  <p style="font-family:system-ui;padding:2rem;text-align:center;">
-    Redirigiendo… / Redirecting… / Weiterleitung…<br>
-    <a href="/es/">Español</a> | <a href="/en/">English</a> | <a href="/de/">Deutsch</a>
-  </p>
-</body></html>`;
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(seo.title)}</title><meta name="description" content="${esc(seo.description)}"><meta name="robots" content="noindex, follow"><link rel="alternate" hreflang="es" href="https://productos.engrana-mallorca.com/es/"><link rel="alternate" hreflang="en" href="https://productos.engrana-mallorca.com/en/"><link rel="alternate" hreflang="de" href="https://productos.engrana-mallorca.com/de/"><link rel="alternate" hreflang="x-default" href="https://productos.engrana-mallorca.com/es/"><script>(function(){var lang=(navigator.language||navigator.userLanguage||'es').toLowerCase().slice(0,2);if(lang==='ca')lang='es';var target=(lang==='en'||lang==='de')?lang:'es';window.location.replace('/'+target+'/');})();</script></head><body><p style="font-family:system-ui;padding:2rem;text-align:center;">Redirigiendo… / Redirecting… / Weiterleitung…<br><a href="/es/">Español</a> | <a href="/en/">English</a> | <a href="/de/">Deutsch</a></p></body></html>`;
   writeFileSync(join(DIST, 'index.html'), html);
 }
 
-function writeHerramienta(lang, html) {
+function writeHerramienta(html) {
   const dir = join(DIST, 'herramientas', 'enlaces');
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), html);
@@ -863,15 +643,10 @@ function generateAll() {
     writePage(lang, '/legal/cookies/', renderLegal(lang, 'cookies'));
     writePage(lang, '/legal/condiciones/', renderLegal(lang, 'condiciones'));
     console.log(`  ✅ Legales (4)`);
-
-    // 404 por idioma
-    write404(lang, render404(lang));
-    console.log(`  ✅ 404 (${lang})`);
-
-    // Herramienta interna (solo ES, pero generamos en todos por si se accede directo)
-    writeHerramienta(lang, renderHerramienta(lang));
-    console.log(`  ✅ Herramienta enlaces (${lang})`);
   }
+
+  writeHerramienta(renderHerramienta(DEFAULT_LANG));   // solo ES
+  console.log('  ✅ Herramienta enlaces (solo ES)');
 
   // 3. 404 global y index.html raíz
   writeGlobal404(render404(DEFAULT_LANG));
