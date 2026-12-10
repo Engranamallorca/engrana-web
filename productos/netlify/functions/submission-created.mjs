@@ -1,5 +1,5 @@
 // productos/netlify/functions/submission-created.mjs
-// Netlify Function (Node 18+) — reenvío de formularios a Apps Script
+// Netlify Function (classic handler) — reenvío de formularios a Apps Script
 // Env vars: PRODUCTOS_WEBHOOK_URL, PRODUCTOS_WEBHOOK_TOKEN, PRODUCTOS_REF_SALT
 
 import { createHmac } from 'crypto';
@@ -30,31 +30,31 @@ function seguro(v) {
   return (typeof v === 'string' && /^[=+\-@]/.test(v)) ? "'" + v : v;
 }
 
-export default async (req, context) => {
-  if (req.method !== 'POST') return new Response(null, { status: 405 });
+export const handler = async (event) => {
+  if (event.httpMethod !== 'POST') return { statusCode: 405 };
 
   const webhook = process.env.PRODUCTOS_WEBHOOK_URL;
   const token = process.env.PRODUCTOS_WEBHOOK_TOKEN;
   const salt = process.env.PRODUCTOS_REF_SALT;
-  if (!webhook || !token || !salt) return new Response(null, { status: 204 });
+  if (!webhook || !token || !salt) return { statusCode: 204 };
 
-  let event;
-  try { event = await req.json(); } catch { return new Response(null, { status: 400 }); }
+  let payload;
+  try { payload = JSON.parse(event.body || '{}'); } catch { return { statusCode: 400 }; }
 
-  const { payload } = event;
-  if (!payload || !payload.form_name) return new Response(null, { status: 204 });
+  const { payload: formPayload } = payload;
+  if (!formPayload || !formPayload.form_name) return { statusCode: 204 };
 
-  const formName = payload.form_name;
-  if (!ALLOWED_FORMS.has(formName)) return new Response(null, { status: 204 });
+  const formName = formPayload.form_name;
+  if (!ALLOWED_FORMS.has(formName)) return { statusCode: 204 };
 
   // Bot check
-  if (payload.data?.['bot-field']) return new Response(null, { status: 204 });
+  if (formPayload.data?.['bot-field']) return { statusCode: 204 };
 
   const allowed = FIELDS_BY_FORM[formName];
   const out = { formulario: formName, fecha: new Date().toISOString() };
 
   for (const key of allowed) {
-    const val = payload.data?.[key];
+    const val = formPayload.data?.[key];
     if (val !== undefined && val !== null && val !== '') {
       if (key === 'ref') {
         const vRef = validateRef(val);
@@ -82,5 +82,5 @@ export default async (req, context) => {
   } catch { /* ignore */ }
 
   console.log('form ok', formName);
-  return new Response(null, { status: 204 });
+  return { statusCode: 204 };
 };

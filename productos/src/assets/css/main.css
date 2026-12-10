@@ -346,7 +346,7 @@ a:hover { color: var(--verde-oscuro); }
 /* ===== FORMULARIOS — CHECKBOX ROW & HINT ===== */
 .checkbox-row { display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 0.5rem; }
 .checkbox-row input[type="checkbox"] { width: auto; accent-color: var(--verde); margin-top: 0.25rem; flex-shrink: 0; }
-.checkbox-row label { font-size: 0.85rem; color: var(--gris-oscuro); cursor; pointer; line-height: 1.4; }
+.checkbox-row label { font-size: 0.85rem; color: var(--gris-oscuro); cursor: pointer; line-height: 1.4; }
 
 .form-hint { font-size: 0.75rem; color: var(--gris); margin-top: 0.75rem; line-height: 1.5; }
 .form-hint a { color: var(--verde); text-decoration: underline; }

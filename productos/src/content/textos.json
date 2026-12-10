@@ -188,8 +188,8 @@
     },
     "privacidad": {
       "es": "Los datos los trata Engrana para avisarte del lanzamiento. Ver <a href=\"/es/legal/privacidad/\">política de privacidad</a>.",
-      "en": "Data is processed by Engrana to notify you of the launch. See <a href=\"/en/legal/privacy/\">privacy policy</a>.",
-      "de": "Datenverarbeitung durch Engrana zur Launch-Benachrichtigung. Siehe <a href=\"/de/legal/datenschutz/\">Datenschutz</a>."
+      "en": "Data is processed by Engrana to notify you of the launch. See <a href=\"/en/legal/privacidad/\">privacy policy</a>.",
+      "de": "Datenverarbeitung durch Engrana zur Launch-Benachrichtigung. Siehe <a href=\"/de/legal/privacidad/\">Datenschutz</a>."
     }
   },
   "gracias": {
@@ -281,8 +281,8 @@
     },
     "privacidad": {
       "es": "Los datos los trata Engrana (Jaume Moranta) para enviarte el contrato y el enlace de pago. Ver <a href=\"/es/legal/privacidad/\">política de privacidad</a>.",
-      "en": "Data is processed by Engrana (Jaume Moranta) to send you the contract and payment link. See <a href=\"/en/legal/privacy/\">privacy policy</a>.",
-      "de": "Datenverarbeitung durch Engrana (Jaume Moranta) zum Versand von Vertrag und Zahlungslink. Siehe <a href=\"/de/legal/datenschutz/\">Datenschutz</a>."
+      "en": "Data is processed by Engrana (Jaume Moranta) to send you the contract and payment link. See <a href=\"/en/legal/privacidad/\">privacy policy</a>.",
+      "de": "Datenverarbeitung durch Engrana (Jaume Moranta) zum Versand von Vertrag und Zahlungslink. Siehe <a href=\"/de/legal/privacidad/\">Datenschutz</a>."
     }
   },
   "llamada": {
@@ -335,8 +335,8 @@
     },
     "privacidad": {
       "es": "Los datos los trata Engrana para agendar la llamada. Ver <a href=\"/es/legal/privacidad/\">política de privacidad</a>.",
-      "en": "Data is processed by Engrana to schedule the call. See <a href=\"/en/legal/privacy/\">privacy policy</a>.",
-      "de": "Datenverarbeitung durch Engrana zur Terminvereinbarung. Siehe <a href=\"/de/legal/datenschutz/\">Datenschutz</a>."
+      "en": "Data is processed by Engrana to schedule the call. See <a href=\"/en/legal/privacidad/\">privacy policy</a>.",
+      "de": "Datenverarbeitung durch Engrana zur Terminvereinbarung. Siehe <a href=\"/de/legal/privacidad/\">Datenschutz</a>."
     }
   },
   "legal": {

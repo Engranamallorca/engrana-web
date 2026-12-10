@@ -597,8 +597,9 @@ function renderHerramienta(lang) {
   const header = renderHeader(lang, { es: pathname, en: pathname, de: pathname });
   const footer = renderFooter(lang);
   const main = `<div class="tool-page">${renderHerramientaEnlacesContent(lang)}</div>`;
+  const headExtra = `<script src="/assets/vendor/qrcode.js"></script>`;
   const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
-  return baseTemplate({ lang, title: `${esc(textos.herramientaEnlaces.titulo[lang])} — ${getText(seo.title, lang)}`, description: '', canonical, hreflang: '', htmlLang: lang, bodyClass: 'page-tool', header, main, footer, scripts, noindex: true });
+  return baseTemplate({ lang, title: `${esc(textos.herramientaEnlaces.titulo[lang])} — ${getText(seo.title, lang)}`, description: '', canonical, hreflang: '', htmlLang: lang, bodyClass: 'page-tool', header, main, footer, scripts, noindex: true, headExtra });
 }
 
 // ─── ESCRITURA DE ARCHIVOS ───────────────────────────────────────────
