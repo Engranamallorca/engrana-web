@@ -161,6 +161,16 @@ function copyAssets() {
 // ─── PLANTILLA BASE (HTML) ───────────────────────────────────────────
 function baseTemplate({ lang, title, description, canonical, hreflang, htmlLang, headExtra, bodyClass, header, main, footer, scripts, noindex }) {
   const robots = noindex ? 'noindex, nofollow' : 'index, follow';
+  const canonicalTag = canonical ? `<link rel="canonical" href="${esc(canonical)}">` : '';
+  const textosResueltos = {};
+  function resolve(obj) { if (!obj) return ''; return obj[lang] ?? obj.es ?? ''; }
+  // Resuelve claves que usa main.js
+  textosResueltos.enviando = resolve(textos.comunes.enviando);
+  textosResueltos.error = resolve(textos.comunes.error);
+  textosResueltos.enviado = resolve(textos.comunes.enviado);
+  textosResueltos.cerrar = resolve(textos.comunes.cerrar);
+  textosResueltos.demoAviso = resolve(textos.producto.demoAviso);
+
   return `<!DOCTYPE html>
 <html lang="${htmlLang}">
 <head>
@@ -169,7 +179,7 @@ function baseTemplate({ lang, title, description, canonical, hreflang, htmlLang,
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="robots" content="${robots}">
-  <link rel="canonical" href="${esc(canonical)}">
+  ${canonicalTag}
   ${hreflang}
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/manrope-latin-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/newsreader-latin-wght-italic.woff2" crossorigin>
@@ -181,6 +191,11 @@ function baseTemplate({ lang, title, description, canonical, hreflang, htmlLang,
   <main>${main}</main>
   ${footer}
   ${scripts}
+  <script>
+    window.TEXTOS = ${JSON.stringify(textosResueltos)};
+    window.PRODUCTOS_UI = ${JSON.stringify(productos.map(p => ({ id: p.id, slug: p.slug, nombre: p.nombre })))};
+    document.documentElement.lang = "${lang}";
+  </script>
   <script src="/assets/js/main.js"></script>
 </body>
 </html>`;
@@ -485,12 +500,12 @@ function renderLlamada(lang) {
   const productosOpts = productos.map(p => `<option value="${p.id}">${esc(getText(p.nombre, lang))}</option>`).join('');
 
   const extraFields = `
-    <input type="hidden" name="ref" id="llamada-ref">                                <!-- A3 -->
+    <input type="hidden" name="ref" id="llamada-ref">
     <div class="form-row"><label for="llamada-producto">${esc(t.campos.producto[lang])} *</label><select id="llamada-producto" name="producto" required><option value="">${esc(textos.comunes.selectPlaceholder[lang])}</option>${productosOpts}</select></div>
     <div class="form-row"><label for="llamada-nombre">${esc(t.campos.nombre[lang])} *</label><input type="text" id="llamada-nombre" name="nombre" required></div>
     <div class="form-row"><label for="llamada-email">${esc(t.campos.email[lang])} *</label><input type="email" id="llamada-email" name="email" required></div>
     <div class="form-row"><label for="llamada-telefono">${esc(t.campos.telefono[lang])}</label><input type="tel" id="llamada-telefono" name="telefono"></div>
-    <div class="form-row"><label for="llamada-horario">${esc(t.campos.horario[lang])}</label><input type="text" id="llamada-horario" name="horario" placeholder="${esc(t.campos.horarioPlaceholder[lang])}"></div>  <!-- A4 -->
+    <div class="form-row"><label for="llamada-horario">${esc(t.campos.horario[lang])}</label><input type="text" id="llamada-horario" name="horario" placeholder="${esc(t.campos.horarioPlaceholder[lang])}"></div>
   `;
   const llamadaForm = netlifyForm(lang, 'llamada', `/${lang}/gracias/`, { 'form-name': 'llamada' }, t.enviar[lang], extraFields);
   const main = `<section class="form-page"><div class="container"><h1>${esc(t.titulo[lang])}</h1><p class="lead">${esc(t.subtitulo[lang])}</p>${llamadaForm}</div></section>`;
@@ -569,10 +584,10 @@ function render404(lang) {
 }
 
 // ─── RENDER: HERRAMIENTA DE ENLACES (página interna, solo ES) ────────
-function renderHerramienta(lang) {   // lang siempre DEFAULT_LANG ('es')
+function renderHerramienta(lang) {
   const pathname = '/herramientas/enlaces/';
-  const canonical = 'https://productos.engrana-mallorca.com/herramientas/enlaces/';  // absoluta, sin /es/
-  const header = renderHeader(lang, { es: pathname, en: pathname, de: pathname }); // selector apunta a sí misma
+  const canonical = 'https://productos.engrana-mallorca.com/herramientas/enlaces/';
+  const header = renderHeader(lang, { es: pathname, en: pathname, de: pathname });
   const footer = renderFooter(lang);
   const main = `<div class="tool-page">${renderHerramientaEnlacesContent(lang)}</div>`;
   const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
@@ -606,56 +621,26 @@ function writeHerramienta(html) {
 // ─── GENERAR TODAS LAS PÁGINAS ───────────────────────────────────────
 function generateAll() {
   console.log('🚀 Generando sitio Engrana Productos...');
-
-  // 1. Copia assets
   copyAssets();
-
-  // 2. Por cada idioma
   for (const lang of LANG_CODES) {
     console.log(`\n🌐 Idioma: ${lang}`);
-
-    // Portada
-    writePage(lang, '/', renderLanding(lang));
-    console.log(`  ✅ Portada`);
-
-    // 3 productos
-    for (const prod of productos) {
-      writePage(lang, `/${prod.slug[lang]}/`, renderProduct(prod, lang));
-      console.log(`  ✅ Producto: ${prod.id} (${prod.slug[lang]})`);
-    }
-
-    // Próximamente
-    writePage(lang, '/proximamente/', renderProximamente(lang));
-    console.log(`  ✅ Próximamente`);
-
-    // Alta y Llamada (páginas fijas)
+    writePage(lang, '/', renderLanding(lang)); console.log(`  ✅ Portada`);
+    for (const prod of productos) { writePage(lang, `/${prod.slug[lang]}/`, renderProduct(prod, lang)); console.log(`  ✅ Producto: ${prod.id} (${prod.slug[lang]})`); }
+    writePage(lang, '/proximamente/', renderProximamente(lang)); console.log(`  ✅ Próximamente`);
     writePage(lang, '/alta/', renderAlta(lang));
-    writePage(lang, '/llamada/', renderLlamada(lang));
-    console.log(`  ✅ Alta / Llamada`);
-
-    // Gracias
-    writePage(lang, '/gracias/', renderGracias(lang));
-    console.log(`  ✅ Gracias`);
-
-    // Legales (4)
+    writePage(lang, '/llamada/', renderLlamada(lang)); console.log(`  ✅ Alta / Llamada`);
+    writePage(lang, '/gracias/', renderGracias(lang)); console.log(`  ✅ Gracias`);
     writePage(lang, '/legal/aviso-legal/', renderLegal(lang, 'avisoLegal'));
     writePage(lang, '/legal/privacidad/', renderLegal(lang, 'privacidad'));
     writePage(lang, '/legal/cookies/', renderLegal(lang, 'cookies'));
-    writePage(lang, '/legal/condiciones/', renderLegal(lang, 'condiciones'));
-    console.log(`  ✅ Legales (4)`);
+    writePage(lang, '/legal/condiciones/', renderLegal(lang, 'condiciones')); console.log(`  ✅ Legales (4)`);
+    // NO write404 por idioma
   }
-
-  writeHerramienta(renderHerramienta(DEFAULT_LANG));   // solo ES
-  console.log('  ✅ Herramienta enlaces (solo ES)');
-
-  // 3. 404 global y index.html raíz
+  // Herramienta SOLO ES, con productos UI
+  writeHerramienta(renderHerramienta(DEFAULT_LANG)); console.log('  ✅ Herramienta enlaces (solo ES)');
   writeGlobal404(render404(DEFAULT_LANG));
   writeRootIndex();
-  console.log('\n✅ 404 global + index.html raíz');
-
   console.log('\n🎉 Build completado en', DIST);
-  const totalPages = LANG_CODES.length * (1 + productos.length + 1 + 1 + 1 + 1 + 4 + 1) + 1; // +1 root index
-  console.log(`📄 Páginas generadas aprox: ${totalPages}`);
 }
 
 // ─── EJECUCIÓN ───────────────────────────────────────────────────────

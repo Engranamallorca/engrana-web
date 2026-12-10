@@ -306,6 +306,11 @@
         "es": "Mejor franja (ej. mañanas, tardes)",
         "en": "Preferred time (e.g. mornings)",
         "de": "Bevorzugte Zeit (z. B. vormittags)"
+      },
+      "horarioPlaceholder": {
+        "es": "ej. mañanas, tardes",
+        "en": "e.g. mornings, afternoons",
+        "de": "z. B. vormittags, nachmittags"
       }
     },
     "enviar": {
@@ -421,19 +426,19 @@
     },
     "mensajes": {
       "linkedin": {
-        "es": "Mensaje LinkedIn (nota de conexión + primer mensaje)",
-        "en": "LinkedIn message (connection note + first message)",
-        "de": "LinkedIn-Nachricht (Verbindungsnotiz + erste Nachricht)"
+        "es": "Hola {nombre}, he preparado una demo de {producto} ({sector}) para vosotros. {url} ¿Os parece bien si os la enseño 2 min?",
+        "en": "Hi {name}, I've prepared a demo of {product} ({sector}) for you. {url} Shall I show you in 2 min?",
+        "de": "Hallo {name}, ich habe eine Demo von {product} ({sector}) für Sie vorbereitet. {url} Soll ich sie Ihnen in 2 Min. zeigen?"
       },
       "instagram": {
-        "es": "Respuesta a story / DM Instagram",
-        "en": "Instagram story reply / DM",
-        "de": "Instagram Story-Antwort / DM"
+        "es": "Hola {nombre}! 👋 He preparado una demo de {producto} para {sector}. {url} ¿Queréis verla?",
+        "en": "Hi {name}! 👋 I've prepared a demo of {product} for {sector}. {url} Want to see it?",
+        "de": "Hallo {name}! 👋 Ich habe eine Demo von {product} für {sector} vorbereitet. {url} Möchten Sie sie sehen?"
       },
       "whatsapp": {
-        "es": "Mensaje WhatsApp (si ellos escriben primero)",
-        "en": "WhatsApp message (if they write first)",
-        "de": "WhatsApp-Nachricht (falls sie zuerst schreiben)"
+        "es": "Hola {nombre}, te paso la demo de {producto} que te comentaba: {url} Cualquier duda, aquí estoy.",
+        "en": "Hi {name}, here's the demo of {product} we talked about: {url} Let me know if you have any questions.",
+        "de": "Hallo {name}, hier ist die Demo von {product}, über die wir sprachen: {url} Bei Fragen einfach melden."
       }
     },
     "aviso": {

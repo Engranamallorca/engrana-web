@@ -137,6 +137,94 @@
             "Platja",
             "Sopar"
           ]
+        },
+        "textosUI": {
+          "es": {
+            "tituloChat": "Chat de prueba",
+            "placeholder": "Escribe tu pregunta…",
+            "botEnviar": "Enviar",
+            "sinRespuesta": "Lo siento, no tengo esa información. Se lo paso a la persona encargada.",
+            "panelTitulo": "Móvil del propietario",
+            "panelNota": "Este aviso aparece en el móvil del dueño cuando la IA no sabe responder o el tema es delicado.",
+            "nuevaConsulta": "Nueva consulta de \"{nombre}\": \"{pregunta}\""
+          },
+          "en": {
+            "tituloChat": "Test chat",
+            "placeholder": "Type your question…",
+            "botEnviar": "Send",
+            "sinRespuesta": "Sorry, I don't have that info. Forwarding to the person in charge.",
+            "panelTitulo": "Owner's phone",
+            "panelNota": "This alert appears on the owner's phone when the AI doesn't know the answer or the topic is sensitive.",
+            "nuevaConsulta": "New enquiry from \"{nombre}\": \"{pregunta}\""
+          },
+          "de": {
+            "tituloChat": "Test-Chat",
+            "placeholder": "Frage eingeben…",
+            "botEnviar": "Senden",
+            "sinRespuesta": "Entschuldigung, ich habe diese Information nicht. Leite an die zuständige Person weiter.",
+            "panelTitulo": "Handy des Inhabers",
+            "panelNota": "Dieser Hinweis erscheint auf dem Handy des Inhabers, wenn die KI die Antwort nicht kennt oder das Thema sensibel ist.",
+            "nuevaConsulta": "Neue Anfrage von \"{nombre}\": \"{pregunta}\""
+          },
+          "ca": {
+            "tituloChat": "Xat de prova",
+            "placeholder": "Escriviu la vostra pregunta…",
+            "botEnviar": "Enviar",
+            "sinRespuesta": "Ho sento, no tinc aquesta informació. Se la passo a la persona encarregada.",
+            "panelTitulo": "Mòbil del propietari",
+            "panelNota": "Aquest avís apareix al mòbil del propietari quan la IA no sap respondre o el tema és delicada.",
+            "nuevaConsulta": "Nova consulta de \"{nombre}\": \"{pregunta}\""
+          }
+        },
+        "respuestas": {
+          "es": {
+            "Desayuno": "Servimos desayuno en horario de mañana (ejemplo: aquí irá el tuyo, con horario y qué incluye).",
+            "Piscina": "La piscina tiene horario de apertura (ejemplo: aquí irá el tuyo, con horario y normas).",
+            "WiFi": "Red: Finca_Demo / Clave: ejemplo123",
+            "Salida": "Hora de salida estándar (ejemplo: aquí irá la tuya, con opción de late check-out).",
+            "Taxi aeropuerto": "Gestionamos taxi al aeropuerto (ejemplo: aquí irá tu contacto, precio y tiempo estimado).",
+            "Farmacia": "Farmacia más cercana (ejemplo: aquí irá la tuya, con dirección, horario y teléfono de guardia).",
+            "Pan sin gluten": "Panadería sin gluten cercana (ejemplo: aquí irá la tuya, con dirección, horario y qué tienen).",
+            "Rutas bici": "Tenemos mapas de rutas (ejemplo: aquí irán las tuyas, con perfiles y descarga GPX).",
+            "Playa": "Playa más cercana (ejemplo: aquí irá la tuya, con distancia, servicios y alquiler).",
+            "Cena": "Ofrecemos cena bajo pedido (ejemplo: aquí irá tu carta, precios y antelación)."
+          },
+          "en": {
+            "Breakfast": "Breakfast served in the morning (example: yours will go here, with times and what's included).",
+            "Pool": "Pool opening hours (example: yours will go here, with times and rules).",
+            "WiFi": "Network: Finca_Demo / Password: example123",
+            "Checkout": "Standard checkout time (example: yours will go here, with late check-out option).",
+            "Airport taxi": "We arrange airport taxi (example: yours will go here, with contact, price and estimated time).",
+            "Pharmacy": "Nearest pharmacy (example: yours will go here, with address, hours and on-call phone).",
+            "Gluten-free bread": "Gluten-free bakery nearby (example: yours will go here, with address, hours and products).",
+            "Bike routes": "We have route maps (example: yours will go here, with profiles and GPX download).",
+            "Beach": "Nearest beach (example: yours will go here, with distance, services and rental).",
+            "Dinner": "Dinner on request (example: yours will go here, with menu, prices and notice required)."
+          },
+          "de": {
+            "Frühstück": "Frühstück am Morgen (Beispiel: Ihres kommt hier hin, mit Zeiten und Inhalten).",
+            "Pool": "Pool-Öffnungszeiten (Beispiel: Ihres kommt hier hin, mit Zeiten und Regeln).",
+            "WLAN": "Netzwerk: Finca_Demo / Passwort: beispiel123",
+            "Checkout": "Standard-Checkout-Zeit (Beispiel: Ihres kommt hier hin, mit Late-Check-out-Option).",
+            "Flughafen-Taxi": "Wir organisieren Flughafentaxi (Beispiel: Ihres kommt hier hin, mit Kontakt, Preis und Dauer).",
+            "Apotheke": "Nächstgelegene Apotheke (Beispiel: Ihres kommt hier hin, mit Adresse, Öffnungszeiten und Notdienst-Telefon).",
+            "Glutenfreies Brot": "Glutenfreie Bäckerei in der Nähe (Beispiel: Ihres kommt hier hin, mit Adresse, Öffnungszeiten und Sortiment).",
+            "Fahrradrouten": "Wir haben Routenkarten (Beispiel: Ihre kommen hier hin, mit Profilen und GPX-Download).",
+            "Strand": "Nächster Strand (Beispiel: Ihrer kommt hier hin, mit Entfernung, Services und Verleih).",
+            "Abendessen": "Abendessen auf Bestellung (Beispiel: Ihres kommt hier hin, mit Karte, Preisen und Vorlaufzeit)."
+          },
+          "ca": {
+            "Esmorzar": "Servim esmorzar al matí (exemple: el teu anirà aquí, amb horari i què inclou).",
+            "Piscina": "La piscina té horari d'obertura (exemple: el teu anirà aquí, amb horari i normes).",
+            "WiFi": "Xarxa: Finca_Demo / Clau: exemple123",
+            "Sortida": "Hora de sortida estàndard (exemple: la teva anirà aquí, amb opció de late check-out).",
+            "Taxi aeroport": "Gestionem taxi a l'aeroport (exemple: el teu contacte anirà aquí, amb preu i temps estimat).",
+            "Farmàcia": "Farmàcia més propera (exemple: la teva anirà aquí, amb adreça, horari i telèfon de guàrdia).",
+            "Pa sense gluten": "Forn sense gluten proper (exemple: el teu anirà aquí, amb adreça, horari i què tenen).",
+            "Rutes bici": "Tenim mapes de rutes (exemple: els teus aniran aquí, amb perfils i descàrrega GPX).",
+            "Platja": "Platja més propera (exemple: la teva anirà aquí, amb distància, serveis i lloguer).",
+            "Sopar": "Ofereixem sopar sota comanda (exemple: la teva carta anirà aquí, amb preus i antel·lació)."
+          }
         }
       },
       "faq": [
@@ -307,6 +395,68 @@
           "es": "Precios de ejemplo, no son tarifas de ninguna finca real. La versión final usa tus precios reales.",
           "en": "Example prices, not rates of any real venue. Final version uses your real prices.",
           "de": "Beispielpreise, keine Preise einer echten Location. Finalversion nutzt Ihre echten Preise."
+        },
+        "textosUI": {
+          "es": {
+            "titulo": "Calculadora de prueba",
+            "fecha": "Fecha de la boda",
+            "invitados": "Invitados",
+            "temporada": "Temporada",
+            "servicios": "Servicios",
+            "ceremonia": "Ceremonia",
+            "menu": "Menú",
+            "alojamiento": "Alojamiento",
+            "barraHoras": "Horas de barra libre",
+            "habitaciones": "Habitaciones",
+            "extras": "Extras",
+            "desglose": "Desglose",
+            "factor": "Factor temporada",
+            "total": "Total",
+            "porInvitado": "Precio por invitado",
+            "imprimir": "Imprimir / Guardar PDF",
+            "enviarDemo": "Enviar a la finca (demo)",
+            "msgEnviado": "Demo: esto no envía nada. En la versión real, la finca recibiría el presupuesto por email."
+          },
+          "en": {
+            "titulo": "Test calculator",
+            "fecha": "Wedding date",
+            "invitados": "Guests",
+            "temporada": "Season",
+            "servicios": "Services",
+            "ceremonia": "Ceremony",
+            "menu": "Menu",
+            "alojamiento": "Lodging",
+            "barraHoras": "Open bar hours",
+            "habitaciones": "Rooms",
+            "extras": "Extras",
+            "desglose": "Breakdown",
+            "factor": "Season factor",
+            "total": "Total",
+            "porInvitado": "Price per guest",
+            "imprimir": "Print / Save PDF",
+            "enviarDemo": "Send to venue (demo)",
+            "msgEnviado": "Demo: this doesn't send anything. In the real version, the venue would receive the quote by email."
+          },
+          "de": {
+            "titulo": "Test-Rechner",
+            "fecha": "Hochzeitsdatum",
+            "invitados": "Gäste",
+            "temporada": "Saison",
+            "servicios": "Services",
+            "ceremonia": "Zeremonie",
+            "menu": "Menü",
+            "alojamiento": "Unterkunft",
+            "barraHoras": "Open-Bar-Stunden",
+            "habitaciones": "Zimmer",
+            "extras": "Extras",
+            "desglose": "Aufschlüsselung",
+            "factor": "Saisonfaktor",
+            "total": "Gesamt",
+            "porInvitado": "Preis pro Gast",
+            "imprimir": "Drucken / Als PDF speichern",
+            "enviarDemo": "An Location senden (Demo)",
+            "msgEnviado": "Demo: das sendet nichts. In der echten Version erhält die Location das Angebot per E-Mail."
+          }
         }
       },
       "faq": [
@@ -498,6 +648,50 @@
           "es": "Rutas generadas con datos abiertos (OpenStreetMap + SRTM). Verifica siempre el recorrido en terreno antes de salir. No nos hacemos responsables de cortes, tráfico o estado del firme.",
           "en": "Routes generated with open data (OpenStreetMap + SRTM). Always verify route on the ground before riding. Not responsible for closures, traffic or road surface.",
           "de": "Routen aus Offenen Daten (OpenStreetMap + SRTM). Prüfen Sie die Route immer vor Ort vor der Fahrt. Keine Haftung für Sperrungen, Verkehr oder Straßenbelag."
+        },
+        "textosUI": {
+          "es": {
+            "titulo": "Rutas de prueba",
+            "eligePerfil": "Elige perfil",
+            "perfilLlano": "Llano / costa",
+            "perfilSuave": "Suave / interior",
+            "perfilPuerto": "Puerto / montaña",
+            "perfilEpico": "Épico / gran fondo",
+            "km": "km",
+            "desnivel": "m+",
+            "tiempo": "Tiempo estimado",
+            "descargar": "Descargar .gpx",
+            "ejeKm": "Kilómetros",
+            "ejeAlt": "Altitud (m)"
+          },
+          "en": {
+            "titulo": "Test routes",
+            "eligePerfil": "Choose profile",
+            "perfilLlano": "Flat / coastal",
+            "perfilSuave": "Rolling / inland",
+            "perfilPuerto": "Mountain / climb",
+            "perfilEpico": "Epic / gran fondo",
+            "km": "km",
+            "desnivel": "m+",
+            "tiempo": "Estimated time",
+            "descargar": "Download .gpx",
+            "ejeKm": "Kilometres",
+            "ejeAlt": "Elevation (m)"
+          },
+          "de": {
+            "titulo": "Test-Routen",
+            "eligePerfil": "Profil wählen",
+            "perfilLlano": "Flach / Küste",
+            "perfilSuave": "Wellig / Inland",
+            "perfilPuerto": "Berg / Anstieg",
+            "perfilEpico": "Episch / Gran Fondo",
+            "km": "km",
+            "desnivel": "Hm+",
+            "tiempo": "Geschätzte Zeit",
+            "descargar": ".gpx herunterladen",
+            "ejeKm": "Kilometer",
+            "ejeAlt": "Höhe (m)"
+          }
         }
       },
       "faq": [
