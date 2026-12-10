@@ -1,8 +1,6 @@
-// productos/build.mjs
-// Generador estático para Engrana Productos — Node ≥18, sin dependencias externas
-
-import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, readdirSync, statSync } from 'fs';
-import { join, resolve, dirname, extname, basename } from 'path';
+// productos/build.mjs — Generador estático Engrana Productos — Node ≥18, sin dependencias
+import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, readdirSync } from 'fs';
+import { join, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -12,8 +10,6 @@ const DIST = join(ROOT, 'dist');
 const CONTENT = join(SRC, 'content');
 const ASSETS_SRC = join(SRC, 'assets');
 const ASSETS_DIST = join(DIST, 'assets');
-const FUNCTIONS_SRC = join(ROOT, 'netlify', 'functions');
-const FUNCTIONS_DIST = join(DIST, '.netlify', 'functions');
 
 // ─── CARGA DE CONTENIDO ──────────────────────────────────────────────
 const ajustes = JSON.parse(readFileSync(join(CONTENT, 'ajustes.json'), 'utf-8'));
@@ -39,16 +35,9 @@ function escAttr(str) {
   return esc(String(str)).replaceAll('\n', '&#10;').replaceAll('\r', '');
 }
 
-function slugify(str) {
-  return String(str).toLowerCase()
-    .normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-}
-
 function formatEUR(n) {
-  // n en céntimos o euros? Los precios vienen en euros enteros. Mostrar "450 €" y "544,50 €"
-  return new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(n);
+  // n en euros enteros -> "450 €"
+  return new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(n).replace('€', '').trim() + ' €';
 }
 
 function formatEURDec(n) {
@@ -68,23 +57,13 @@ function priceBlock(product, lang, tipo) {
   const setupConIVA = calcConIVA(setup, iva);
   const mensualConIVA = calcConIVA(mensual, iva);
   const ivaLabel = textos.producto.iva[lang];
+  const conIvaLabel = textos.producto.conIva[lang];
   const setupLabel = textos.producto.setup[lang];
   const mensualLabel = textos.producto.mensual[lang];
-  const ivaIncluido = textos.producto.iva[lang].includes('incluido') || textos.producto.iva[lang].includes('enthalten') || textos.producto.iva[lang].includes('included');
 
-  // Mostrar: "450 € + IVA" y debajo "544,50 € con IVA"
-  // En DE: "450 € zzgl. MwSt." / "544,50 € inkl. MwSt."
-  let html = `<div class="price-row"><span class="price-base">${formatEUR(setup)} € <span class="price-iva">${esc(ivaLabel)}</span></span>`;
-  if (!ivaIncluido) {
-    html += `<span class="price-total">${formatEURDec(setupConIVA)} € con IVA</span>`;
-  }
-  html += `</div>`;
+  let html = `<div class="price-row"><span class="price-label">${esc(setupLabel)}</span><span class="price-base">${formatEUR(setup)} <span class="price-iva">${esc(ivaLabel)}</span></span><span class="price-total">${formatEURDec(setupConIVA)} ${esc(conIvaLabel)}</span></div>`;
   if (mensual > 0) {
-    html += `<div class="price-row"><span class="price-base">${formatEUR(mensual)} € <span class="price-iva">${esc(ivaLabel)}</span></span>`;
-    if (!ivaIncluido) {
-      html += `<span class="price-total">${formatEURDec(mensualConIVA)} € con IVA</span>`;
-    }
-    html += `</div>`;
+    html += `<div class="price-row"><span class="price-label">${esc(mensualLabel)}</span><span class="price-base">${formatEUR(mensual)} <span class="price-iva">${esc(ivaLabel)}</span></span><span class="price-total">${formatEURDec(mensualConIVA)} ${esc(conIvaLabel)}</span></div>`;
   }
   return html;
 }
@@ -112,36 +91,30 @@ function getText(obj, lang, fallbackLang = 'es') {
 
 function markdownToHtml(md) {
   if (!md) return '';
-  // Convert **bold**, - lists, line breaks
   let html = esc(md);
   html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-  // Lists: lines starting with -
   html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
   html = html.replace(/(<li>.*<\/li>\n?)+/g, (m) => `<ul>${m}</ul>`);
-  // Double newline -> paragraph
   html = html.replace(/\n\n+/g, '</p><p>');
   html = html.replace(/\n/g, '<br>');
-  // Wrap in <p> if not already block
   if (!html.startsWith('<ul') && !html.startsWith('<p')) html = '<p>' + html + '</p>';
-  // Clean up
   html = html.replace(/<p><\/p>/g, '');
   html = html.replace(/<p><ul>/g, '<ul>');
   html = html.replace(/<\/ul><\/p>/g, '</ul>');
   return html;
 }
 
-function hreflangLinks(pathname, currentLang) {
-  // pathname ej: '/concierge/' (sin /es/)
+function hreflangLinks(slugMap, currentLang) {
+  // slugMap = {es: '/concierge/', en: '/concierge/', de: '/concierge/'}
   return LANG_CODES.map(l => {
-    const href = `/${l}${pathname}`;
+    const href = `/${l}${slugMap[l]}`;
     return `<link rel="alternate" hreflang="${l}" href="${esc(href)}">`;
-  }).join('\n    ') + `\n    <link rel="alternate" hreflang="x-default" href="${esc('/' + DEFAULT_LANG + pathname)}">`;
+  }).join('\n    ') + `\n    <link rel="alternate" hreflang="x-default" href="${esc('/' + DEFAULT_LANG + slugMap[DEFAULT_LANG])}">`;
 }
 
-function langSwitcher(currentLang, pathname) {
-  // pathname incluye /es/... -> cambiar solo el prefijo
+function langSwitcher(currentLang, slugMap) {
   return LANG_CODES.map(l => {
-    const href = pathname.replace(new RegExp(`^/${currentLang}/`), `/${l}/`);
+    const href = `/${l}${slugMap[l]}`;
     const active = l === currentLang ? ' aria-current="true"' : '';
     const flag = idiomas.banderas[l];
     const name = idiomas.nombres[l];
@@ -153,7 +126,7 @@ function canonicalUrl(lang, pathname) {
   return `https://productos.engrana-mallorca.com/${lang}${pathname}`;
 }
 
-function pageTitle(lang, titleKey, productName = '') {
+function pageTitle(lang, productName) {
   const base = seo.title;
   if (!productName) return base;
   return `${esc(productName)} — ${base}`;
@@ -165,7 +138,6 @@ function pageDescription(lang, desc) {
 
 // ─── COPIA DE ASSETS ─────────────────────────────────────────────────
 function copyAssets() {
-  // Copia todo src/assets a dist/assets
   function copyRecursive(src, dest) {
     mkdirSync(dest, { recursive: true });
     for (const entry of readdirSync(src, { withFileTypes: true })) {
@@ -182,22 +154,9 @@ function copyAssets() {
   console.log('✅ Assets copiados a dist/assets/');
 }
 
-// ─── COPIA DE FUNCIONES NETLIFY ──────────────────────────────────────
-function copyFunctions() {
-  if (!existsSync(FUNCTIONS_SRC)) return;
-  mkdirSync(FUNCTIONS_DIST, { recursive: true });
-  for (const file of readdirSync(FUNCTIONS_SRC)) {
-    if (file.endsWith('.mjs') || file.endsWith('.js')) {
-      cpSync(join(FUNCTIONS_SRC, file), join(FUNCTIONS_DIST, file));
-    }
-  }
-  console.log('✅ Funciones Netlify copiadas a dist/.netlify/functions/');
-}
-
 // ─── PLANTILLA BASE (HTML) ───────────────────────────────────────────
 function baseTemplate({ lang, title, description, canonical, hreflang, htmlLang, headExtra, bodyClass, header, main, footer, scripts, noindex }) {
   const robots = noindex ? 'noindex, nofollow' : 'index, follow';
-  const ogImage = seo.ogImage;
   return `<!DOCTYPE html>
 <html lang="${htmlLang}">
 <head>
@@ -208,16 +167,6 @@ function baseTemplate({ lang, title, description, canonical, hreflang, htmlLang,
   <meta name="robots" content="${robots}">
   <link rel="canonical" href="${esc(canonical)}">
   ${hreflang}
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="${esc(title)}">
-  <meta property="og:description" content="${esc(description)}">
-  <meta property="og:url" content="${esc(canonical)}">
-  <meta property="og:image" content="${esc('https://productos.engrana-mallorca.com' + ogImage)}">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${esc(title)}">
-  <meta name="twitter:description" content="${esc(description)}">
-  <meta name="twitter:image" content="${esc('https://productos.engrana-mallorca.com' + ogImage)}">
-  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/manrope-latin-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/newsreader-latin-wght-italic.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css">
@@ -234,20 +183,18 @@ function baseTemplate({ lang, title, description, canonical, hreflang, htmlLang,
 }
 
 // ─── HEADER / FOOTER ─────────────────────────────────────────────────
-function renderHeader(lang, currentPath) {
+function renderHeader(lang, slugMap) {
   const logoAlt = esc(empresa.nombre);
-  const logoSrc = `/assets/img/logo-engrana-claro-240.webp`;
-  const logoSrcset = `/assets/img/logo-engrana-claro-240.webp 240w, /assets/img/logo-engrana-claro-480.webp 480w`;
-  const switcher = langSwitcher(lang, currentPath);
+  const switcher = langSwitcher(lang, slugMap);
   return `<header class="site-header">
   <div class="container header-inner">
-    <a href="/${lang}/" class="logo" aria-label="${esc(empresa.nombre)} - Inicio">
+    <a href="/${lang}/" class="logo" aria-label="${esc(textos.comunes.navInicio[lang])}">
       <picture>
-        <source type="image/webp" srcset="${logoSrcset}">
+        <source type="image/webp" srcset="/assets/img/logo-engrana-claro-240.webp 240w, /assets/img/logo-engrana-claro-480.webp 480w">
         <img src="/assets/img/logo-engrana-claro-240.png" width="120" height="40" alt="${logoAlt}" loading="eager">
       </picture>
     </a>
-    <nav class="nav" aria-label="Navegación principal">
+    <nav class="nav" aria-label="${esc(textos.comunes.navPrincipal[lang])}">
       <a href="/${lang}/#productos">${esc(textos.portada.ctaPrincipal[lang])}</a>
       <a href="/${lang}/proximamente/">${esc(textos.proximamente.titulo[lang])}</a>
       <a href="/${lang}/legal/aviso-legal/">${esc(textos.legal.avisoLegal.titulo[lang])}</a>
@@ -268,7 +215,7 @@ function renderFooter(lang) {
       <p class="claim">${esc(empresa.claim)}</p>
       <p><a href="mailto:${email}">${email}</a></p>
     </div>
-    <nav aria-label="Enlaces legales">
+    <nav aria-label="${esc(textos.comunes.navLegal[lang])}">
       <a href="/${lang}/legal/aviso-legal/">${esc(textos.legal.avisoLegal.titulo[lang])}</a>
       <a href="/${lang}/legal/privacidad/">${esc(textos.legal.privacidad.titulo[lang])}</a>
       <a href="/${lang}/legal/cookies/">${esc(textos.legal.cookies.titulo[lang])}</a>
@@ -279,41 +226,23 @@ function renderFooter(lang) {
 </footer>`;
 }
 
-// ─── FORMULARIO NETLIFY FORMS (con honeypot y ref oculto) ────────────
-function netlifyForm(lang, formName, action, hiddenFields = {}, submitLabel) {
+// ─── FORMULARIO NETLIFY FORMS ────────────────────────────────────────
+function netlifyForm(lang, formName, action, hiddenFields = {}, submitLabel, extraFieldsHtml = '') {
   const honeypot = `<input type="checkbox" name="bot-field" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">`;
   const hidden = Object.entries(hiddenFields).map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${escAttr(v)}">`).join('\n');
-  const fields = `
-    <div class="form-row">
-      <label for="${formName}-nombre">${esc(textos.herramientaEnlaces.modalCampos.nombre[lang])} *</label>
-      <input type="text" id="${formName}-nombre" name="nombre" required>
-    </div>
-    <div class="form-row">
-      <label for="${formName}-email">${esc(textos.herramientaEnlaces.modalCampos.email[lang])} *</label>
-      <input type="email" id="${formName}-email" name="email" required>
-    </div>
-    <div class="form-row">
-      <label for="${formName}-negocio">${esc(textos.herramientaEnlaces.modalCampos.negocio[lang])}</label>
-      <input type="text" id="${formName}-negocio" name="negocio">
-    </div>
-    <div class="form-row">
-      <label for="${formName}-mensaje">${esc(textos.herramientaEnlaces.modalCampos.producto[lang])}</label>
-      <textarea id="${formName}-mensaje" name="mensaje" rows="4"></textarea>
-    </div>
-  `.trim();
-  return `<form name="${formName}" method="POST" data-netlify="true" action="${esc(action)}" class="netlify-form" novalidate>
+  return `<form name="${formName}" method="POST" data-netlify="true" action="${esc(action)}" class="netlify-form">
   ${honeypot}
   ${hidden}
-  ${fields}
+  ${extraFieldsHtml}
   <button type="submit" class="btn btn--primary">${esc(submitLabel)}</button>
   <p class="form-status" aria-live="polite"></p>
 </form>`;
 }
 
-// ─── GENERADOR DE ENLACES PERSONALIZADOS (herramienta) ──────────────
-function renderHerramientaEnlaces(lang) {
+// ─── HERRAMIENTA DE ENLACES (contenido) ──────────────────────────────
+function renderHerramientaEnlacesContent(lang) {
   const t = textos.herramientaEnlaces;
-  const productosOpts = productos.map(p => `<option value="${p.id}">${esc(getText(p.sector, lang) + ' — ' + getText(p.problema, lang).slice(0, 50))}</option>`).join('');
+  const productosOpts = productos.map(p => `<option value="${p.id}">${esc(getText(p.nombre, lang))}</option>`).join('');
   return `
   <section class="tool-section">
     <h1>${esc(t.titulo[lang])}</h1>
@@ -323,12 +252,12 @@ function renderHerramientaEnlaces(lang) {
     <form id="link-gen" class="tool-form">
       <div class="form-row">
         <label for="tool-nombre">${esc(t.campos.nombre[lang])} *</label>
-        <input type="text" id="tool-nombre" name="nombre" required placeholder="Finca Son Oliver">
+        <input type="text" id="tool-nombre" name="nombre" required placeholder="${esc(textos.comunes.demoPlaceholder[lang])}">
       </div>
       <div class="form-row">
         <label for="tool-producto">${esc(t.campos.producto[lang])} *</label>
         <select id="tool-producto" name="producto" required>
-          <option value="">— Selecciona —</option>
+          <option value="">${esc(textos.comunes.selectPlaceholder[lang])}</option>
           ${productosOpts}
         </select>
       </div>
@@ -361,38 +290,36 @@ function renderHerramientaEnlaces(lang) {
   </section>`;
 }
 
-export { /* todas las funciones y constantes para las siguientes partes */ };
 // ─── RENDER: PORTADA (LANDING) ───────────────────────────────────────
 function renderLanding(lang) {
   const t = textos.portada;
+  const slugMap = {};
+  productos.forEach(p => { slugMap[p.slug[lang]] = `/${p.slug[lang]}/`; });
+  // para hreflang de la portada usamos '/'
+  const hreflangMap = { es: '/', en: '/', de: '/' };
   const pathname = '/';
   const canonical = canonicalUrl(lang, pathname);
-  const hreflang = hreflangLinks(pathname, lang);
-  const header = renderHeader(lang, `/${lang}/`);
+  const hreflang = hreflangLinks(hreflangMap, lang);
+  const header = renderHeader(lang, hreflangMap);
   const footer = renderFooter(lang);
 
-  // Tarjetas de productos
   const cards = productos.map(p => {
     const slug = p.slug[lang];
-    const url = `/${lang}/${slug}/`;
-    const spots = pilotSpots[p.id] ?? 0;
-    const badge = spots > 0
-      ? `<span class="badge badge--pilot">${esc(textos.producto.plazasQuedan[lang].replace('{n}', spots))}</span>`
-      : `<span class="badge badge--soldout">${esc(textos.producto.plazasAgotadas[lang])}</span>`;
-    const precioPiloto = p.precioPiloto;
-    const precioNormal = p.precioNormal;
-    const showPilot = precioPiloto && spots > 0;
-
+    const url = `/${lang}${slug}/`;
+    const badge = pilotBadge(p, lang);
     let priceHtml = '';
+    const spots = pilotSpots[p.id] ?? 0;
+    const showPilot = p.precioPiloto && spots > 0;
     if (showPilot) {
-      priceHtml += `<div class="price-tag price-tag--pilot">${esc(textos.producto.precioPilotoEtiqueta[lang])} ${priceBlock(p, lang, 'piloto')}</div>`;
+      priceHtml += `<div class="price-tag price-tag--pilot"><span class="price-label">${esc(textos.producto.precioPilotoEtiqueta[lang])}</span> ${priceBlock(p, lang, 'piloto')}</div>`;
     }
-    priceHtml += `<div class="price-tag price-tag--normal">${esc(textos.producto.precioNormalEtiqueta[lang])} ${priceBlock(p, lang, 'normal')}</div>`;
+    priceHtml += `<div class="price-tag price-tag--normal"><span class="price-label">${esc(textos.producto.precioNormalEtiqueta[lang])}</span> ${priceBlock(p, lang, 'normal')}</div>`;
 
     return `<article class="card" data-sector="${p.sector.es}">
       <div class="card-icon">${p.icono}</div>
       <h3>${esc(getText(p.sector, lang))}</h3>
-      <h2>${esc(getText(p.problema, lang).split('.')[0])}</h2>
+      <h2>${esc(getText(p.nombre, lang))}</h2>
+      <p class="card-problema">${esc(getText(p.problema, lang).split('.')[0])}</p>
       ${badge}
       <div class="card-prices">${priceHtml}</div>
       <a href="${esc(url)}" class="btn btn--outline">${esc(textos.producto.demoTitulo[lang])}</a>
@@ -433,19 +360,19 @@ function renderProduct(product, lang) {
   const t = textos.producto;
   const slug = product.slug[lang];
   const pathname = `/${slug}/`;
+  // Mapa de slugs por idioma para hreflang
+  const slugMap = {};
+  productos.forEach(p => { slugMap[p.slug.es] = `/${p.slug.es}/`; slugMap[p.slug.en] = `/${p.slug.en}/`; slugMap[p.slug.de] = `/${p.slug.de}/`; });
+  const hreflang = hreflangLinks({ es: `/${product.slug.es}/`, en: `/${product.slug.en}/`, de: `/${product.slug.de}/` }, lang);
   const canonical = canonicalUrl(lang, pathname);
-  const hreflang = hreflangLinks(pathname, lang);
-  const header = renderHeader(lang, `/${lang}${pathname}`);
+  const header = renderHeader(lang, { es: `/${product.slug.es}/`, en: `/${product.slug.en}/`, de: `/${product.slug.de}/` });
   const footer = renderFooter(lang);
 
   const spots = pilotSpots[product.id] ?? 0;
-  const badge = spots > 0
-    ? `<span class="badge badge--pilot">${esc(textos.producto.plazasQuedan[lang].replace('{n}', spots))}</span>`
-    : `<span class="badge badge--soldout">${esc(textos.producto.plazasAgotadas[lang])}</span>`;
-
-  // Precios
-  let priceHtml = '';
+  const badge = pilotBadge(product, lang);
   const showPilot = product.precioPiloto && spots > 0;
+
+  let priceHtml = '';
   if (showPilot) {
     priceHtml += `<div class="price-tag price-tag--pilot"><span class="price-label">${esc(t.precioPilotoEtiqueta[lang])}</span> ${priceBlock(product, lang, 'piloto')}</div>`;
   }
@@ -455,7 +382,7 @@ function renderProduct(product, lang) {
   const videoFileFound = videoFile(product.id, lang);
   let videoHtml = '';
   if (videoFileFound) {
-    const poster = `/assets/img/${product.id}-poster.webp`; // opcional, si existe
+    const poster = `/assets/img/${product.id}-poster.webp`;
     videoHtml = `<div class="product-video">
       <video controls preload="metadata" playsinline poster="${esc(poster)}" aria-label="${esc(t.videoAlt[lang])}">
         <source src="/assets/video/${videoFileFound}" type="video/mp4">
@@ -464,15 +391,20 @@ function renderProduct(product, lang) {
   }
 
   // Botones CTA
-  const stripeLink = stripePaymentLinks[product.id]?.piloto || stripePaymentLinks[product.id]?.normal || '';
-  const contratarUrl = stripeLink || `/${lang}/gracias/?form=alta&product=${product.id}&ref=`;
-  const contratarIsForm = !stripeLink;
+  const pilotLink = stripePaymentLinks[product.id]?.piloto || '';
+  const normalLink = stripePaymentLinks[product.id]?.normal || '';
+  let contratarUrl = '';
+  if (showPilot && pilotLink) contratarUrl = pilotLink;
+  else if (normalLink) contratarUrl = normalLink;
+  else contratarUrl = `/${lang}/alta/?producto=${product.id}`;
+  const contratarIsForm = !contratarUrl.startsWith('http');
 
-  const llamadaUrl = calComUrl || `/${lang}/gracias/?form=llamada&product=${product.id}&ref=`;
+  const llamadaUrl = calComUrl || `/${lang}/llamada/?producto=${product.id}`;
   const llamadaIsForm = !calComUrl;
 
   const whatsappNum = empresa.whatsapp;
-  const whatsappUrl = whatsappNum ? `https://wa.me/${whatsappNum}?text=${encodeURIComponent(`Hola, vi la demo de ${product.id} para ${getText(product.demo.fincaDemo, lang)} y quiero más info.`)}` : '';
+  const whatsappText = textos.comunes.whatsappText[lang].replace('{producto}', getText(product.nombre, lang));
+  const whatsappUrl = whatsappNum ? `https://wa.me/${whatsappNum}?text=${encodeURIComponent(whatsappText)}` : '';
 
   const ctaButtons = `<div class="cta-group">
     <a href="${esc(contratarUrl)}" class="btn btn--primary ${contratarIsForm ? 'btn--form' : ''}" data-product="${product.id}">${esc(t.botonContratar[lang])}</a>
@@ -480,7 +412,7 @@ function renderProduct(product, lang) {
     ${whatsappUrl ? `<a href="${esc(whatsappUrl)}" class="btn btn--whatsapp" target="_blank" rel="noopener">${esc(t.botonWhatsApp[lang])}</a>` : ''}
   </div>`;
 
-  // Demo slot (se rellena con JS en main.js según product.id)
+  // Demo slot
   const demoHtml = `<section class="demo-section" id="demo-${product.id}" aria-label="${esc(t.demoTitulo[lang])}">
     <h2>${esc(t.demoTitulo[lang])}</h2>
     <p class="demo-aviso">${esc(t.demoAviso[lang])}</p>
@@ -504,7 +436,8 @@ function renderProduct(product, lang) {
   const main = `<article class="product-page">
     <header class="product-header">
       <span class="product-sector">${esc(getText(product.sector, lang))}</span>
-      <h1>${esc(getText(product.problema, lang).split('.')[0])}</h1>
+      <h1>${esc(getText(product.nombre, lang))}</h1>
+      <p class="product-problema">${esc(getText(product.problema, lang))}</p>
       ${badge}
     </header>
 
@@ -536,28 +469,15 @@ function renderProduct(product, lang) {
           ${faqHtml}
         </section>
 
-        <p class="engrana-link">${esc(t.enlaceEngrana[lang])} <a href="${esc(empresa.web)}" target="_blank" rel="noopener">${esc(empresa.web)}</a></p>
+        <p class="engrana-link"><a href="${esc(empresa.web)}" target="_blank" rel="noopener">${esc(textos.producto.enlaceEngrana[lang])}</a></p>
       </div>
-
-      <aside class="product-sidebar">
-        <div class="sidebar-card">
-          <h3>${esc(t.incluyeTitulo[lang])}</h3>
-          ${incluyeHtml}
-        </div>
-        <div class="sidebar-card">
-          <h3>${esc(t.precioTitulo[lang])}</h3>
-          <div class="prices-wrap">${priceHtml}</div>
-          <p class="price-note">${esc(t.iva[lang])}</p>
-          ${ctaButtons}
-        </div>
-      </aside>
     </div>
   </article>`;
 
   const scripts = `<script>document.documentElement.lang = "${lang}"; window.PRODUCT_ID = "${product.id}"; window.PRODUCT_LANG = "${lang}"; window.DEMO_CONFIG = ${JSON.stringify(product.demo)};</script>`;
 
   return baseTemplate({
-    lang, title: pageTitle(lang, '', getText(product.sector, lang) + ' — ' + getText(product.problema, lang).slice(0,60)),
+    lang, title: pageTitle(lang, getText(product.nombre, lang)),
     description: pageDescription(lang, getText(product.problema, lang)), canonical, hreflang,
     htmlLang: lang, bodyClass: 'page-product', header, main, footer, scripts, noindex: false
   });
@@ -568,8 +488,8 @@ function renderProximamente(lang) {
   const t = textos.proximamente;
   const pathname = '/proximamente/';
   const canonical = canonicalUrl(lang, pathname);
-  const hreflang = hreflangLinks(pathname, lang);
-  const header = renderHeader(lang, `/${lang}${pathname}`);
+  const hreflang = hreflangLinks({ es: '/proximamente/', en: '/proximamente/', de: '/proximamente/' }, lang);
+  const header = renderHeader(lang, { es: '/proximamente/', en: '/proximamente/', de: '/proximamente/' });
   const footer = renderFooter(lang);
 
   const cards = proximamente.map(p => `
@@ -581,16 +501,45 @@ function renderProximamente(lang) {
     </article>
   `).join('\n');
 
-  // Modal waitlist (Netlify Form)
-  const waitlistForm = netlifyForm(lang, 'waitlist', `/${lang}/proximamente/`, { 'form-name': 'waitlist', product: '' }, t.modalEnviar[lang]);
+  // Modal waitlist con formulario Netlify dentro
+  const waitlistForm = netlifyForm(lang, 'waitlist', `/${lang}/proximamente/`, { 'form-name': 'waitlist' }, t.modalEnviar[lang], `
+    <input type="hidden" name="producto_interes" id="modal-producto">
+    <div class="form-row">
+      <label for="wl-nombre">${esc(t.modalCampos.nombre[lang])} *</label>
+      <input type="text" id="wl-nombre" name="nombre" required>
+    </div>
+    <div class="form-row">
+      <label for="wl-email">${esc(t.modalCampos.email[lang])} *</label>
+      <input type="email" id="wl-email" name="email" required>
+    </div>
+    <div class="form-row">
+      <label for="wl-negocio">${esc(t.modalCampos.negocio[lang])}</label>
+      <input type="text" id="wl-negocio" name="negocio">
+    </div>
+  `);
 
   const modalHtml = `<dialog id="waitlist-modal" class="modal">
-    <form method="dialog" class="modal-content">
+    <form method="POST" data-netlify="true" action="${esc('/' + lang + '/proximamente/')}" class="modal-content netlify-form">
       <h3>${esc(t.modalTitulo[lang])}</h3>
+      <input type="checkbox" name="bot-field" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="form-name" value="waitlist">
       <input type="hidden" name="producto_interes" id="modal-producto">
-      ${waitlistForm.replace('<form ', '<form ').replace('action="', `action="/${lang}/proximamente/"`)}
-      <button type="button" class="btn btn--ghost modal-close" value="cancel">${esc(textos.comunes.cerrar[lang])}</button>
+      <div class="form-row">
+        <label for="wl-nombre">${esc(t.modalCampos.nombre[lang])} *</label>
+        <input type="text" id="wl-nombre" name="nombre" required>
+      </div>
+      <div class="form-row">
+        <label for="wl-email">${esc(t.modalCampos.email[lang])} *</label>
+        <input type="email" id="wl-email" name="email" required>
+      </div>
+      <div class="form-row">
+        <label for="wl-negocio">${esc(t.modalCampos.negocio[lang])}</label>
+        <input type="text" id="wl-negocio" name="negocio">
+      </div>
+      <button type="submit" class="btn btn--primary">${esc(t.modalEnviar[lang])}</button>
+      <p class="form-status" aria-live="polite"></p>
     </form>
+    <button type="button" class="btn btn--ghost modal-close" aria-label="${esc(textos.comunes.cerrar[lang])}">${esc(textos.comunes.cerrar[lang])}</button>
   </dialog>`;
 
   const main = `<section class="coming-section">
@@ -611,72 +560,156 @@ function renderProximamente(lang) {
   });
 }
 
-// ─── RENDER: GRACIAS / ALTA / LLAMADA ────────────────────────────────
-function renderGracias(lang, query = {}) {
-  const t = textos.gracias;
-  const pathname = '/gracias/';
+// ─── RENDER: ALTA (formulario de alta) ───────────────────────────────
+function renderAlta(lang) {
+  const t = textos.alta;
+  const pathname = '/alta/';
   const canonical = canonicalUrl(lang, pathname);
-  const hreflang = hreflangLinks(pathname, lang);
-  const header = renderHeader(lang, `/${lang}${pathname}`);
+  const hreflang = hreflangLinks({ es: '/alta/', en: '/alta/', de: '/alta/' }, lang);
+  const header = renderHeader(lang, { es: '/alta/', en: '/alta/', de: '/alta/' });
   const footer = renderFooter(lang);
 
-  const formType = query.form || '';
-  const productId = query.product || '';
-  const ref = query.ref || '';
+  const productosOpts = productos.map(p => `<option value="${p.id}">${esc(getText(p.nombre, lang))}</option>`).join('');
 
-  let mainContent = '';
-  if (formType === 'alta') {
-    // Formulario de alta (datos del negocio)
-    const altaForm = netlifyForm(lang, 'alta', `/${lang}/gracias/`, { 'form-name': 'alta', product: productId, ref }, 'Enviar y empezar');
-    mainContent = `<section class="gracias-section">
-      <div class="container">
-        <h1>${esc(t.titulo[lang])}</h1>
-        <p class="lead">${esc('Perfecto. Rellena esto y te envío el contrato y el enlace de pago (si no pagaste ya).')}</p>
-        ${altaForm}
-      </div>
-    </section>`;
-  } else if (formType === 'llamada') {
-    const llamadaForm = netlifyForm(lang, 'llamada', `/${lang}/gracias/`, { 'form-name': 'llamada', product: productId, ref }, 'Reservar mi llamada');
-    mainContent = `<section class="gracias-section">
-      <div class="container">
-        <h1>${esc(t.titulo[lang])}</h1>
-        <p class="lead">${esc('Elige franja y te confirmo por email.')}</p>
-        ${llamadaForm}
-      </div>
-    </section>`;
-  } else {
-    // Gracias genérica post-pago o post-contacto
-    const email = esc(empresa.email);
-    const contacto = t.contacto[lang].replace('{email}', `<a href="mailto:${email}">${email}</a>`);
-    const pasosHtml = t.pasos.map(p => `<li>${esc(getText(p, lang))}</li>`).join('');
-    mainContent = `<section class="gracias-section">
-      <div class="container">
-        <h1>${esc(t.titulo[lang])}</h1>
-        <p class="lead">${esc(t.subtitulo[lang])}</p>
-        <h2>${esc(t.quePasaAhora[lang])}</h2>
-        <ol class="steps">${pasosHtml}</ol>
-        <p class="contacto">${contacto}</p>
-      </div>
-    </section>`;
-  }
+  const extraFields = `
+    <div class="form-row">
+      <label for="alta-producto">${esc(t.campos.producto[lang])} *</label>
+      <select id="alta-producto" name="producto" required>
+        <option value="">${esc(textos.comunes.selectPlaceholder[lang])}</option>
+        ${productosOpts}
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="alta-nombre">${esc(t.campos.nombre[lang])} *</label>
+      <input type="text" id="alta-nombre" name="nombre" required>
+    </div>
+    <div class="form-row">
+      <label for="alta-email">${esc(t.campos.email[lang])} *</label>
+      <input type="email" id="alta-email" name="email" required>
+    </div>
+    <div class="form-row">
+      <label for="alta-web">${esc(t.campos.web[lang])}</label>
+      <input type="url" id="alta-web" name="web">
+    </div>
+    <div class="form-row">
+      <label for="alta-notas">${esc(t.campos.notas[lang])}</label>
+      <textarea id="alta-notas" name="notas" rows="4"></textarea>
+    </div>
+  `;
+
+  const altaForm = netlifyForm(lang, 'alta', `/${lang}/gracias/`, { 'form-name': 'alta' }, t.enviar[lang], extraFields);
+
+  const main = `<section class="form-page">
+    <div class="container">
+      <h1>${esc(t.titulo[lang])}</h1>
+      <p class="lead">${esc(t.subtitulo[lang])}</p>
+      ${altaForm}
+    </div>
+  </section>`;
 
   const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
 
   return baseTemplate({
     lang, title: `${esc(t.titulo[lang])} — ${seo.title}`, description: '', canonical, hreflang,
-    htmlLang: lang, bodyClass: 'page-gracias', header, main: mainContent, footer, scripts, noindex: true
+    htmlLang: lang, bodyClass: 'page-form page-alta', header, main, footer, scripts, noindex: true
   });
 }
 
-// ─── RENDER: LEGALES (Aviso, Privacidad, Cookies, Condiciones) ───────
+// ─── RENDER: LLAMADA (formulario de reserva de llamada) ──────────────
+function renderLlamada(lang) {
+  const t = textos.llamada;
+  const pathname = '/llamada/';
+  const canonical = canonicalUrl(lang, pathname);
+  const hreflang = hreflangLinks({ es: '/llamada/', en: '/llamada/', de: '/llamada/' }, lang);
+  const header = renderHeader(lang, { es: '/llamada/', en: '/llamada/', de: '/llamada/' });
+  const footer = renderFooter(lang);
+
+  const productosOpts = productos.map(p => `<option value="${p.id}">${esc(getText(p.nombre, lang))}</option>`).join('');
+
+  const extraFields = `
+    <div class="form-row">
+      <label for="llamada-producto">${esc(t.campos.producto[lang])} *</label>
+      <select id="llamada-producto" name="producto" required>
+        <option value="">${esc(textos.comunes.selectPlaceholder[lang])}</option>
+        ${productosOpts}
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="llamada-nombre">${esc(t.campos.nombre[lang])} *</label>
+      <input type="text" id="llamada-nombre" name="nombre" required>
+    </div>
+    <div class="form-row">
+      <label for="llamada-email">${esc(t.campos.email[lang])} *</label>
+      <input type="email" id="llamada-email" name="email" required>
+    </div>
+    <div class="form-row">
+      <label for="llamada-telefono">${esc(t.campos.telefono[lang])}</label>
+      <input type="tel" id="llamada-telefono" name="telefono">
+    </div>
+    <div class="form-row">
+      <label for="llamada-horario">${esc(t.campos.horario[lang])}</label>
+      <input type="text" id="llamada-horario" name="horario" placeholder="ej. mañanas, tardes">
+    </div>
+  `;
+
+  const llamadaForm = netlifyForm(lang, 'llamada', `/${lang}/gracias/`, { 'form-name': 'llamada' }, t.enviar[lang], extraFields);
+
+  const main = `<section class="form-page">
+    <div class="container">
+      <h1>${esc(t.titulo[lang])}</h1>
+      <p class="lead">${esc(t.subtitulo[lang])}</p>
+      ${llamadaForm}
+    </div>
+  </section>`;
+
+  const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
+
+  return baseTemplate({
+    lang, title: `${esc(t.titulo[lang])} — ${seo.title}`, description: '', canonical, hreflang,
+    htmlLang: lang, bodyClass: 'page-form page-llamada', header, main, footer, scripts, noindex: true
+  });
+}
+
+// ─── RENDER: GRACIAS ─────────────────────────────────────────────────
+function renderGracias(lang) {
+  const t = textos.gracias;
+  const pathname = '/gracias/';
+  const canonical = canonicalUrl(lang, pathname);
+  const hreflang = hreflangLinks({ es: '/gracias/', en: '/gracias/', de: '/gracias/' }, lang);
+  const header = renderHeader(lang, { es: '/gracias/', en: '/gracias/', de: '/gracias/' });
+  const footer = renderFooter(lang);
+
+  const email = esc(empresa.email);
+  const contacto = t.contacto[lang].replace('{email}', `<a href="mailto:${email}">${email}</a>`);
+  const pasosHtml = t.pasos.map(p => `<li>${esc(getText(p, lang))}</li>`).join('');
+
+  const main = `<section class="gracias-section">
+    <div class="container">
+      <h1>${esc(t.titulo[lang])}</h1>
+      <p class="lead">${esc(t.subtitulo[lang])}</p>
+      <h2>${esc(t.quePasaAhora[lang])}</h2>
+      <ol class="steps">${pasosHtml}</ol>
+      <p class="contacto">${contacto}</p>
+    </div>
+  </section>`;
+
+  const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
+
+  return baseTemplate({
+    lang, title: `${esc(t.titulo[lang])} — ${seo.title}`, description: '', canonical, hreflang,
+    htmlLang: lang, bodyClass: 'page-gracias', header, main, footer, scripts, noindex: true
+  });
+}
+
+// ─── RENDER: LEGALES ─────────────────────────────────────────────────
 function renderLegal(lang, type) {
   const legal = textos.legal[type];
   const slugMap = { avisoLegal: 'aviso-legal', privacidad: 'privacidad', cookies: 'cookies', condiciones: 'condiciones' };
   const slug = slugMap[type];
   const pathname = `/legal/${slug}/`;
   const canonical = canonicalUrl(lang, pathname);
-  const hreflang = hreflangLinks(pathname, lang);
-  const header = renderHeader(lang, `/${lang}${pathname}`);
+  const hreflang = hreflangLinks({ es: `/legal/${slug}/`, en: `/legal/${slug}/`, de: `/legal/${slug}/` }, lang);
+  const header = renderHeader(lang, { es: `/legal/${slug}/`, en: `/legal/${slug}/`, de: `/legal/${slug}/` });
   const footer = renderFooter(lang);
 
   const main = `<section class="legal-section">
@@ -699,8 +732,8 @@ function render404(lang) {
   const t = textos.error404;
   const pathname = '/404.html';
   const canonical = canonicalUrl(lang, pathname);
-  const hreflang = hreflangLinks(pathname, lang);
-  const header = renderHeader(lang, `/${lang}/`);
+  const hreflang = hreflangLinks({ es: '/404.html', en: '/404.html', de: '/404.html' }, lang);
+  const header = renderHeader(lang, { es: '/', en: '/', de: '/' });
   const footer = renderFooter(lang);
 
   const main = `<section class="error-section">
@@ -719,6 +752,21 @@ function render404(lang) {
   });
 }
 
+// ─── RENDER: HERRAMIENTA DE ENLACES (página interna, solo ES) ────────
+function renderHerramienta(lang) {
+  const pathname = '/herramientas/enlaces/';
+  const canonical = canonicalUrl(lang, pathname);
+  const hreflang = hreflangLinks({ es: '/herramientas/enlaces/', en: '/herramientas/enlaces/', de: '/herramientas/enlaces/' }, lang);
+  const header = renderHeader(lang, { es: '/herramientas/enlaces/', en: '/herramientas/enlaces/', de: '/herramientas/enlaces/' });
+  const footer = renderFooter(lang);
+  const main = `<div class="tool-page">${renderHerramientaEnlacesContent(lang)}</div>`;
+  const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
+  return baseTemplate({
+    lang, title: `${esc(textos.herramientaEnlaces.titulo[lang])} — ${seo.title}`, description: '', canonical, hreflang,
+    htmlLang: lang, bodyClass: 'page-tool', header, main, footer, scripts, noindex: true
+  });
+}
+
 // ─── ESCRITURA DE ARCHIVOS ───────────────────────────────────────────
 function writePage(lang, pathname, html) {
   const dir = join(DIST, lang, pathname.replace(/^\//, ''));
@@ -732,35 +780,55 @@ function write404(lang, html) {
   writeFileSync(join(dir, '404.html'), html);
 }
 
+// 404 global para Netlify (en raíz de dist)
+function writeGlobal404(html) {
+  writeFileSync(join(DIST, '404.html'), html);
+}
+
+// index.html en raíz para redirección por idioma
+function writeRootIndex() {
+  const html = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(seo.title)}</title>
+  <meta name="description" content="${esc(seo.description)}">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" hreflang="es" href="https://productos.engrana-mallorca.com/es/">
+  <link rel="alternate" hreflang="en" href="https://productos.engrana-mallorca.com/en/">
+  <link rel="alternate" hreflang="de" href="https://productos.engrana-mallorca.com/de/">
+  <link rel="alternate" hreflang="x-default" href="https://productos.engrana-mallorca.com/es/">
+  <script>
+    (function() {
+      var lang = (navigator.language || navigator.userLanguage || 'es').toLowerCase().slice(0,2);
+      if (lang === 'ca') lang = 'es'; // mallorquín -> español
+      var target = (lang === 'en' || lang === 'de') ? lang : 'es';
+      window.location.replace('/' + target + '/');
+    })();
+  </script>
+</head>
+<body>
+  <p style="font-family:system-ui;padding:2rem;text-align:center;">
+    Redirigiendo… / Redirecting… / Weiterleitung…<br>
+    <a href="/es/">Español</a> | <a href="/en/">English</a> | <a href="/de/">Deutsch</a>
+  </p>
+</body></html>`;
+  writeFileSync(join(DIST, 'index.html'), html);
+}
+
 function writeHerramienta(lang, html) {
   const dir = join(DIST, 'herramientas', 'enlaces');
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), html);
 }
 
-export { renderLanding, renderProduct, renderProximamente, renderGracias, renderLegal, render404, writePage, write404, writeHerramienta };
-// ─── RENDER: HERRAMIENTA DE ENLACES (página interna) ─────────────────
-function renderHerramienta(lang) {
-  const pathname = '/herramientas/enlaces/';
-  const canonical = canonicalUrl(lang, pathname);
-  const hreflang = hreflangLinks(pathname, lang);
-  const header = renderHeader(lang, `/${lang}${pathname}`);
-  const footer = renderFooter(lang);
-  const main = `<div class="tool-page">${renderHerramientaEnlaces(lang)}</div>`;
-  const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
-  return baseTemplate({
-    lang, title: `${esc(textos.herramientaEnlaces.titulo[lang])} — ${seo.title}`, description: '', canonical, hreflang,
-    htmlLang: lang, bodyClass: 'page-tool', header, main, footer, scripts, noindex: true
-  });
-}
-
 // ─── GENERAR TODAS LAS PÁGINAS ───────────────────────────────────────
 function generateAll() {
   console.log('🚀 Generando sitio Engrana Productos...');
 
-  // 1. Copia assets y funciones
+  // 1. Copia assets
   copyAssets();
-  copyFunctions();
 
   // 2. Por cada idioma
   for (const lang of LANG_CODES) {
@@ -780,9 +848,14 @@ function generateAll() {
     writePage(lang, '/proximamente/', renderProximamente(lang));
     console.log(`  ✅ Próximamente`);
 
-    // Gracias (genérica, alta, llamada) — la genérica sirve de fallback
-    writePage(lang, '/gracias/', renderGracias(lang, {}));
-    // Las variantes con query las resuelve Netlify por redirect o JS; generamos base.
+    // Alta y Llamada (páginas fijas)
+    writePage(lang, '/alta/', renderAlta(lang));
+    writePage(lang, '/llamada/', renderLlamada(lang));
+    console.log(`  ✅ Alta / Llamada`);
+
+    // Gracias
+    writePage(lang, '/gracias/', renderGracias(lang));
+    console.log(`  ✅ Gracias`);
 
     // Legales (4)
     writePage(lang, '/legal/aviso-legal/', renderLegal(lang, 'avisoLegal'));
@@ -791,35 +864,23 @@ function generateAll() {
     writePage(lang, '/legal/condiciones/', renderLegal(lang, 'condiciones'));
     console.log(`  ✅ Legales (4)`);
 
-    // 404
+    // 404 por idioma
     write404(lang, render404(lang));
-    console.log(`  ✅ 404`);
+    console.log(`  ✅ 404 (${lang})`);
 
-    // Herramienta interna (solo en es, pero generamos en todos por si se accede directo)
+    // Herramienta interna (solo ES, pero generamos en todos por si se accede directo)
     writeHerramienta(lang, renderHerramienta(lang));
-    console.log(`  ✅ Herramienta enlaces`);
+    console.log(`  ✅ Herramienta enlaces (${lang})`);
   }
 
-  // 3. _redirects para Netlify (SPA fallback no necesario, pero útil para formularios y herramientas)
-  const redirects = `
-# Formularios Netlify → gracias
-/${DEFAULT_LANG}/gracias/ /${DEFAULT_LANG}/gracias/ 200
-/en/gracias/ /en/gracias/ 200
-/de/gracias/ /de/gracias/ 200
-
-# Herramienta interna
-/herramientas/enlaces/ /herramientas/enlaces/ 200
-
-# Redirección raíz a idioma por defecto (Netlify la hace con headers, pero por si acaso)
-/ /${DEFAULT_LANG}/ 302
-`.trim();
-  writeFileSync(join(DIST, '_redirects'), redirects);
-  console.log('\n✅ _redirects escrito');
-
-  // 4. netlify.toml ya está en raíz de productos/ (no se copia a dist)
+  // 3. 404 global y index.html raíz
+  writeGlobal404(render404(DEFAULT_LANG));
+  writeRootIndex();
+  console.log('\n✅ 404 global + index.html raíz');
 
   console.log('\n🎉 Build completado en', DIST);
-  console.log(`📄 Páginas generadas: ${LANG_CODES.length} idiomas × ${1 + productos.length + 1 + 1 + 4 + 1} = ${LANG_CODES.length * (productos.length + 8)} + herramienta`);
+  const totalPages = LANG_CODES.length * (1 + productos.length + 1 + 1 + 1 + 1 + 4 + 1) + 1; // +1 root index
+  console.log(`📄 Páginas generadas aprox: ${totalPages}`);
 }
 
 // ─── EJECUCIÓN ───────────────────────────────────────────────────────
