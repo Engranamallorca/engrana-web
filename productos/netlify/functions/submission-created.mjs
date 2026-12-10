@@ -1,6 +1,6 @@
 // productos/netlify/functions/submission-created.mjs
 // Netlify Function (Node 18+) — reenvío de formularios a Apps Script
-// Variables de entorno: PRODUCTOS_WEBHOOK_URL, PRODUCTOS_WEBHOOK_TOKEN, PRODUCTOS_REF_SALT
+// Env vars: PRODUCTOS_WEBHOOK_URL, PRODUCTOS_WEBHOOK_TOKEN, PRODUCTOS_REF_SALT
 
 import { createHmac } from 'crypto';
 
@@ -23,11 +23,20 @@ function sanitize(str, max) {
 }
 
 function validateRef(ref) {
-  return ref && REF_RE.test(ref) ? ref : null;
+  return (ref && REF_RE.test(ref)) ? ref : null;
+}
+
+function seguro(v) {
+  return (typeof v === 'string' && /^[=+\-@]/.test(v)) ? "'" + v : v;
 }
 
 export default async (req, context) => {
   if (req.method !== 'POST') return new Response(null, { status: 405 });
+
+  const webhook = process.env.PRODUCTOS_WEBHOOK_URL;
+  const token = process.env.PRODUCTOS_WEBHOOK_TOKEN;
+  const salt = process.env.PRODUCTOS_REF_SALT;
+  if (!webhook || !token || !salt) return new Response(null, { status: 204 });
 
   let event;
   try { event = await req.json(); } catch { return new Response(null, { status: 400 }); }
@@ -47,33 +56,30 @@ export default async (req, context) => {
   for (const key of allowed) {
     const val = payload.data?.[key];
     if (val !== undefined && val !== null && val !== '') {
-      if (key === 'ref') out.ref_hash = hashRef(process.env.PRODUCTOS_REF_SALT, validateRef(val));
-      else if (key === 'notas') out[key] = sanitize(val, 2000);
-      else out[key] = sanitize(val, 500);
+      if (key === 'ref') {
+        const vRef = validateRef(val);
+        if (vRef) out.ref_hash = hashRef(salt, vRef);
+      } else if (key === 'notas') {
+        out[key] = seguro(sanitize(val, 2000));
+      } else {
+        out[key] = seguro(sanitize(val, 500));
+      }
     }
   }
 
-  // Payload para Apps Script
-  const payload = {
-    token: process.env.PRODUCTOS_WEBHOOK_TOKEN,
-    tipo: 'formulario',
-    ...out
-  };
+  const envio = { token, tipo: 'formulario', ...out };
 
-  const webhook = process.env.PRODUCTOS_WEBHOOK_URL;
-  if (webhook) {
-    try {
-      const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 3000);
-      await fetch(webhook, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: ctrl.signal
-      });
-      clearTimeout(t);
-    } catch { /* ignore */ }
-  }
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 3000);
+    await fetch(webhook, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(envio),
+      signal: ctrl.signal
+    });
+    clearTimeout(t);
+  } catch { /* ignore */ }
 
   console.log('form ok', formName);
   return new Response(null, { status: 204 });

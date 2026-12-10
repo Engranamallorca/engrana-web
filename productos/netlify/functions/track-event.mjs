@@ -1,9 +1,6 @@
 // productos/netlify/functions/track-event.mjs
-// Netlify Function (Node 18+) — tracking de eventos de demos y formularios
-// Variables de entorno requeridas:
-//   PRODUCTOS_WEBHOOK_URL  (URL /exec del Apps Script)
-//   PRODUCTOS_WEBHOOK_TOKEN (secreto compartido)
-//   PRODUCTOS_REF_SALT      (sal para HMAC del ref)
+// Netlify Function (Node 18+) — tracking de eventos
+// Env vars: PRODUCTOS_WEBHOOK_URL, PRODUCTOS_WEBHOOK_TOKEN, PRODUCTOS_REF_SALT
 
 import { createHmac } from 'crypto';
 
@@ -17,83 +14,79 @@ function hashRef(salt, ref) {
   return createHmac('sha256', salt).update(ref).digest('hex').slice(0, 16);
 }
 
-function validate(payload) {
-  const errors = [];
-  const out = {};
+function sanitizeDetalle(d) {
+  if (!d) return '';
+  return DETALLE_RE.test(d) ? d : '';
+}
 
-  // evento
-  if (!ALLOWED_EVENTS.has(payload.evento)) errors.push('evento inválido');
-  else out.evento = payload.evento;
-
-  // producto
-  if (payload.producto === null || payload.producto === undefined || payload.producto === '') out.producto = null;
-  else if (!ALLOWED_PRODUCTS.has(payload.producto)) { errors.push('producto inválido'); out.producto = null; }
-  else out.producto = payload.producto;
-
-  // idioma
-  if (!ALLOWED_LANGS.has(payload.idioma)) { errors.push('idioma inválido'); out.idioma = null; }
-  else out.idioma = payload.idioma;
-
-  // ref
-  if (payload.ref && REF_RE.test(payload.ref)) out.ref = payload.ref;
-  else { out.ref = null; if (payload.ref) errors.push('ref inválido'); }
-
-  // detalle
-  if (payload.detalle && DETALLE_RE.test(payload.detalle)) out.detalle = payload.detalle;
-  else out.detalle = '';
-
-  return { ok: errors.length === 0, out, errors };
+function normalizeOrigin(origin) {
+  try { return new URL(origin).origin; } catch { return null; }
 }
 
 export default async (req, context) => {
-  // Solo POST
+  // 1. Método
   if (req.method !== 'POST') return new Response(null, { status: 405 });
 
-  // Same-origin check
-  const origin = req.headers.get('origin');
-  const siteURL = process.env.URL || process.env.DEPLOY_PRIME_URL || 'https://productos.engrana-mallorca.com';
-  if (origin && !origin.startsWith(siteURL)) return new Response(null, { status: 403 });
+  // 2. Variables de entorno
+  const webhook = process.env.PRODUCTOS_WEBHOOK_URL;
+  const token = process.env.PRODUCTOS_WEBHOOK_TOKEN;
+  const salt = process.env.PRODUCTOS_REF_SALT;
+  if (!webhook || !token || !salt) return new Response(null, { status: 204 });
 
-  // Body size limit (2 KB)
-  const len = req.headers.get('content-length');
-  if (len && parseInt(len, 10) > 2048) return new Response(null, { status: 400 });
+  // 3. Same-origin estricto
+  const origin = req.headers.get('origin');
+  const allowedOrigins = new Set([
+    'https://productos.engrana-mallorca.com',
+    process.env.URL,
+    process.env.DEPLOY_PRIME_URL
+  ].filter(Boolean));
+  if (!origin || !allowedOrigins.has(normalizeOrigin(origin))) {
+    return new Response(null, { status: 403 });
+  }
+
+  // 4. Body size limit (2 KB) — leer texto primero
+  const text = await req.text();
+  if (text.length > 2048) return new Response(null, { status: 400 });
 
   let body;
-  try { body = await req.json(); } catch { return new Response(null, { status: 400 }); }
+  try { body = JSON.parse(text); } catch { return new Response(null, { status: 400 }); }
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) return new Response(null, { status: 400 });
 
-  const { ok, out, errors } = validate(body);
-  if (!ok) return new Response(null, { status: 400 });
+  // 5. Validación lista blanca (nunca 400 por campos opcionales)
+  const evento = ALLOWED_EVENTS.has(body.evento) ? body.evento : null;
+  if (!evento) return new Response(null, { status: 400 }); // solo evento inválido = 400
 
-  // Hash del ref
-  const refHash = out.ref ? hashRef(process.env.PRODUCTOS_REF_SALT, out.ref) : null;
+  const producto = ALLOWED_PRODUCTS.has(body.producto) ? body.producto : null;
+  const idioma = ALLOWED_LANGS.has(body.idioma) ? body.idioma : null;
+  const ref = (body.ref && REF_RE.test(body.ref)) ? body.ref : null;
+  const detalle = sanitizeDetalle(body.detalle);
 
-  // Payload para Apps Script
+  // 6. Hash del ref
+  const refHash = ref ? hashRef(salt, ref) : null;
+
+  // 7. Envío al Apps Script (fire-and-forget, 3s)
   const payload = {
-    token: process.env.PRODUCTOS_WEBHOOK_TOKEN,
+    token,
     tipo: 'evento',
     fecha: new Date().toISOString(),
-    evento: out.evento,
-    producto: out.producto,
+    evento,
+    producto,
     ref_hash: refHash,
-    idioma: out.idioma,
-    detalle: out.detalle
+    idioma,
+    detalle
   };
 
-  // Envío fire-and-forget (3 s timeout)
-  const webhook = process.env.PRODUCTOS_WEBHOOK_URL;
-  if (webhook) {
-    try {
-      const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 3000);
-      await fetch(webhook, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: ctrl.signal
-      });
-      clearTimeout(t);
-    } catch { /* ignore */ }
-  }
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 3000);
+    await fetch(webhook, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    });
+    clearTimeout(t);
+  } catch { /* ignore */ }
 
   return new Response(null, { status: 204 });
 };
