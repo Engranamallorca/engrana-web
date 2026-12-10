@@ -316,21 +316,21 @@ function renderLanding(lang) {
 
   const cards = productos.map(p => {
     const slug = p.slug[lang];
-    const url = `/${lang}/${slug}/`;           // ← CORREGIDO: slash entre lang y slug
+    const url = `/${lang}/${slug}/`;
     const badge = pilotBadge(p, lang);
     let priceHtml = '';
     const spots = pilotSpots[p.id] ?? 0;
     const showPilot = p.precioPiloto && spots > 0;
     if (showPilot) {
       priceHtml += `<div class="price-tag price-tag--pilot"><span class="price-label">${esc(textos.producto.precioPilotoEtiqueta[lang])}</span> ${priceBlock(p, lang, 'piloto')}</div>
-        <p class="pilot-note">${esc(textos.producto.meses[lang])}</p>`;   // A8
+        <p class="pilot-note">${esc(textos.producto.meses[lang])}</p>`;
     }
     priceHtml += `<div class="price-tag price-tag--normal"><span class="price-label">${esc(textos.producto.precioNormalEtiqueta[lang])}</span> ${priceBlock(p, lang, 'normal')}</div>`;
 
     return `<article class="card" data-sector="${p.sector.es}">
       <div class="card-icon">${p.icono}</div>
-      <p class="card-sector">${esc(getText(p.sector, lang))}</p>          <!-- A14: sector como p -->
-      <h2>${esc(getText(p.nombre, lang))}</h2>                             <!-- A14: nombre como h2 -->
+      <p class="card-sector">${esc(getText(p.sector, lang))}</p>
+      <h2>${esc(getText(p.nombre, lang))}</h2>
       <p class="card-problema">${esc(getText(p.problema, lang).split('.')[0])}</p>
       ${badge}
       <div class="card-prices">${priceHtml}</div>
@@ -349,7 +349,7 @@ function renderLanding(lang) {
   <section id="productos" class="products-section">
     <div class="container"><div class="cards-grid">${cards}</div></div>
   </section>
-  <section class="engrana-link"><div class="container"><a href="${esc(empresa.web)}" target="_blank" rel="noopener">${esc(textos.producto.enlaceEngrana[lang]).replace(' →','')}</a></div></section>`; // A12
+  <section class="engrana-link"><div class="container"><a href="${esc(empresa.web)}" target="_blank" rel="noopener">${esc(textos.producto.enlaceEngrana[lang]).replace(' →','')}</a></div></section>`;
 
   const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
   return baseTemplate({ lang, title: seo.title, description: seo.description, canonical, hreflang, htmlLang: lang, bodyClass: 'page-landing', header, main, footer, scripts, noindex: false });
@@ -372,10 +372,9 @@ function renderProduct(product, lang) {
   let priceHtml = '';
   if (showPilot) {
     priceHtml += `<div class="price-tag price-tag--pilot"><span class="price-label">${esc(t.precioPilotoEtiqueta[lang])}</span> ${priceBlock(product, lang, 'piloto')}</div>
-      <p class="pilot-note">${esc(t.meses[lang])}</p>`;          // A8
+      <p class="pilot-note">${esc(t.meses[lang])}</p>`;
   }
   priceHtml += `<div class="price-tag price-tag--normal"><span class="price-label">${esc(t.precioNormalEtiqueta[lang])}</span> ${priceBlock(product, lang, 'normal')}</div>`;
-  // A9: NO price-note suelto
 
   const videoFileFound = videoFile(product.id, lang);
   let videoHtml = '';
@@ -411,7 +410,6 @@ function renderProduct(product, lang) {
   const pasosHtml = `<ol class="steps">${product.pasos[lang].map((p, i) => `<li><span class="step-num">${i+1}</span>${esc(p)}</li>`).join('')}</ol>`;
   const faqHtml = product.faq.map(f => `<details class="faq-item"><summary>${esc(getText(f.p, lang))}</summary><div class="faq-answer">${esc(getText(f.r, lang))}</div></details>`).join('');
 
-  // A11: envuelto en .container
   const main = `<div class="container"><article class="product-page">
     <header class="product-header"><span class="product-sector">${esc(getText(product.sector, lang))}</span><h1>${esc(getText(product.nombre, lang))}</h1><p class="product-problema">${esc(getText(product.problema, lang))}</p>${badge}</header>
     ${videoHtml}
@@ -419,9 +417,9 @@ function renderProduct(product, lang) {
       ${demoHtml}
       <section class="section"><h2>${esc(t.incluyeTitulo[lang])}</h2>${incluyeHtml}</section>
       <section class="section"><h2>${esc(t.pasosTitulo[lang])}</h2>${pasosHtml}</section>
-      <section class="section"><h2>${esc(t.precioTitulo[lang])}</h2><div class="prices-wrap">${priceHtml}</div>${ctaButtons}</section>   <!-- A9: sin price-note -->
+      <section class="section"><h2>${esc(t.precioTitulo[lang])}</h2><div class="prices-wrap">${priceHtml}</div>${ctaButtons}</section>
       <section class="section faq-section"><h2>${esc(t.faqTitulo[lang])}</h2>${faqHtml}</section>
-      <p class="engrana-link"><a href="${esc(empresa.web)}" target="_blank" rel="noopener">${esc(textos.producto.enlaceEngrana[lang]).replace(' →','')}</a></p>   <!-- A12 -->
+      <p class="engrana-link"><a href="${esc(empresa.web)}" target="_blank" rel="noopener">${esc(textos.producto.enlaceEngrana[lang]).replace(' →','')}</a></p>
     </div></div></article></div>`;
 
   const scripts = `<script>document.documentElement.lang = "${lang}"; window.PRODUCT_ID = "${product.id}"; window.PRODUCT_LANG = "${lang}"; window.DEMO_CONFIG = ${JSON.stringify(product.demo)};</script>`;

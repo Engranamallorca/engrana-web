@@ -8,7 +8,7 @@
   const DEMO_CONFIG = window.DEMO_CONFIG || {};
   const TEXTOS = window.TEXTOS || {};
   const PRODUCTOS_UI = window.PRODUCTOS_UI || [];
-  const PLANTILLAS = window.PLANTILLAS || {};
+  const PLANTILLAS = window.PLANTILLAS || { es: {}, en: {}, de: {} };
   const COPIAR_TXT = window.COPIAR_TXT || 'Copiar';
   const COPIADO_TXT = window.COPIADO_TXT || '✓ Copiado';
   const COPIAR_FILA_TXT = window.COPIAR_FILA_TXT || 'Copiar fila para seguimiento';
@@ -16,6 +16,7 @@
   let refCode = null;
   let businessName = null;
   let ownerAlertMsg = null;
+  let ultimo = null; // { fecha, nombre, prodName, idioma, ref, full }
 
   function $(sel, ctx = document) { return ctx.querySelector(sel); }
   function $$(sel, ctx = document) { return Array.from(ctx.querySelectorAll(sel)); }
@@ -41,7 +42,6 @@
     businessName = params.n;
     if (refCode) { sessionStorage.setItem('engrana_ref', refCode); }
     else { refCode = sessionStorage.getItem('engrana_ref'); }
-    // page_view siempre en páginas de producto
     if (PRODUCT_ID) track('page_view');
     if (refCode) setRefInForms(refCode);
     if (businessName) showBusinessName(businessName);
@@ -101,10 +101,12 @@
           </div>
           <aside class="owner-panel ${ownerAlertMsg ? '' : 'hidden'}" id="owner-panel" role="complementary" aria-label="${esc(ui.panelTitulo)}">
             <div class="owner-header"><span class="owner-avatar">📱</span><strong>${esc(ui.panelTitulo)}</strong></div>
-            <div class="owner-alert" id="owner-alert">${ownerAlertMsg || ''}</div>
+            <div class="owner-alert" id="owner-alert"></div>
             <p class="owner-note">${esc(ui.panelNota)}</p>
           </aside>
         </div>`;
+      // textContent para evitar XSS
+      if (ownerAlertMsg) $('#owner-alert', root).textContent = ownerAlertMsg;
       $$('.sugg-btn', root).forEach(b => b.addEventListener('click', () => send(preguntas[+b.dataset.idx], +b.dataset.idx)));
       $('#chat-form', root).addEventListener('submit', e => { e.preventDefault(); const t = $('#chat-input', root).value.trim(); if (t) send(t, 'libre'); });
     }
@@ -188,7 +190,7 @@
       $('#sim-print', root).addEventListener('click', () => { track('demo_interact', 'print'); window.print(); });
       $('#sim-send', root).addEventListener('click', () => { track('demo_interact', 'enviar'); $('#sim-status', root).textContent = ui.msgEnviado; });
     }
-    render(); // ← LLAMADA INICIAL FUERA
+    render();
   }
 
   // ─── RUTAS ────────────────────────────────────────────────────────
@@ -220,7 +222,7 @@
           </div>
           <div class="rutas-map" id="rutas-map"></div>
           <div class="rutas-elevacion" id="rutas-elevacion"></div>
-          <p class="demo-aviso">${esc(DEMO_CONFIG.avisos?.[LANG] || DEMO_CONFIG.avisos?.es || '')}</p>
+          <p class="demo-aviso" style="grid-column:1/-1">${esc(DEMO_CONFIG.avisos?.[LANG] || DEMO_CONFIG.avisos?.es || '')}</p>
         </div>`;
       $$('.perfil-btn', root).forEach(b => b.addEventListener('click', () => loadRoute(b.dataset.file)));
       $('#btn-gpx', root).addEventListener('click', exportGPX);
@@ -238,9 +240,10 @@
       if (!map) {
         map = new maplibregl.Map({ container: 'rutas-map', style: 'https://tiles.openfreemap.org/styles/liberty', center: puntos[0] ? [puntos[0][0], puntos[0][1]] : [3.1, 39.7], zoom: 10 });
         map.addControl(new maplibregl.NavigationControl(), 'top-right');
-        map.on('load', () => drawRoute(puntos));
+        map.on('load', () => { drawRoute(puntos); map.resize(); });
+        window.addEventListener('resize', () => map.resize());
       } else { drawRoute(puntos); }
-      drawElevation(puntos);
+      drawElevation(puntos, km);
       const perf = perfiles.find(p => p.archivo === file);
       $('#ruta-info', root).innerHTML = `<p><strong>${esc(perf?.label[LANG] || file.replace('.json',''))}</strong></p><p>${km} ${esc(ui.km)} · ${desnivel} ${esc(ui.desnivel)}</p><p>${esc(ui.tiempo)}: ${estimateTime(km, desnivel)}</p>`;
       $('#btn-gpx', root).disabled = false;
@@ -254,7 +257,7 @@
       map.fitBounds(puntos.reduce((b, c) => { b.extend(c); return b; }, new maplibregl.LngLatBounds(puntos[0], puntos[0])), { padding: 50 });
     }
 
-    function drawElevation(puntos) {
+    function drawElevation(puntos, kmTotal) {
       const el = $('#rutas-elevacion'); if (!el) return;
       const elevations = puntos.map(p => p[2] || 0);
       const maxE = Math.max(...elevations); const minE = Math.min(...elevations);
@@ -262,13 +265,16 @@
       const xScale = (w - 2*pad) / Math.max(1, puntos.length - 1);
       const yScale = (h - 2*pad) / (maxE - minE || 1);
       const path = puntos.map((p, i) => `${pad + i*xScale},${h - pad - (p[2]-minE)*yScale}`).join(' ');
-      // Ejes
+      // Ejes y etiquetas
       const xAxis = `<line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#999" stroke-width="1"/>`;
       const yAxis = `<line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h-pad}" stroke="#999" stroke-width="1"/>`;
-      const xLabel = `<text x="${w/2}" y="${h-8}" text-anchor="middle" font-size="11" fill="#666">${esc(ui.ejeKm)}</text>`;
-      const yLabel = `<text x="12" y="${h/2}" text-anchor="middle" font-size="11" fill="#666" transform="rotate(-90,12,${h/2})">${esc(ui.ejeAlt)}</text>`;
-      const minMax = `<text x="${pad}" y="${h-pad+14}" font-size="10" fill="#666">${minE}m</text><text x="${w-pad}" y="${h-pad+14}" text-anchor="end" font-size="10" fill="#666">${maxE}m</text>`;
-      el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="${esc(ui.perfilAria)}"><defs><linearGradient id="grad" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#E5A52F"/><stop offset="100%" stop-color="#103D33"/></linearGradient></defs>${xAxis}${yAxis}${xLabel}${yLabel}${minMax}<path d="M${path}" fill="none" stroke="url(#grad)" stroke-width="2"/><path d="M${path} L${w-pad},${h-pad} L${pad},${h-pad} Z" fill="url(#grad)" opacity="0.2"/></svg>`;
+      const kmLeft = `<text x="${pad}" y="${h-pad+20}" font-size="10" fill="#666">0 km</text>`;
+      const kmRight = `<text x="${w-pad}" y="${h-pad+20}" text-anchor="end" font-size="10" fill="#666">${esc(kmTotal.toFixed(1).replace('.',','))} km</text>`;
+      const altBottom = `<text x="${pad-8}" y="${h-pad+4}" text-anchor="end" font-size="10" fill="#666">${minE}m</text>`;
+      const altTop = `<text x="${pad-8}" y="${pad+4}" text-anchor="end" font-size="10" fill="#666">${maxE}m</text>`;
+      const xLabel = `<text x="${w/2}" y="${h-6}" text-anchor="middle" font-size="11" fill="#666">${esc(ui.ejeKm)}</text>`;
+      const yLabel = `<text x="10" y="${h/2}" text-anchor="middle" font-size="11" fill="#666" transform="rotate(-90,10,${h/2})">${esc(ui.ejeAlt)}</text>`;
+      el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" aria-label="${esc(ui.perfilAria)}"><defs><linearGradient id="grad" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#E5A52F"/><stop offset="100%" stop-color="#103D33"/></linearGradient></defs>${xAxis}${yAxis}${kmLeft}${kmRight}${altBottom}${altTop}${xLabel}${yLabel}<path d="M${path}" fill="none" stroke="url(#grad)" stroke-width="2"/><path d="M${path} L${w-pad},${h-pad} L${pad},${h-pad} Z" fill="url(#grad)" opacity="0.2"/></svg>`;
     }
 
     function estimateTime(km, desnivel) {
@@ -329,12 +335,16 @@
       refOut.value = ref;
       refLabel.textContent = REF_TXT;
 
-      // Plantillas desde window.PLANTILLAS
+      // Plantillas 3 idiomas
       const tpl = PLANTILLAS[idioma] || PLANTILLAS.es || {};
       const fill = (str) => str.replace('{nombre}', nombre).replace('{producto}', prodName).replace('{sector}', sector).replace('{url}', full);
       msgLinkedin.value = fill(tpl.linkedin || '');
       msgInsta.value = fill(tpl.instagram || '');
       msgWA.value = fill(tpl.whatsapp || '');
+
+      // Guarda para botones posteriores
+      const fecha = new Date().toISOString().split('T')[0];
+      ultimo = { fecha, nombre, prodName, idioma, ref, full };
 
       result.classList.remove('hidden');
       track('demo_interact', `herramienta:${productoId}`);
@@ -345,11 +355,11 @@
     });
     dlBtn.addEventListener('click', () => {
       const svg = qrWrap.querySelector('svg');
-      if (svg) { const canvas = document.createElement('canvas'); const ctx = canvas.getContext('2d'); const data = new XMLSerializer().serializeToString(svg); const img = new Image(); img.onload = () => { canvas.width = img.width; canvas.height = img.height; ctx.drawImage(img, 0, 0); const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = `qr-${ref}.png`; a.click(); }; img.src = 'data:image/svg+xml;base64,' + btoa(data); }
+      if (svg) { const canvas = document.createElement('canvas'); const ctx = canvas.getContext('2d'); const data = new XMLSerializer().serializeToString(svg); const img = new Image(); img.onload = () => { canvas.width = img.width; canvas.height = img.height; ctx.drawImage(img, 0, 0); const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = `qr-${ultimo?.ref || 'demo'}.png`; a.click(); }; img.src = 'data:image/svg+xml;base64,' + btoa(data); }
     });
     copyRowBtn.addEventListener('click', async () => {
-      const fecha = new Date().toISOString().split('T')[0];
-      const row = `${fecha};${nombre};${prodName};${idioma};${ref};${full}`;
+      if (!ultimo) return;
+      const row = `${ultimo.fecha};${ultimo.nombre};${ultimo.prodName};${ultimo.idioma};${ultimo.ref};${ultimo.full}`;
       try { await navigator.clipboard.writeText(row); copyRowBtn.textContent = COPIADO_TXT; setTimeout(() => copyRowBtn.textContent = COPIAR_FILA_TXT, 1500); } catch { copyRowBtn.textContent = 'Error'; }
     });
   }
