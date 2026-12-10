@@ -1,17 +1,15 @@
 # RESPUESTA PARA NVIDIA (pegar entera)
 
-> Antes de pegarla, revisa las líneas marcadas con ✏️ y cambia lo que no sea verdad para ti.
-
 ---
 
 **Sí, me parece bien la dirección. Adelante con los 3 productos seguros: Concierge de WhatsApp, Simulador de bodas y Rutas ciclistas.** Los otros 4 van a una página «Próximamente» con lista de espera.
 
 ## Respuestas a tus 5 preguntas
 
-1. **Horas por semana:** ✏️ unas 10 horas a la semana para esto, además de los proyectos que ya tengo.
-2. **Servidor:** ✏️ no tengo VPS. Para la Fase 1 quiero todo en **Netlify, sin servidor propio**. Más adelante, cuando tenga el primer cliente del Concierge, valoramos un VPS pequeño para n8n.
-3. **Vídeos:** ✏️ los hago yo con el mismo estilo que «Lo que está cambiando»: vertical 9:16 y horizontal 16:9, entre 45 y 60 segundos por producto, con subtítulos y con mi voz clonada o una voz de ElevenLabs. Deja preparado el espacio para el vídeo y dime el formato exacto. Si un producto todavía no tiene vídeo, que la sección no aparezca (nada de «vídeo próximamente»).
-4. **Negocios objetivo:** ✏️ todavía no tengo la lista hecha. Prepárame una plantilla de Google Sheets para apuntarlos (nombre, tipo, zona, persona, cómo contactar, producto, estado, fecha de visita, enlace personal) y dime qué tipo de negocios buscar primero en la zona de Muro, Playa de Muro, Can Picafort, Alcúdia y Pollença.
+1. **Horas por semana:** unas 10 horas a la semana para esto, además de los proyectos que ya tengo.
+2. **Servidor:** no tengo VPS. Para la Fase 1 quiero todo en **Netlify, sin servidor propio**. Más adelante, cuando tenga el primer cliente del Concierge, valoramos un VPS pequeño para n8n.
+3. **Vídeos:** los hago yo con el mismo estilo que «Lo que está cambiando»: vertical 9:16 y horizontal 16:9, entre 45 y 60 segundos por producto, con subtítulos y con mi voz clonada o una voz de ElevenLabs. Deja preparado el espacio para el vídeo y dime el formato exacto. Si un producto todavía no tiene vídeo, que la sección no aparezca (nada de «vídeo próximamente»).
+4. **Negocios objetivo:** todavía no tengo la lista hecha. Prepárame una plantilla de Google Sheets para apuntarlos (nombre, tipo, zona, persona, cómo contactar, producto, estado, fecha de visita, enlace personal) y dime qué tipo de negocios buscar primero en la zona de Muro, Playa de Muro, Can Picafort, Alcúdia y Pollença.
 5. **Datos del formulario:** Google Sheets, como ahora. Ya tengo un panel de envíos en Apps Script con un webhook (variables `DIAGNOSTICO_WEBHOOK_URL` y `DIAGNOSTICO_WEBHOOK_TOKEN` en Netlify). Reutilízalo.
 
 ## Correcciones a tu propuesta
