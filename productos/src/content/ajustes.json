@@ -1,0 +1,84 @@
+{
+  "empresa": {
+    "nombre": "Engrana",
+    "claim": "Ingeniería digital para empresas que quieren trabajar mejor",
+    "email": "info@engrana-mallorca.com",
+    "telefono": "",
+    "whatsapp": "",
+    "direccion": "Muro, Pla de Mallorca, Illes Balears",
+    "nif": "PENDIENTE",
+    "web": "https://engrana-mallorca.com",
+    "productosWeb": "https://productos.engrana-mallorca.com"
+  },
+  "stripePaymentLinks": {
+    "concierge": {
+      "piloto": "",
+      "normal": ""
+    },
+    "simulador": {
+      "piloto": "",
+      "normal": ""
+    },
+    "rutas": {
+      "piloto": "",
+      "normal": ""
+    }
+  },
+  "calComUrl": "",
+  "pilotSpots": {
+    "concierge": 3,
+    "simulador": 3,
+    "rutas": 3
+  },
+  "videos": {
+    "concierge": {
+      "es": "concierge-es.mp4",
+      "en": "",
+      "de": ""
+    },
+    "simulador": {
+      "es": "simulador-es.mp4",
+      "en": "",
+      "de": ""
+    },
+    "rutas": {
+      "es": "rutas-es.mp4",
+      "en": "",
+      "de": ""
+    }
+  },
+  "tracking": {
+    "endpoint": "/.netlify/functions/track-event"
+  },
+  "idiomas": {
+    "porDefecto": "es",
+    "soportados": [
+      "es",
+      "en",
+      "de"
+    ],
+    "nombres": {
+      "es": "Español",
+      "en": "English",
+      "de": "Deutsch"
+    },
+    "banderas": {
+      "es": "🇪🇸",
+      "en": "🇬🇧",
+      "de": "🇩🇪"
+    }
+  },
+  "seo": {
+    "title": {
+      "es": "Engrana Productos — Herramientas con IA hechas en Mallorca para negocios de Mallorca",
+      "en": "Engrana Products — AI tools made in Mallorca for Mallorca businesses",
+      "de": "Engrana Produkte — KI-Tools gemacht in Mallorca für Mallorcas Unternehmen"
+    },
+    "description": {
+      "es": "Concierge IA para agroturismos, simulador de bodas, rutas ciclistas para hoteles. Precio piloto -50 % para los 3 primeros. Hecho en Muro.",
+      "en": "AI concierge for agrotourism, wedding calculator, cycling routes for hotels. Pilot price -50 % for the first 3. Made in Muro.",
+      "de": "KI-Concierge für Agrotourismus, Hochzeitsrechner, Fahrradrouten für Hotels. Pilotpreis -50 % für die ersten 3. Gemacht in Muro."
+    },
+    "ogImage": "/assets/img/og-productos.jpg"
+  }
+}

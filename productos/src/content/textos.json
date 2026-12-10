@@ -1,0 +1,576 @@
+{
+  "portada": {
+    "titulo": {
+      "es": "Herramientas con IA hechas en Mallorca para negocios de Mallorca",
+      "en": "AI tools made in Mallorca for Mallorca businesses",
+      "de": "KI-Tools gemacht in Mallorca für Mallorcas Unternehmen"
+    },
+    "subtitulo": {
+      "es": "Tres productos listos para usar. Precio piloto -50 % para los 3 primeros de cada uno. Sin letra pequeña, sin permanencia, sin sorpresas.",
+      "en": "Three ready-to-use products. Pilot price -50 % for the first 3 each. No fine print, no lock-in, no surprises.",
+      "de": "Drei fertige Produkte. Pilotpreis -50 % für die ersten 3 je Produkt. Kein Kleingedrucktes, keine Bindung, keine Überraschungen."
+    },
+    "honestidad": {
+      "es": "Son productos nuevos: todavía no tienen clientes. Por eso existe el precio piloto: a cambio de un 50 % de descuento durante las 6 primeras cuotas, pedimos opinión mensual y permiso para contarlo como caso real si les parece bien. Tras las 6 cuotas, se aplica el precio normal.",
+      "en": "These are new products: no clients yet. That's why the pilot price exists: 50 % off for the first 6 monthly fees in exchange for monthly feedback and permission to share as a real case if they agree. After 6 fees, regular price applies.",
+      "de": "Neue Produkte: noch keine Kunden. Deshalb der Pilotpreis: 50 % Rabatt für die ersten 6 Monatsgebühren gegen monatliches Feedback und Erlaubnis, es als echten Fall zu zeigen, wenn sie einverstanden sind. Danach gilt Normalpreis."
+    },
+    "ctaPrincipal": {
+      "es": "Ver los 3 productos",
+      "en": "See the 3 products",
+      "de": "Die 3 Produkte ansehen"
+    }
+  },
+  "producto": {
+    "videoAlt": {
+      "es": "Demostración del producto",
+      "en": "Product demonstration",
+      "de": "Produktvorführung"
+    },
+    "demoTitulo": {
+      "es": "Pruébalo ahora",
+      "en": "Try it now",
+      "de": "Jetzt testen"
+    },
+    "demoAviso": {
+      "es": "Demostración con datos de ejemplo. La versión real usa tu información verificada.",
+      "en": "Demo with example data. Real version uses your verified information.",
+      "de": "Demo mit Beispieldaten. Echte Version nutzt Ihre geprüften Informationen."
+    },
+    "incluyeTitulo": {
+      "es": "Qué incluye",
+      "en": "What's included",
+      "de": "Was enthalten ist"
+    },
+    "pasosTitulo": {
+      "es": "Cómo funciona en 3 pasos",
+      "en": "How it works in 3 steps",
+      "de": "Wie es in 3 Schritten funktioniert"
+    },
+    "precioTitulo": {
+      "es": "Precio claro",
+      "en": "Clear pricing",
+      "de": "Klare Preise"
+    },
+    "precioPilotoEtiqueta": {
+      "es": "Precio piloto (3 primeros)",
+      "en": "Pilot price (first 3)",
+      "de": "Pilotpreis (erste 3)"
+    },
+    "precioNormalEtiqueta": {
+      "es": "Precio normal",
+      "en": "Regular price",
+      "de": "Normalpreis"
+    },
+    "setup": {
+      "es": "Puesta en marcha",
+      "en": "Setup",
+      "de": "Einrichtung"
+    },
+    "mensual": {
+      "es": "Cuota mensual",
+      "en": "Monthly fee",
+      "de": "Monatsgebühr"
+    },
+    "meses": {
+      "es": "6 primeras cuotas al 50 %",
+      "en": "first 6 fees at 50 %",
+      "de": "erste 6 Raten à 50 %"
+    },
+    "iva": {
+      "es": "+ IVA (21 %)",
+      "en": "+ VAT (21 %)",
+      "de": "zzgl. MwSt. (21 %)"
+    },
+    "conIva": {
+      "es": "con IVA",
+      "en": "incl. VAT",
+      "de": "inkl. MwSt."
+    },
+    "plazasQuedan": {
+      "es": "Quedan {n} plazas de piloto",
+      "en": "{n} pilot spots left",
+      "de": "{n} Pilotplätze frei"
+    },
+    "plazasAgotadas": {
+      "es": "Plazas de piloto agotadas",
+      "en": "Pilot spots sold out",
+      "de": "Pilotplätze ausverkauft"
+    },
+    "botonContratar": {
+      "es": "Contratar",
+      "en": "Hire",
+      "de": "Buchen"
+    },
+    "botonLlamada": {
+      "es": "Reservar llamada de 20 min",
+      "en": "Book 20 min call",
+      "de": "20 Min. Gespräch buchen"
+    },
+    "botonWhatsApp": {
+      "es": "Escribir por WhatsApp",
+      "en": "Message on WhatsApp",
+      "de": "WhatsApp schreiben"
+    },
+    "faqTitulo": {
+      "es": "Preguntas frecuentes",
+      "en": "FAQ",
+      "de": "Häufige Fragen"
+    },
+    "enlaceEngrana": {
+      "es": "Ver proyectos reales y quién soy →",
+      "en": "See real projects & who I am →",
+      "de": "Echte Projekte & wer ich bin →"
+    }
+  },
+  "proximamente": {
+    "titulo": {
+      "es": "Próximamente",
+      "en": "Coming soon",
+      "de": "Demnächst"
+    },
+    "subtitulo": {
+      "es": "Cuatro productos en validación. Apúntate a la lista de espera y te avisamos cuando salgan.",
+      "en": "Four products under validation. Join the waitlist and we'll notify you when they launch.",
+      "de": "Vier Produkte in Validierung. Warteliste beitreten, wir benachrichtigen Sie beim Start."
+    },
+    "avisoLegal": {
+      "es": "Estos productos conllevan responsabilidad legal (urbanismo, alimentación, náutica, agricultura) o requieren hardware/datos complejos. Solo saldrán cuando podamos garantizar fiabilidad y seguridad.",
+      "en": "These products involve legal liability (planning, food, marine, agriculture) or need complex hardware/data. They'll launch only when we can guarantee reliability and safety.",
+      "de": "Diese Produkte beinhalten rechtliche Haftung (Baurecht, Lebensmittel, Nautik, Landwirtschaft) oder brauchen komplexe Hardware/Daten. Start nur bei garantierter Zuverlässigkeit und Sicherheit."
+    },
+    "botonAvísame": {
+      "es": "Avísame cuando salga",
+      "en": "Notify me when launched",
+      "de": "Benachrichtigen bei Start"
+    },
+    "modalTitulo": {
+      "es": "Quiero que me avises",
+      "en": "Notify me",
+      "de": "Mich benachrichtigen"
+    },
+    "modalCampos": {
+      "nombre": {
+        "es": "Nombre",
+        "en": "Name",
+        "de": "Name"
+      },
+      "email": {
+        "es": "Email",
+        "en": "Email",
+        "de": "E-Mail"
+      },
+      "negocio": {
+        "es": "Negocio / Cargo",
+        "en": "Business / Role",
+        "de": "Unternehmen / Rolle"
+      },
+      "producto": {
+        "es": "Producto que me interesa",
+        "en": "Product I'm interested in",
+        "de": "Produkt das mich interessiert"
+      }
+    },
+    "modalEnviar": {
+      "es": "Apuntarme a la lista",
+      "en": "Join waitlist",
+      "de": "Auf Warteliste setzen"
+    },
+    "modalExito": {
+      "es": "¡Apuntado! Te escribiremos cuando el producto esté listo.",
+      "en": "Done! We'll email you when the product is ready.",
+      "de": "Eingetragen! Wir mailen Ihnen beim Start."
+    },
+    "consentimiento": {
+      "es": "Acepto recibir un aviso cuando este producto esté disponible.",
+      "en": "I agree to be notified when this product launches.",
+      "de": "Ich stimme zu, beim Start dieses Produkts benachrichtigt zu werden."
+    },
+    "privacidad": {
+      "es": "Los datos los trata Engrana para avisarte del lanzamiento. Ver <a href=\"/es/legal/privacidad/\">política de privacidad</a>.",
+      "en": "Data is processed by Engrana to notify you of the launch. See <a href=\"/en/legal/privacidad/\">privacy policy</a>.",
+      "de": "Datenverarbeitung durch Engrana zur Launch-Benachrichtigung. Siehe <a href=\"/de/legal/privacidad/\">Datenschutz</a>."
+    }
+  },
+  "gracias": {
+    "titulo": {
+      "es": "Gracias por confiar en Engrana",
+      "en": "Thanks for trusting Engrana",
+      "de": "Danke für Ihr Vertrauen in Engrana"
+    },
+    "subtitulo": {
+      "es": "Hemos recibido tu solicitud. Te contactaré en menos de 24 h (días laborables) para cerrar detalles y empezar.",
+      "en": "We received your request. I'll contact you within 24 h (business days) to finalize details and start.",
+      "de": "Anfrage erhalten. Ich melde mich innerhalb 24 Std. (Werktage) zur Finalisierung und Start."
+    },
+    "quePasaAhora": {
+      "es": "Qué pasa ahora",
+      "en": "What happens now",
+      "de": "Was jetzt passiert"
+    },
+    "pasos": [
+      {
+        "es": "Reviso tu solicitud y confirmo disponibilidad de plaza de piloto",
+        "en": "Review request and confirm pilot spot availability",
+        "de": "Anfrage prüfen und Pilotplatz-Verfügbarkeit bestätigen"
+      },
+      {
+        "es": "Te envío contrato sencillo (1 pág.) y enlace de pago Stripe (si no pagaste ya)",
+        "en": "Send simple contract (1 page) and Stripe payment link (if not paid yet)",
+        "de": "Einfachen Vertrag (1 Seite) und Stripe-Zahlungslink senden (falls noch nicht gezahlt)"
+      },
+      {
+        "es": "Agendamos entrevista de arranque (1-2 h) para extraer tu información",
+        "en": "Schedule kickoff interview (1-2 h) to extract your info",
+        "de": "Kickoff-Interview (1-2 Std.) terminieren, um Ihre Infos zu extrahieren"
+      },
+      {
+        "es": "En 5-10 días laborables tienes la demo funcionando con tus datos",
+        "en": "In 5-10 business days you have a working demo with your data",
+        "de": "In 5-10 Werktagen haben Sie eine funktionierende Demo mit Ihren Daten"
+      }
+    ],
+    "contacto": {
+      "es": "Mientras tanto, cualquier duda: {email}",
+      "en": "Meanwhile, any question: {email}",
+      "de": "In der Zwischenzeit bei Fragen: {email}"
+    }
+  },
+  "alta": {
+    "titulo": {
+      "es": "Dar de alta tu negocio",
+      "en": "Register your business",
+      "de": "Unternehmen registrieren"
+    },
+    "subtitulo": {
+      "es": "Rellena esto y te envío el contrato y el enlace de pago (si no pagaste ya).",
+      "en": "Fill this in and I'll send the contract and payment link (if not paid yet).",
+      "de": "Füllen Sie dies aus, ich sende Vertrag und Zahlungslink (falls noch nicht gezahlt)."
+    },
+    "campos": {
+      "producto": {
+        "es": "Producto",
+        "en": "Product",
+        "de": "Produkt"
+      },
+      "nombre": {
+        "es": "Nombre del negocio",
+        "en": "Business name",
+        "de": "Unternehmensname"
+      },
+      "email": {
+        "es": "Email de contacto",
+        "en": "Contact email",
+        "de": "Kontakt-E-Mail"
+      },
+      "web": {
+        "es": "Web del negocio (opcional)",
+        "en": "Business website (optional)",
+        "de": "Website des Unternehmens (optional)"
+      },
+      "notas": {
+        "es": "Algo que debamos saber",
+        "en": "Anything we should know",
+        "de": "Etwas, das wir wissen sollten"
+      }
+    },
+    "enviar": {
+      "es": "Enviar y empezar",
+      "en": "Submit and start",
+      "de": "Absenden und starten"
+    },
+    "privacidad": {
+      "es": "Los datos los trata Engrana (Jaume Moranta) para enviarte el contrato y el enlace de pago. Ver <a href=\"/es/legal/privacidad/\">política de privacidad</a>.",
+      "en": "Data is processed by Engrana (Jaume Moranta) to send you the contract and payment link. See <a href=\"/en/legal/privacidad/\">privacy policy</a>.",
+      "de": "Datenverarbeitung durch Engrana (Jaume Moranta) zum Versand von Vertrag und Zahlungslink. Siehe <a href=\"/de/legal/privacidad/\">Datenschutz</a>."
+    }
+  },
+  "llamada": {
+    "titulo": {
+      "es": "Reservar llamada de 20 min",
+      "en": "Book 20 min call",
+      "de": "20 Min. Gespräch buchen"
+    },
+    "subtitulo": {
+      "es": "Elige franja y te confirmo por email.",
+      "en": "Pick a slot and I'll confirm by email.",
+      "de": "Slot wählen, ich bestätige per E-Mail."
+    },
+    "campos": {
+      "producto": {
+        "es": "Producto",
+        "en": "Product",
+        "de": "Produkt"
+      },
+      "nombre": {
+        "es": "Tu nombre",
+        "en": "Your name",
+        "de": "Ihr Name"
+      },
+      "email": {
+        "es": "Tu email",
+        "en": "Your email",
+        "de": "Ihre E-Mail"
+      },
+      "telefono": {
+        "es": "Teléfono (opcional)",
+        "en": "Phone (optional)",
+        "de": "Telefon (optional)"
+      },
+      "horario": {
+        "es": "Mejor franja (ej. mañanas, tardes)",
+        "en": "Preferred time (e.g. mornings)",
+        "de": "Bevorzugte Zeit (z. B. vormittags)"
+      },
+      "horarioPlaceholder": {
+        "es": "ej. mañanas, tardes",
+        "en": "e.g. mornings, afternoons",
+        "de": "z. B. vormittags, nachmittags"
+      }
+    },
+    "enviar": {
+      "es": "Reservar mi llamada",
+      "en": "Book my call",
+      "de": "Mein Gespräch buchen"
+    },
+    "privacidad": {
+      "es": "Los datos los trata Engrana para agendar la llamada. Ver <a href=\"/es/legal/privacidad/\">política de privacidad</a>.",
+      "en": "Data is processed by Engrana to schedule the call. See <a href=\"/en/legal/privacidad/\">privacy policy</a>.",
+      "de": "Datenverarbeitung durch Engrana zur Terminvereinbarung. Siehe <a href=\"/de/legal/privacidad/\">Datenschutz</a>."
+    }
+  },
+  "legal": {
+    "avisoLegal": {
+      "titulo": {
+        "es": "Aviso legal",
+        "en": "Legal notice",
+        "de": "Impressum"
+      },
+      "contenido": {
+        "es": "En cumplimiento de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSI-CE), se informa que este sitio web es titularidad de:\n\n**Titular:** Jaume Moranta\n**Marca comercial:** Engrana\n**NIF:** PENDIENTE\n**Domicilio:** PENDIENTE (Muro, Pla de Mallorca, Illes Balears)\n**Email:** info@engrana-mallorca.com\n**Web:** https://engrana-mallorca.com\n\nLa actividad consiste en la prestación de servicios de ingeniería digital, automatización, desarrollo de software y marketing digital. Los precios mostrados son sin IVA; se añade el 21 %. El cargo en Stripe incluye el IVA. Las condiciones de contratación se rigen por el documento «Condiciones de contratación» accesible en el pie de página.\n\nPropiedad intelectual: todos los contenidos, diseño, código y marcas son propiedad de Engrana o se usan con licencia. Queda prohibida su reproducción sin autorización expresa.",
+        "en": "In compliance with Spanish Law 34/2002 (LSSI-CE), this website is owned by:\n\n**Owner:** Jaume Moranta\n**Trade name:** Engrana\n**VAT ID:** PENDING\n**Address:** PENDING (Muro, Pla de Mallorca, Balearic Islands)\n**Email:** info@engrana-mallorca.com\n**Web:** https://engrana-mallorca.com\n\nActivity: digital engineering, automation, software development and digital marketing services. Prices shown exclude VAT; 21 % is added. The Stripe charge includes VAT. Contracting terms governed by «Terms of Service» in footer.\n\nIntellectual property: all content, design, code and trademarks belong to Engrana or are used under license. Reproduction prohibited without express authorization.",
+        "de": "Gemäß spanischem Gesetz 34/2002 (LSSI-CE) gehört diese Website:\n\n**Inhaber:** Jaume Moranta\n**Markenname:** Engrana\n**USt-IdNr.:** PENDING\n**Adresse:** PENDING (Muro, Pla de Mallorca, Balearen)\n**E-Mail:** info@engrana-mallorca.com\n**Web:** https://engrana-mallorca.com\n\nTätigkeit: Digital Engineering, Automatisierung, Softwareentwicklung, Digital Marketing. Preise zzgl. MwSt.; 21 % werden hinzugerechnet. Die Stripe-Belastung enthält die MwSt. Vertragsbedingungen siehe «Nutzungsbedingungen» im Footer.\n\nGeistiges Eigentum: Alle Inhalte, Design, Code und Marken gehören Engrana oder sind lizenziert. Vervielfältigung ohne ausdrückliche Genehmigung verboten."
+      }
+    },
+    "privacidad": {
+      "titulo": {
+        "es": "Política de privacidad",
+        "en": "Privacy policy",
+        "de": "Datenschutz"
+      },
+      "contenido": {
+        "es": "**Responsable:** Jaume Moranta (Engrana) – info@engrana-mallorca.com\n\n**Finalidades y bases legales:**\n1. **Seguimiento de visitas (interés legítimo):** cuando accedes a una página con `?ref=E-XXXXXX`, registramos de forma seudónima (hash del ref, sin IP, sin cookies) el evento: página vista, vídeo reproducido, demo probada, botón pulsado. Sin enlace personal solo contamos visitas y clics de forma anónima, sin ningún identificador. No identificamos a la persona física.\n2. **Formularios (medidas precontractuales):** nombre, email, negocio, mensaje. Solo para responder a tu solicitud. No cedemos datos a terceros salvo obligación legal.\n3. **Lista de espera (consentimiento):** email + nombre + negocio para avisar de lanzamientos. Baja en cualquier email.\n\n**Destinatarios (transferencias internacionales amparadas en el Marco de Privacidad UE-EE. UU.):**\n- **Netlify (EE. UU.):** hosting, funciones serverless, formularios.\n- **Google (EE. UU.):** Google Workspace (email), Google Sheets (panel de seguimiento), Google Apps Script (webhook receptor).\n- **Stripe (EE. UU.):** procesamiento de pagos.\n- **Cal.com (EE. UU.):** gestión de citas (si se usa).\n- **Meta / WhatsApp (EE. UU.):** canal de mensajería del producto Concierge.\n- **OpenFreeMap:** imágenes del mapa en la página de rutas; tu navegador se conecta a sus servidores al ver el mapa.\n\n**Conservación:** datos de seguimiento: 12 meses. Formularios: hasta que se resuelva la solicitud o 2 años. Lista espera: hasta baja o 2 años sin actividad.\n\n**Derechos:** acceso, rectificación, supresión, limitación, oposición, portabilidad. Escríbenos a info@engrana-mallorca.com con asunto «Derechos RGPD». Respuesta en 1 mes.\n\n**Reclamación:** Agencia Española de Protección de Datos (www.aepd.es).\n\n**Datos de contacto en pie de página.**",
+        "en": "**Controller:** Jaume Moranta (Engrana) – info@engrana-mallorca.com\n\n**Purposes & legal bases:**\n1. **Visit tracking (legitimate interest):** when you access a page with `?ref=E-XXXXXX`, we pseudonomously log (hash of ref, no IP, no cookies): page view, video play, demo tried, button clicked. Without a personal link we only count visits and clicks anonymously, without any identifier. No natural person identified.\n2. **Forms (pre-contractual measures):** name, email, business, message. Only to reply to your request. No third-party sharing except legal obligation.\n3. **Waitlist (consent):** email + name + business for launch notifications. Unsubscribe in any email.\n\n**Recipients (international transfers under EU-U.S. Data Privacy Framework):**\n- **Netlify (USA):** hosting, serverless functions, forms.\n- **Google (USA):** Google Workspace (email), Google Sheets (tracking panel), Google Apps Script (webhook receiver).\n- **Stripe (USA):** payment processing.\n- **Cal.com (USA):** appointment scheduling (if used).\n- **Meta / WhatsApp (USA):** messaging channel for Concierge product.\n- **OpenFreeMap:** map tiles on the routes page; your browser connects to their servers when viewing the map.\n\n**Retention:** tracking: 12 months. Forms: until resolved or 2 years. Waitlist: until unsubscribe or 2 years inactive.\n\n**Rights:** access, rectification, erasure, restriction, objection, portability. Email info@engrana-mallorca.com subject «GDPR Rights». Reply within 1 month.\n\n**Complaint:** Spanish DPA (www.aepd.es).\n\n**Contact details in footer.**",
+        "de": "**Verantwortlicher:** Jaume Moranta (Engrana) – info@engrana-mallorca.com\n\n**Zwecke & Rechtsgrundlagen:**\n1. **Besuchstracking (berechtigtes Interesse):** beim Zugriff mit `?ref=E-XXXXXX` pseudonyme Protokollierung (Hash der Ref, keine IP, keine Cookies): Seitenaufruf, Video-Play, Demo getestet, Button geklickt. Ohne persönlichen Link zählen wir nur Besuche und Klicks anonym, ohne jeglichen Identifikator. Keine Identifizierung natürlicher Personen.\n2. **Formulare (vorvertragliche Maßnahmen):** Name, E-Mail, Unternehmen, Nachricht. Nur zur Beantwortung Ihrer Anfrage. Keine Weitergabe an Dritte außer gesetzliche Pflicht.\n3. **Warteliste (Einwilligung):** E-Mail + Name + Unternehmen für Launch-Benachrichtigungen. Abmeldung in jeder E-Mail.\n\n**Empfänger (Drittlandtransfers unter EU-US-Datenschutzrahmen):**\n- **Netlify (USA):** Hosting, serverlose Funktionen, Formulare.\n- **Google (USA):** Google Workspace (E-Mail), Google Sheets (Tracking-Panel), Google Apps Script (Webhook-Empfänger).\n- **Stripe (USA):** Zahlungsabwicklung.\n- **Cal.com (USA):** Terminverwaltung (falls genutzt).\n- **Meta / WhatsApp (USA):** Messaging-Kanal für Concierge-Produkt.\n- **OpenFreeMap:** Kartenbilder auf der Routen-Seite; Ihr Browser verbindet sich mit deren Servern beim Kartenaufruf.\n\n**Speicherdauer:** Tracking: 12 Monate. Formulare: bis Erledigung oder 2 Jahre. Warteliste: bis Abmeldung oder 2 Jahre inaktiv.\n\n**Rechte:** Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch, Übertragbarkeit. E-Mail an info@engrana-mallorca.com Betreff «DSGVO-Rechte». Antwort binnen 1 Monat.\n\n**Beschwerde:** Spanische Datenschutzbehörde (www.aepd.es).\n\n**Kontaktdaten im Footer.**"
+      }
+    },
+    "cookies": {
+      "titulo": {
+        "es": "Política de cookies",
+        "en": "Cookie policy",
+        "de": "Cookie-Richtlinie"
+      },
+      "contenido": {
+        "es": "Esta web **no usa cookies de análisis, publicidad ni seguimiento**. El único almacenamiento local es:\n\n- `sessionStorage` para guardar el código del enlace personal (`engrana_ref`) durante la sesión; se borra al cerrar la pestaña.\n\nNo se carga Google Analytics, Google Ads, Meta Pixel ni ningún script de terceros que deje cookies. El seguimiento de enlaces personalizados (`?ref=`) se hace **en servidor** (Netlify Function → Google Apps Script) sin cookies ni IP en el navegador.\n\nSi en el futuro se añaden cookies, se pedirá consentimiento previo conforme al RGPD y LSSI art. 22.",
+        "en": "This site **uses no analytics, advertising or tracking cookies**. Only local storage:\n\n- `sessionStorage` to store the personal link code (`engrana_ref`) during the session; deleted when the tab is closed.\n\nNo Google Analytics, Google Ads, Meta Pixel, or third-party scripts that set cookies. Personalized link tracking (`?ref=`) happens **server-side** (Netlify Function → Google Apps Script) without cookies or IP in browser.\n\nIf cookies are added later, prior consent will be requested per GDPR and LSSI art. 22.",
+        "de": "Diese Website nutzt **keine Analyse-, Werbe- oder Tracking-Cookies**. Nur lokaler Speicher:\n\n- `sessionStorage` zum Speichern des persönlichen Link-Codes (`engrana_ref`) während der Sitzung; wird beim Schließen des Tabs gelöscht.\n\nKein Google Analytics, Google Ads, Meta Pixel, keine Drittanbieter-Scripts, die Cookies setzen. Personalisiertes Link-Tracking (`?ref=`) erfolgt **serverseitig** (Netlify Function → Google Apps Script) ohne Cookies oder IP im Browser.\n\nFalls künftig Cookies hinzukommen, wird vorherige Einwilligung eingeholt gemäß DSGVO und LSSI Art. 22."
+      }
+    },
+    "condiciones": {
+      "titulo": {
+        "es": "Condiciones de contratación",
+        "en": "Terms of service",
+        "de": "Nutzungsbedingungen"
+      },
+      "contenido": {
+        "es": "**1. Objeto.** Contratación de los productos «Concierge IA», «Simulador Bodas» y «Rutas Ciclistas» (en adelante, «el Servicio») ofrecidos por Engrana (Jaume Moranta).\n\n**2. Precio y pago.** Precios en euros, sin IVA; se añade el 21 %. Pago mediante Stripe (tarjeta, transferencia SEPA). El cargo en Stripe incluye el IVA. La factura se emite aparte y se envía por email.\n\n**3. Puesta en marcha.** Incluye entrevista, configuración, pruebas y entrega. Plazo estimado: 5-10 días laborables desde entrevista. Retrasos por falta de información del cliente no son imputables a Engrana.\n\n**4. Cuota mensual.** Acceso al servicio, hosting, actualizaciones, re-entrenamiento (Concierge), soporte por email (respuesta < 24 h laborables). No incluye desarrollos a medida.\n\n**5. Precio piloto.** Descuento 50 % en setup y 6 primeras cuotas a cambio de: (a) opinión mensual por escrito, (b) permiso para citar como caso real (anonymizado si se prefiere). Sin permanencia.\n\n**6. Baja.** Cualquiera de las partes con 30 días de antelación por email. Cuota del mes en curso no reembolsable. Setup no reembolsable (trabajo realizado).\n\n**7. Responsabilidad.** Engrana no garantiza disponibilidad 100 % (depende de WhatsApp/Meta, OpenFreeMap, OpenStreetMap, Stripe). Límite de responsabilidad: importe pagado en los últimos 12 meses. No responde por decisiones del cliente basadas en el Servicio (rutas, presupuestos, respuestas IA).\n\n**8. Datos.** El cliente es responsable del tratamiento. Engrana es encargado de tratamiento (contrato de encargado de tratamiento: se firma al contratar — PENDIENTE).\n\n**9. Ley y fuero.** Ley española. Juzgados de Inca (Mallorca) o del domicilio del cliente (consumidor).\n\n**10. Contacto:** info@engrana-mallorca.com",
+        "en": "**1. Scope.** Hiring of «AI Concierge», «Wedding Calculator», «Cycling Routes» (the «Service») by Engrana (Jaume Moranta).\n\n**2. Price & payment.** Prices in EUR, excluding VAT; 21 % is added. Payment via Stripe (card, SEPA). The Stripe charge includes VAT. Invoice issued separately and sent by email.\n\n**3. Setup.** Includes interview, configuration, testing, delivery. Estimated 5-10 business days from interview. Delays due to missing client info not Engrana's fault.\n\n**4. Monthly fee.** Service access, hosting, updates, retraining (Concierge), email support (reply < 24h business days). No custom development.\n\n**5. Pilot price.** 50 % off setup and first 6 monthly fees in exchange for: (a) monthly written feedback, (b) permission to cite as real case (anonymized if preferred). No lock-in.\n\n**6. Termination.** Either party with 30 days notice by email. Current month fee non-refundable. Setup non-refundable (work done).\n\n**7. Liability.** Engrana doesn't guarantee 100 % uptime (depends on WhatsApp/Meta, OpenFreeMap, OpenStreetMap, Stripe). Liability cap: amount paid in last 12 months. Not liable for client decisions based on Service (routes, budgets, AI replies).\n\n**8. Data.** Client is controller. Engrana is processor (data processing agreement: signed upon hiring — PENDING).\n\n**9. Law & jurisdiction.** Spanish law. Courts of Inca (Mallorca) or client's domicile (consumer).\n\n**10. Contact:** info@engrana-mallorca.com",
+        "de": "**1. Gegenstand.** Beauftragung von «KI-Concierge», «Hochzeitsrechner», «Fahrradrouten» (die «Leistung») durch Engrana (Jaume Moranta).\n\n**2. Preis & Zahlung.** Preise in EUR, zzgl. MwSt.; 21 % werden hinzugerechnet. Zahlung via Stripe (Karte, SEPA). Die Stripe-Belastung enthält die MwSt. Rechnung wird separat ausgestellt und per E-Mail versandt.\n\n**3. Einrichtung.** Enthält Interview, Konfiguration, Test, Übergabe. Geschätzt 5-10 Werktage ab Interview. Verzögerungen durch fehlende Kundeninfos nicht Engranas Verantwortung.\n\n**4. Monatsgebühr.** Leistungszugang, Hosting, Updates, Neutraining (Concierge), E-Mail-Support (Antwort < 24h Werktage). Keine Individualentwicklung.\n\n**5. Pilotpreis.** 50 % Rabatt auf Einrichtung und erste 6 Monatsgebühren gegen: (a) monatliches schriftliches Feedback, (b) Erlaubnis als Referenzfall (anonymisiert wenn gewünscht). Keine Bindung.\n\n**6. Kündigung.** Jede Partei mit 30 Tagen Frist per E-Mail. Laufender Monatsbeitrag nicht erstattbar. Einrichtung nicht erstattbar (erbrachte Leistung).\n\n**7. Haftung.** Engrana garantiert nicht 100 % Verfügbarkeit (abhängig von WhatsApp/Meta, OpenFreeMap, OpenStreetMap, Stripe). Haftungshöhe: gezahlter Betrag letzte 12 Monate. Keine Haftung für Kundenentscheidungen basierend auf der Leistung (Routen, Budgets, KI-Antworten).\n\n**8. Daten.** Kunde ist Verantwortlicher. Engrana ist Auftragsverarbeiter (Auftragsverarbeitungsvertrag: wird bei Beauftragung unterzeichnet — PENDING).\n\n**9. Recht & Gerichtsstand.** Spanisches Recht. Gerichte Inca (Mallorca) oder Wohnsitz des Kunden (Verbraucher).\n\n**10. Kontakt:** info@engrana-mallorca.com"
+      }
+    }
+  },
+  "herramientaEnlaces": {
+    "titulo": {
+      "es": "Generador de enlaces personalizados",
+      "en": "Personalized link generator",
+      "de": "Personalisierter Link-Generator"
+    },
+    "subtitulo": {
+      "es": "Crea el enlace con `?ref=` y `?n=` para un negocio concreto. Te da QR, mensajes listos y tracking automático.",
+      "en": "Create link with `?ref=` and `?n=` for a specific business. Gives you QR, ready messages, automatic tracking.",
+      "de": "Erstelle Link mit `?ref=` und `?n=` für ein konkretes Unternehmen. Gibt QR, fertige Nachrichten, automatisches Tracking."
+    },
+    "campos": {
+      "nombre": {
+        "es": "Nombre del negocio (para ?n=)",
+        "en": "Business name (for ?n=)",
+        "de": "Unternehmensname (für ?n=)"
+      },
+      "producto": {
+        "es": "Producto",
+        "en": "Product",
+        "de": "Produkt"
+      },
+      "idioma": {
+        "es": "Idioma de la demo",
+        "en": "Demo language",
+        "de": "Demo-Sprache"
+      }
+    },
+    "botonGenerar": {
+      "es": "Generar enlace y QR",
+      "en": "Generate link & QR",
+      "de": "Link & QR erzeugen"
+    },
+    "resultados": {
+      "enlace": {
+        "es": "Enlace personalizado",
+        "en": "Personalized link",
+        "de": "Personalisierter Link"
+      },
+      "qr": {
+        "es": "Código QR (descarga PNG)",
+        "en": "QR code (download PNG)",
+        "de": "QR-Code (PNG herunterladen)"
+      },
+      "copiar": {
+        "es": "Copiar",
+        "en": "Copy",
+        "de": "Kopieren"
+      },
+      "descargar": {
+        "es": "Descargar PNG",
+        "en": "Download PNG",
+        "de": "PNG herunterladen"
+      },
+      "ref": {
+        "es": "Ref. generado",
+        "en": "Generated ref",
+        "de": "Generierte Ref"
+      },
+      "copiarFila": {
+        "es": "Copiar fila para seguimiento",
+        "en": "Copy row for tracking",
+        "de": "Zeile für Tracking kopieren"
+      }
+    },
+    "mensajes": {
+      "linkedin": {
+        "es": "Mensaje LinkedIn (nota de conexión + primer mensaje)",
+        "en": "LinkedIn message (connection note + first message)",
+        "de": "LinkedIn-Nachricht (Verbindungsnotiz + erste Nachricht)"
+      },
+      "instagram": {
+        "es": "Respuesta a story / DM Instagram",
+        "en": "Instagram story reply / DM",
+        "de": "Instagram Story-Antwort / DM"
+      },
+      "whatsapp": {
+        "es": "Mensaje WhatsApp (si ellos escriben primero)",
+        "en": "WhatsApp message (if they write first)",
+        "de": "WhatsApp-Nachricht (falls sie zuerst schreiben)"
+      }
+    },
+    "plantillas": {
+      "linkedin": {
+        "es": "Hola {nombre}, he preparado una demo de {producto} ({sector}) para vosotros. {url} ¿Os parece bien si os la enseño 2 min?",
+        "en": "Hi {nombre}, I've prepared a demo of {producto} ({sector}) for you. {url} Shall I show you in 2 min?",
+        "de": "Hallo {nombre}, ich habe eine Demo von {producto} ({sector}) für Sie vorbereitet. {url} Soll ich sie Ihnen in 2 Min. zeigen?"
+      },
+      "instagram": {
+        "es": "Hola {nombre}! 👋 He preparado una demo de {producto} para {sector}. {url} ¿Queréis verla?",
+        "en": "Hi {nombre}! 👋 I've prepared a demo of {producto} for {sector}. {url} Want to see it?",
+        "de": "Hallo {nombre}! 👋 Ich habe eine Demo von {producto} für {sector} vorbereitet. {url} Möchten Sie sie sehen?"
+      },
+      "whatsapp": {
+        "es": "Hola {nombre}, te paso la demo de {producto} que te comentaba: {url} Cualquier duda, aquí estoy.",
+        "en": "Hi {nombre}, here's the demo of {producto} we talked about: {url} Let me know if you have any questions.",
+        "de": "Hallo {nombre}, hier ist die Demo von {producto}, über die wir sprachen: {url} Bei Fragen einfach melden."
+      }
+    },
+    "aviso": {
+      "es": "Página interna: no aparece en buscadores, pero cualquiera con la dirección puede abrirla. No la compartas.",
+      "en": "Internal page: not in search engines, but anyone with the address can open it. Do not share.",
+      "de": "Interne Seite: nicht in Suchmaschinen, aber jeder mit der Adresse kann sie öffnen. Nicht teilen."
+    }
+  },
+  "error404": {
+    "titulo": {
+      "es": "Página no encontrada",
+      "en": "Page not found",
+      "de": "Seite nicht gefunden"
+    },
+    "mensaje": {
+      "es": "Lo sentimos, esa página no existe. Puede que el enlace tenga un error o la página se haya movido.",
+      "en": "Sorry, that page doesn't exist. The link may be wrong or the page moved.",
+      "de": "Sorry, diese Seite existiert nicht. Der Link könnte falsch sein oder die Seite wurde verschoben."
+    },
+    "enlacePortada": {
+      "es": "Volver a la portada",
+      "en": "Back to home",
+      "de": "Zurück zur Startseite"
+    }
+  },
+  "comunes": {
+    "cargando": {
+      "es": "Cargando…",
+      "en": "Loading…",
+      "de": "Laden…"
+    },
+    "error": {
+      "es": "Ha ocurrido un error. Inténtalo de nuevo.",
+      "en": "An error occurred. Please try again.",
+      "de": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut."
+    },
+    "enviando": {
+      "es": "Enviando…",
+      "en": "Sending…",
+      "de": "Senden…"
+    },
+    "enviado": {
+      "es": "Enviado correctamente",
+      "en": "Sent successfully",
+      "de": "Erfolgreich gesendet"
+    },
+    "cerrar": {
+      "es": "Cerrar",
+      "en": "Close",
+      "de": "Schließen"
+    },
+    "idioma": {
+      "es": "Idioma",
+      "en": "Language",
+      "de": "Sprache"
+    },
+    "navPrincipal": {
+      "es": "Navegación principal",
+      "en": "Main navigation",
+      "de": "Hauptnavigation"
+    },
+    "navLegal": {
+      "es": "Enlaces legales",
+      "en": "Legal links",
+      "de": "Rechtliche Links"
+    },
+    "navInicio": {
+      "es": "Inicio",
+      "en": "Home",
+      "de": "Start"
+    },
+    "selectPlaceholder": {
+      "es": "— Selecciona —",
+      "en": "— Select —",
+      "de": "— Auswählen —"
+    },
+    "demoPlaceholder": {
+      "es": "Finca Son Oliver",
+      "en": "Son Oliver Estate",
+      "de": "Finca Son Oliver"
+    },
+    "whatsappText": {
+      "es": "Hola, he visto {producto} en vuestra web y quiero más información",
+      "en": "Hi, I saw {producto} on your website and want more info",
+      "de": "Hallo, ich habe {producto} auf eurer Website gesehen und möchte mehr Infos"
+    }
+  }
+}
