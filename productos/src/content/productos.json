@@ -2,6 +2,11 @@
   "productos": [
     {
       "id": "concierge",
+      "nombre": {
+        "es": "Concierge de WhatsApp para alojamientos",
+        "en": "WhatsApp Concierge for Lodging",
+        "de": "WhatsApp Concierge für Beherbergung"
+      },
       "slug": {
         "es": "concierge",
         "en": "concierge",
@@ -176,6 +181,11 @@
     },
     {
       "id": "simulador",
+      "nombre": {
+        "es": "Simulador de presupuesto de boda",
+        "en": "Wedding Budget Calculator",
+        "de": "Hochzeitsbudget-Rechner"
+      },
       "slug": {
         "es": "simulador",
         "en": "wedding-calculator",
@@ -341,6 +351,11 @@
     },
     {
       "id": "rutas",
+      "nombre": {
+        "es": "Rutas ciclistas para hoteles",
+        "en": "Cycling Routes for Hotels",
+        "de": "Fahrradrouten für Hotels"
+      },
       "slug": {
         "es": "rutas",
         "en": "cycling-routes",
