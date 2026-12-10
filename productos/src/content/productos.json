@@ -2,17 +2,34 @@
   "productos": [
     {
       "id": "concierge",
-      "slug": { "es": "concierge", "en": "concierge", "de": "concierge" },
+      "slug": {
+        "es": "concierge",
+        "en": "concierge",
+        "de": "concierge"
+      },
       "orden": 1,
-      "sector": { "es": "Alojamiento y bodas", "en": "Lodging & weddings", "de": "Beherbergung & Hochzeiten" },
+      "sector": {
+        "es": "Alojamiento y bodas",
+        "en": "Lodging & weddings",
+        "de": "Beherbergung & Hochzeiten"
+      },
       "icono": "💬",
       "problema": {
         "es": "Tu huésped te escribe a las 23 h en alemán: «¿Dónde compramos pan sin gluten?», «Taxi al aeropuerto a las 5», «¿Ruta bici para niños?». Tú duermes. La recepción está cerrada. Mañana igual.",
         "en": "Your guest messages at 11 PM in German: «Where to buy gluten-free bread?», «Taxi to airport at 5», «Bike route for kids?». You're asleep. Reception closed. Same tomorrow.",
         "de": "Dein Gast schreibt um 23 Uhr auf Deutsch: «Wo gibt's glutenfreies Brot?», «Taxi zum Flughafen um 5», «Fahrradroute für Kinder?». Du schläfst. Rezeption geschlossen. Morgen das Gleiche."
       },
-      "precioPiloto": { "setup": 450, "mensual": 60, "meses": 6, "iva": 21 },
-      "precioNormal": { "setup": 900, "mensual": 120, "iva": 21 },
+      "precioPiloto": {
+        "setup": 450,
+        "mensual": 60,
+        "meses": 6,
+        "iva": 21
+      },
+      "precioNormal": {
+        "setup": 900,
+        "mensual": 120,
+        "iva": 21
+      },
       "incluye": {
         "es": [
           "Asistente WhatsApp Business 24/7 (ES/EN/DE/CA)",
@@ -55,35 +72,138 @@
       },
       "demo": {
         "tipo": "chat",
-        "fincaDemo": { "es": "Finca Son Oliver", "en": "Son Oliver Estate", "de": "Finca Son Oliver" },
-        "idiomasChat": ["es", "en", "de", "ca"],
+        "fincaDemo": {
+          "es": "Finca Son Oliver",
+          "en": "Son Oliver Estate",
+          "de": "Finca Son Oliver"
+        },
+        "idiomasChat": [
+          "es",
+          "en",
+          "de",
+          "ca"
+        ],
         "preguntasEjemplo": {
-          "es": ["Desayuno", "Piscina", "WiFi", "Salida", "Taxi aeropuerto", "Farmacia", "Pan sin gluten", "Rutas bici", "Playa", "Cena"],
-          "en": ["Breakfast", "Pool", "WiFi", "Checkout", "Airport taxi", "Pharmacy", "Gluten-free bread", "Bike routes", "Beach", "Dinner"],
-          "de": ["Frühstück", "Pool", "WLAN", "Checkout", "Flughafen-Taxi", "Apotheke", "Glutenfreies Brot", "Fahrradrouten", "Strand", "Abendessen"],
-          "ca": ["Esmorzar", "Piscina", "WiFi", "Sortida", "Taxi aeroport", "Farmàcia", "Pa sense gluten", "Rutes bici", "Platja", "Sopar"]
+          "es": [
+            "Desayuno",
+            "Piscina",
+            "WiFi",
+            "Salida",
+            "Taxi aeropuerto",
+            "Farmacia",
+            "Pan sin gluten",
+            "Rutas bici",
+            "Playa",
+            "Cena"
+          ],
+          "en": [
+            "Breakfast",
+            "Pool",
+            "WiFi",
+            "Checkout",
+            "Airport taxi",
+            "Pharmacy",
+            "Gluten-free bread",
+            "Bike routes",
+            "Beach",
+            "Dinner"
+          ],
+          "de": [
+            "Frühstück",
+            "Pool",
+            "WLAN",
+            "Checkout",
+            "Flughafen-Taxi",
+            "Apotheke",
+            "Glutenfreies Brot",
+            "Fahrradrouten",
+            "Strand",
+            "Abendessen"
+          ],
+          "ca": [
+            "Esmorzar",
+            "Piscina",
+            "WiFi",
+            "Sortida",
+            "Taxi aeroport",
+            "Farmàcia",
+            "Pa sense gluten",
+            "Rutes bici",
+            "Platja",
+            "Sopar"
+          ]
         }
       },
       "faq": [
-        { "p": { "es": "¿Qué pasa con los datos de mis huéspedes?", "en": "What about guest data?", "de": "Was passiert mit Gästedaten?" }, "r": { "es": "Los mensajes pasan por WhatsApp Business (Meta) y por el proveedor de IA que te indicaremos por escrito antes de contratar. Firmamos contigo un contrato de encargado de tratamiento.", "en": "Messages go through WhatsApp Business (Meta) and the AI provider we'll indicate in writing before contracting. We sign a data processing agreement with you.", "de": "Nachrichten laufen über WhatsApp Business (Meta) und den KI-Anbieter, den wir Ihnen schriftlich vor Vertragsschluss nennen. Wir schließen einen Auftragsverarbeitungsvertrag mit Ihnen." } },
-        { "p": { "es": "¿Y si la IA dice algo incorrecto?", "en": "What if the AI says something wrong?", "de": "Was passiert, wenn die KI etwas Falsches sagt?" }, "r": { "es": "La demo usa respuestas preparadas. En producción, la IA solo responde con tu información verificada. Temas delicados (precios, cancelaciones, quejas) siempre avisan a tu móvil para que respondas tú.", "en": "Demo uses prepared answers. In production, AI only answers with your verified info. Sensitive topics (prices, cancellations, complaints) always alert your mobile for you to reply.", "de": "Demo nutzt vorbereitete Antworten. In Produktion antwortet KI nur mit Ihren geprüften Infos. Sensible Themen (Preise, Stornierungen, Beschwerden) alarmieren immer Ihr Handy zur eigenen Antwort." } },
-        { "p": { "es": "¿Puedo darme de baja?", "en": "Can I cancel?", "de": "Kann ich kündigen?" }, "r": { "es": "Sí, en cualquier momento con 30 días de aviso por email. La cuota del mes en curso no es reembolsable. La puesta en marcha no es reembolsable (trabajo ya hecho).", "en": "Yes, anytime with 30 days email notice. Current month fee non-refundable. Setup fee non-refundable (work already done).", "de": "Ja, jederzeit mit 30 Tagen E-Mail-Frist. Laufender Monatsbeitrag nicht erstattbar. Einrichtungsgebühr nicht erstattbar (bereits erbrachte Leistung)." } }
+        {
+          "p": {
+            "es": "¿Qué pasa con los datos de mis huéspedes?",
+            "en": "What about guest data?",
+            "de": "Was passiert mit Gästedaten?"
+          },
+          "r": {
+            "es": "Los mensajes pasan por WhatsApp Business (Meta) y por el proveedor de IA que te indicaremos por escrito antes de contratar. Firmamos contigo un contrato de encargado de tratamiento.",
+            "en": "Messages go through WhatsApp Business (Meta) and the AI provider we'll indicate in writing before contracting. We sign a data processing agreement with you.",
+            "de": "Nachrichten laufen über WhatsApp Business (Meta) und den KI-Anbieter, den wir Ihnen schriftlich vor Vertragsschluss nennen. Wir schließen einen Auftragsverarbeitungsvertrag mit Ihnen."
+          }
+        },
+        {
+          "p": {
+            "es": "¿Y si la IA dice algo incorrecto?",
+            "en": "What if the AI says something wrong?",
+            "de": "Was passiert, wenn die KI etwas Falsches sagt?"
+          },
+          "r": {
+            "es": "La demo usa respuestas preparadas. En producción, la IA solo responde con tu información verificada. Temas delicados (precios, cancelaciones, quejas) siempre avisan a tu móvil para que respondas tú.",
+            "en": "Demo uses prepared answers. In production, AI only answers with your verified info. Sensitive topics (prices, cancellations, complaints) always alert your mobile for you to reply.",
+            "de": "Demo nutzt vorbereitete Antworten. In Produktion antwortet KI nur mit Ihren geprüften Infos. Sensible Themen (Preise, Stornierungen, Beschwerden) alarmieren immer Ihr Handy zur eigenen Antwort."
+          }
+        },
+        {
+          "p": {
+            "es": "¿Puedo darme de baja?",
+            "en": "Can I cancel?",
+            "de": "Kann ich kündigen?"
+          },
+          "r": {
+            "es": "Sí, en cualquier momento con 30 días de aviso por email. La cuota del mes en curso no es reembolsable. La puesta en marcha no es reembolsable (trabajo ya hecho).",
+            "en": "Yes, anytime with 30 days email notice. Current month fee non-refundable. Setup fee non-refundable (work already done).",
+            "de": "Ja, jederzeit mit 30 Tagen E-Mail-Frist. Laufender Monatsbeitrag nicht erstattbar. Einrichtungsgebühr nicht erstattbar (bereits erbrachte Leistung)."
+          }
+        }
       ],
       "nuevo": true
     },
     {
       "id": "simulador",
-      "slug": { "es": "simulador", "en": "wedding-calculator", "de": "hochzeits-rechner" },
+      "slug": {
+        "es": "simulador",
+        "en": "wedding-calculator",
+        "de": "hochzeits-rechner"
+      },
       "orden": 2,
-      "sector": { "es": "Bodas y fincas", "en": "Weddings & venues", "de": "Hochzeiten & Locations" },
+      "sector": {
+        "es": "Bodas y fincas",
+        "en": "Weddings & venues",
+        "de": "Hochzeiten & Locations"
+      },
       "icono": "💍",
       "problema": {
         "es": "Parejas internacionales piden presupuesto a 10 fincas. Reciben PDFs genéricos, no entienden qué incluye cada euro, y dejan de responder. Pierdes la boda antes de enseñar la finca.",
         "en": "International couples request quotes from 10 venues. They get generic PDFs, don't understand what each euro includes, and ghost you. You lose the wedding before showing the venue.",
         "de": "Internationale Paare fragen 10 Locations an. Sie erhalten generische PDFs, verstehen nicht, was jeder Euro beinhaltet, und melden sich nicht mehr. Sie verlieren die Hochzeit, bevor Sie die Location zeigen."
       },
-      "precioPiloto": { "setup": 600, "mensual": 50, "meses": 6, "iva": 21 },
-      "precioNormal": { "setup": 1200, "mensual": 100, "iva": 21 },
+      "precioPiloto": {
+        "setup": 600,
+        "mensual": 50,
+        "meses": 6,
+        "iva": 21
+      },
+      "precioNormal": {
+        "setup": 1200,
+        "mensual": 100,
+        "iva": 21
+      },
       "incluye": {
         "es": [
           "Calculadora web interactiva con tu marca: fecha, invitados, ceremonia, menú, barra libre, alojamiento, extras (foto, vídeo, dron, fuegos, bus)",
@@ -126,18 +246,52 @@
       },
       "demo": {
         "tipo": "calculadora",
-        "fincaDemo": { "es": "Finca Son Oliver", "en": "Son Oliver Estate", "de": "Finca Son Oliver" },
+        "fincaDemo": {
+          "es": "Finca Son Oliver",
+          "en": "Son Oliver Estate",
+          "de": "Finca Son Oliver"
+        },
         "temporadas": {
-          "baja": { "meses": [1,2,3,11,12], "factor": 0.85 },
-          "media": { "meses": [4,5,10], "factor": 1.0 },
-          "alta": { "meses": [6,7,8,9], "factor": 1.25 }
+          "baja": {
+            "meses": [
+              1,
+              2,
+              3,
+              11,
+              12
+            ],
+            "factor": 0.85
+          },
+          "media": {
+            "meses": [
+              4,
+              5,
+              10
+            ],
+            "factor": 1
+          },
+          "alta": {
+            "meses": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "factor": 1.25
+          }
         },
         "preciosBase": {
           "ceremonia": 800,
           "menuPorPersona": 120,
           "barraLibreHora": 15,
           "alojamientoPorHabitacion": 180,
-          "extras": { "foto": 1200, "video": 1500, "dron": 400, "fuegos": 600, "bus": 350 }
+          "extras": {
+            "foto": 1200,
+            "video": 1500,
+            "dron": 400,
+            "fuegos": 600,
+            "bus": 350
+          }
         },
         "avisos": {
           "es": "Precios de ejemplo, no son tarifas de ninguna finca real. La versión final usa tus precios reales.",
@@ -146,25 +300,75 @@
         }
       },
       "faq": [
-        { "p": { "es": "¿El PDF lo genera la web o hace falta un programa?", "en": "Does the web generate the PDF or need software?", "de": "Erzeugt das Web das PDF oder braucht man Software?" }, "r": { "es": "Usa la impresión nativa del navegador (Ctrl+P / Cmd+P → Guardar como PDF). Sin librerías externas, sin coste, funciona en móvil y ordenador.", "en": "Uses native browser print (Ctrl+P / Cmd+P → Save as PDF). No external libraries, no cost, works on mobile and desktop.", "de": "Nutzt nativen Browser-Druck (Strg+P / Cmd+P → Als PDF speichern). Keine externen Bibliotheken, kein Kosten, funktioniert auf Mobil und Desktop." } },
-        { "p": { "es": "¿Los leads llegan a mi CRM actual?", "en": "Do leads go to my current CRM?", "de": "Kommen Leads in mein aktuelles CRM?" }, "r": { "es": "Sí. El formulario envía a una hoja de Google Sheets y desde ahí puedes conectar con Make/n8n a tu CRM, o te la enviamos por email.", "en": "Yes. Form submits to a Google Sheet and from there you can connect via Make/n8n to your CRM, or we email it to you.", "de": "Ja. Formular sendet an ein Google Sheet und von dort via Make/n8n in Ihr CRM, oder wir mailen es Ihnen." } },
-        { "p": { "es": "¿Puedo cambiar precios yo mismo?", "en": "Can I change prices myself?", "de": "Kann ich Preise selbst ändern?" }, "r": { "es": "Sí. Editas un archivo JSON (te enseñamos) o nos lo pides y lo hacemos en 10 min. Incluido en la cuota.", "en": "Yes. You edit a JSON file (we show you) or ask us and we do it in 10 min. Included in monthly fee.", "de": "Ja. Sie bearbeiten eine JSON-Datei (wir zeigen Ihnen wie) oder bitten uns, wir machen es in 10 Min. In Monatsgebühr enthalten." } }
+        {
+          "p": {
+            "es": "¿El PDF lo genera la web o hace falta un programa?",
+            "en": "Does the web generate the PDF or need software?",
+            "de": "Erzeugt das Web das PDF oder braucht man Software?"
+          },
+          "r": {
+            "es": "Usa la impresión nativa del navegador (Ctrl+P / Cmd+P → Guardar como PDF). Sin librerías externas, sin coste, funciona en móvil y ordenador.",
+            "en": "Uses native browser print (Ctrl+P / Cmd+P → Save as PDF). No external libraries, no cost, works on mobile and desktop.",
+            "de": "Nutzt nativen Browser-Druck (Strg+P / Cmd+P → Als PDF speichern). Keine externen Bibliotheken, kein Kosten, funktioniert auf Mobil und Desktop."
+          }
+        },
+        {
+          "p": {
+            "es": "¿Los leads llegan a mi CRM actual?",
+            "en": "Do leads go to my current CRM?",
+            "de": "Kommen Leads in mein aktuelles CRM?"
+          },
+          "r": {
+            "es": "Sí. El formulario envía a una hoja de Google Sheets y desde ahí puedes conectar con Make/n8n a tu CRM, o te la enviamos por email.",
+            "en": "Yes. Form submits to a Google Sheet and from there you can connect via Make/n8n to your CRM, or we email it to you.",
+            "de": "Ja. Formular sendet an ein Google Sheet und von dort via Make/n8n in Ihr CRM, oder wir mailen es Ihnen."
+          }
+        },
+        {
+          "p": {
+            "es": "¿Puedo cambiar precios yo mismo?",
+            "en": "Can I change prices myself?",
+            "de": "Kann ich Preise selbst ändern?"
+          },
+          "r": {
+            "es": "Sí. Editas un archivo JSON (te enseñamos) o nos lo pides y lo hacemos en 10 min. Incluido en la cuota.",
+            "en": "Yes. You edit a JSON file (we show you) or ask us and we do it in 10 min. Included in monthly fee.",
+            "de": "Ja. Sie bearbeiten eine JSON-Datei (wir zeigen Ihnen wie) oder bitten uns, wir machen es in 10 Min. In Monatsgebühr enthalten."
+          }
+        }
       ],
       "nuevo": true
     },
     {
       "id": "rutas",
-      "slug": { "es": "rutas", "en": "cycling-routes", "de": "fahrradrouten" },
+      "slug": {
+        "es": "rutas",
+        "en": "cycling-routes",
+        "de": "fahrradrouten"
+      },
       "orden": 3,
-      "sector": { "es": "Hoteles bike-friendly y alquiler", "en": "Bike-friendly hotels & rental", "de": "Fahrradfreundliche Hotels & Verleih" },
+      "sector": {
+        "es": "Hoteles bike-friendly y alquiler",
+        "en": "Bike-friendly hotels & rental",
+        "de": "Fahrradfreundliche Hotels & Verleih"
+      },
       "icono": "🚴",
       "problema": {
         "es": "Ciclistas alemanes/británicos preguntan en recepción: «Ruta 80 km, 1000 m desnivel, buen café, poco tráfico». Recepción imprime un PDF genérico. El ciclista se va decepcionado. Pierdes alquiler, lavandería, fidelidad.",
         "en": "German/UK cyclists ask at reception: «80 km, 1000 m elevation, good coffee, low traffic». Reception prints a generic PDF. Cyclist leaves disappointed. You lose rental, laundry, loyalty.",
         "de": "Deutsche/UK-Radfahrer fragen an der Rezeption: «80 km, 1000 Hm, gutes Café, wenig Verkehr». Rezeption druckt ein Standard-PDF. Radfahrer geht enttäuscht. Sie verlieren Verleih, Wäsche, Treue."
       },
-      "precioPiloto": { "setup": 0, "mensual": 75, "meses": 6, "iva": 21 },
-      "precioNormal": { "setup": 0, "mensual": 150, "iva": 21 },
+      "precioPiloto": {
+        "setup": 0,
+        "mensual": 75,
+        "meses": 6,
+        "iva": 21
+      },
+      "precioNormal": {
+        "setup": 0,
+        "mensual": 150,
+        "iva": 21
+      },
       "incluye": {
         "es": [
           "Widget marca blanca para tu web + QR en recepción: elige perfil (llano, suave, puerto, épico) → ruta curada al instante",
@@ -207,16 +411,73 @@
       },
       "demo": {
         "tipo": "mapa",
-        "rutasArchivos": ["bahia-cafe.json", "pla-interior.json", "formentor.json", "lluc.json"],
+        "rutasArchivos": [
+          "bahia-cafe.json",
+          "pla-interior.json",
+          "formentor.json",
+          "lluc.json"
+        ],
         "perfiles": [
-          { "id": "llano", "label": { "es": "Llano / costa", "en": "Flat / coastal", "de": "Flach / Küste" }, "kmMin": 30, "kmMax": 60, "desnivelMax": 300, "archivo": "bahia-cafe.json" },
-          { "id": "suave", "label": { "es": "Suave / interior", "en": "Rolling / inland", "de": "Wellig / Inland" }, "kmMin": 50, "kmMax": 80, "desnivelMax": 600, "archivo": "pla-interior.json" },
-          { "id": "puerto", "label": { "es": "Puerto / montaña", "en": "Mountain / climb", "de": "Berg / Anstieg" }, "kmMin": 60, "kmMax": 100, "desnivelMax": 1200, "archivo": "formentor.json" },
-          { "id": "epico", "label": { "es": "Épico / gran fondo", "en": "Epic / gran fondo", "de": "Episch / Gran Fondo" }, "kmMin": 80, "kmMax": 130, "desnivelMax": 2000, "archivo": "lluc.json" }
+          {
+            "id": "llano",
+            "label": {
+              "es": "Llano / costa",
+              "en": "Flat / coastal",
+              "de": "Flach / Küste"
+            },
+            "kmMin": 30,
+            "kmMax": 60,
+            "desnivelMax": 300,
+            "archivo": "bahia-cafe.json"
+          },
+          {
+            "id": "suave",
+            "label": {
+              "es": "Suave / interior",
+              "en": "Rolling / inland",
+              "de": "Wellig / Inland"
+            },
+            "kmMin": 50,
+            "kmMax": 80,
+            "desnivelMax": 600,
+            "archivo": "pla-interior.json"
+          },
+          {
+            "id": "puerto",
+            "label": {
+              "es": "Puerto / montaña",
+              "en": "Mountain / climb",
+              "de": "Berg / Anstieg"
+            },
+            "kmMin": 60,
+            "kmMax": 100,
+            "desnivelMax": 1200,
+            "archivo": "formentor.json"
+          },
+          {
+            "id": "epico",
+            "label": {
+              "es": "Épico / gran fondo",
+              "en": "Epic / gran fondo",
+              "de": "Episch / Gran Fondo"
+            },
+            "kmMin": 80,
+            "kmMax": 130,
+            "desnivelMax": 2000,
+            "archivo": "lluc.json"
+          }
         ],
         "planB": {
-          "tramontana": { "es": "Días de tramontana fuerte: ruta por el interior (Pla) más resguardada, evita costa norte y cabos expuestos.", "en": "Strong tramontana days: inland route (Pla) more sheltered, avoids north coast and exposed capes.", "de": "Starke Tramontana-Tage: Inlandroute (Pla) windgeschützter, meidet Nordküste und exponierte Kaps." },
-          "lluvia": { "es": "Lluvia prevista: ruta más corta por pueblos con cafeterías cubiertas, evita descensos técnicos mojados.", "en": "Rain forecast: shorter route through villages with covered cafés, avoids wet technical descents.", "de": "Regen vorhergesagt: kürzere Route durch Dörfer mit überdachten Cafés, meidet nasse technische Abfahrten." }
+          "tramontana": {
+            "es": "Días de tramontana fuerte: ruta por el interior (Pla) más resguardada, evita costa norte y cabos expuestos.",
+            "en": "Strong tramontana days: inland route (Pla) more sheltered, avoids north coast and exposed capes.",
+            "de": "Starke Tramontana-Tage: Inlandroute (Pla) windgeschützter, meidet Nordküste und exponierte Kaps."
+          },
+          "lluvia": {
+            "es": "Lluvia prevista: ruta más corta por pueblos con cafeterías cubiertas, evita descensos técnicos mojados.",
+            "en": "Rain forecast: shorter route through villages with covered cafés, avoids wet technical descents.",
+            "de": "Regen vorhergesagt: kürzere Route durch Dörfer mit überdachten Cafés, meidet nasse technische Abfahrten."
+          }
         },
         "avisos": {
           "es": "Rutas generadas con datos abiertos (OpenStreetMap + SRTM). Verifica siempre el recorrido en terreno antes de salir. No nos hacemos responsables de cortes, tráfico o estado del firme.",
@@ -225,17 +486,122 @@
         }
       },
       "faq": [
-        { "p": { "es": "¿Funciona sin cobertura en la montaña?", "en": "Does it work without coverage in mountains?", "de": "Funktioniert es ohne Empfang in den Bergen?" }, "r": { "es": "El widget genera la ruta online. El ciclista descarga el .gpx y lo sigue en su GPS/celular sin cobertura. El mapa en recepción sí necesita internet.", "en": "Widget generates route online. Cyclist downloads .gpx and follows on GPS/phone offline. Reception map needs internet.", "de": "Widget generiert Route online. Radfahrer lädt .gpx herunter und folgt auf GPS/Handy offline. Kartenanzeige an Rezeption braucht Internet." } },
-        { "p": { "es": "¿Y si el ciclista se pierde?", "en": "What if cyclist gets lost?", "de": "Was passiert, wenn sich der Radfahrer verfährt?" }, "r": { "es": "El .gpx carga en cualquier GPS o app (Garmin, Wahoo, Komoot, móvil). Además, la ruta pasa por pueblos con cobertura.", "en": "The .gpx loads in any GPS or app (Garmin, Wahoo, Komoot, phone). Route also passes through villages with coverage.", "de": "Das .gpx lädt in jedem GPS oder App (Garmin, Wahoo, Komoot, Handy). Route führt auch durch Dörfer mit Empfang." } },
-        { "p": { "es": "¿Puedo añadir mis propias paradas (mi café, mi tienda)?", "en": "Can I add my own stops (my café, my shop)?", "de": "Kann ich eigene Stopps hinzufügen (mein Café, mein Laden)?" }, "r": { "es": "Sí. Nos pasas la lista (nombre, coordenadas, tipo) y la integramos en tu widget. Incluido en la cuota.", "en": "Yes. Send us the list (name, coordinates, type) and we integrate it in your widget. Included in fee.", "de": "Ja. Senden Sie uns die Liste (Name, Koordinaten, Typ) und wir integrieren sie in Ihr Widget. In Gebühr enthalten." } }
+        {
+          "p": {
+            "es": "¿Funciona sin cobertura en la montaña?",
+            "en": "Does it work without coverage in mountains?",
+            "de": "Funktioniert es ohne Empfang in den Bergen?"
+          },
+          "r": {
+            "es": "El widget genera la ruta online. El ciclista descarga el .gpx y lo sigue en su GPS o móvil sin cobertura. El mapa en recepción sí necesita internet.",
+            "en": "Widget generates route online. Cyclist downloads .gpx and follows on GPS or phone offline. Reception map needs internet.",
+            "de": "Widget generiert Route online. Radfahrer lädt .gpx herunter und folgt auf GPS oder Handy offline. Kartenanzeige an Rezeption braucht Internet."
+          }
+        },
+        {
+          "p": {
+            "es": "¿Y si el ciclista se pierde?",
+            "en": "What if cyclist gets lost?",
+            "de": "Was passiert, wenn sich der Radfahrer verfährt?"
+          },
+          "r": {
+            "es": "El .gpx carga en cualquier GPS o app (Garmin, Wahoo, Komoot, móvil). Además, la ruta pasa por pueblos con cobertura.",
+            "en": "The .gpx loads in any GPS or app (Garmin, Wahoo, Komoot, phone). Route also passes through villages with coverage.",
+            "de": "Das .gpx lädt in jedem GPS oder App (Garmin, Wahoo, Komoot, Handy). Route führt auch durch Dörfer mit Empfang."
+          }
+        },
+        {
+          "p": {
+            "es": "¿Puedo añadir mis propias paradas (mi café, mi tienda)?",
+            "en": "Can I add my own stops (my café, my shop)?",
+            "de": "Kann ich eigene Stopps hinzufügen (mein Café, mein Laden)?"
+          },
+          "r": {
+            "es": "Sí. Nos pasas la lista (nombre, coordenadas, tipo) y la integramos en tu widget. Incluido en la cuota.",
+            "en": "Yes. Send us the list (name, coordinates, type) and we integrate it in your widget. Included in fee.",
+            "de": "Ja. Senden Sie uns die Liste (Name, Koordinaten, Typ) und wir integrieren sie in Ihr Widget. In Gebühr enthalten."
+          }
+        }
       ],
       "nuevo": true
     }
   ],
   "proximamente": [
-    { "id": "urbanismo", "titulo": { "es": "Validador urbanístico «¿Puedo construir aquí?»", "en": "Planning validator «Can I build here?»", "de": "Bauprüfung «Darf ich hier bauen?»" }, "sector": { "es": "Inmobiliarias de extranjeros", "en": "Foreign buyer agencies", "de": "Makler für Auslandskäufer" }, "descripcion": { "es": "Informe automático (referencia catastral → clasificación, edificabilidad, protecciones, suministros, acceso, riesgo). EN/DE/ES. Responsabilidad legal: en validación.", "en": "Auto report (cadastral ref → classification, buildability, protections, utilities, access, risk). EN/DE/ES. Legal liability: under validation.", "de": "Auto-Report (Katasterref → Klassifizierung, Baubarkeit, Schutzgebiete, Versorgung, Zugang, Risiko). EN/DE/ES. Rechtliche Haftung: in Validierung." }, "listaEspera": true },
-    { "id": "etiquetado", "titulo": { "es": "Etiquetado inteligente DO / Alérgenos / Idiomas", "en": "Smart labeling PDO / Allergens / Languages", "de": "Smartes Etikett g.U. / Allergene / Sprachen" }, "sector": { "es": "Producto local (aceite, sobrasada, vino, sal, queso, cerveza)", "en": "Local produce (oil, sobrasada, wine, salt, cheese, beer)", "de": "Lokale Produkte (Öl, Sobrasada, Wein, Salz, Käse, Bier)" }, "descripcion": { "es": "Editor visual + motor normativo UE 1169/2011 + IA traductora legal + QR dinámico. Cambio de alérgeno → regenera todo. Responsabilidad legal: en validación.", "en": "Visual editor + EU 1169/2011 engine + legal translator AI + dynamic QR. Allergen change → regenerates all. Legal liability: under validation.", "de": "Visueller Editor + EU 1169/2011 Engine + rechtlicher KI-Übersetzer + dynamischer QR. Allergenwechsel → alles neu. Rechtliche Haftung: in Validierung." }, "listaEspera": true },
-    { "id": "puerto", "titulo": { "es": "Gemelo digital «Estado del puerto»", "en": "Digital twin «Marina status»", "de": "Digitaler Zwilling «Hafenstatus»" }, "sector": { "es": "Marinas, varaderos, brokers náuticos", "en": "Marinas, boatyards, marine brokers", "de": "Marinas, Werften, Bootsmakler" }, "descripcion": { "es": "Panel tiempo real (AIS + planning manual) + portal cliente EN/DE/ES para autorreserva y check-in digital. Requiere hardware/sensores. En fase de definición.", "en": "Real-time panel (AIS + manual planning) + client portal EN/DE/ES for self-booking and digital check-in. Requires hardware/sensors. In definition phase.", "de": "Echtzeit-Panel (AIS + manuelle Planung) + Kundenportal EN/DE/ES für Selbstbuchung und digitalen Check-in. Benötigt Hardware/Sensoren. In Definitionsphase." }, "listaEspera": true },
-    { "id": "cosecha", "titulo": { "es": "Predictor «Cosecha y mercado» para el Pla", "en": "«Harvest & market» predictor for Pla", "de": "«Ernte & Markt»-Prognose für den Pla" }, "sector": { "es": "Agricultores (almendro, olivo, viña, cereal)", "en": "Farmers (almond, olive, vine, cereal)", "de": "Landwirte (Mandel, Olive, Wein, Getreide)" }, "descripcion": { "es": "App móvil + IA ligera (SIAR/AEMET + Sentinel-2 NDVI) → alertas WhatsApp: riesgo mildiu, madurez óptima, previsión precio. Modelo local en prueba. Sin responsabilidad aún.", "en": "Mobile app + light AI (SIAR/AEMET + Sentinel-2 NDVI) → WhatsApp alerts: mildew risk, optimal maturity, price forecast. Local model testing. No liability yet.", "de": "Mobile App + leichte KI (SIAR/AEMET + Sentinel-2 NDVI) → WhatsApp-Alarme: Mehltau-Risiko, optimale Reife, Preisprognose. Lokales Modell in Test. Noch keine Haftung." }, "listaEspera": true }
+    {
+      "id": "urbanismo",
+      "titulo": {
+        "es": "Validador urbanístico «¿Puedo construir aquí?»",
+        "en": "Planning validator «Can I build here?»",
+        "de": "Bauprüfung «Darf ich hier bauen?»"
+      },
+      "sector": {
+        "es": "Inmobiliarias de extranjeros",
+        "en": "Foreign buyer agencies",
+        "de": "Makler für Auslandskäufer"
+      },
+      "descripcion": {
+        "es": "Informe automático (referencia catastral → clasificación, edificabilidad, protecciones, suministros, acceso, riesgo). EN/DE/ES. Responsabilidad legal: en validación.",
+        "en": "Auto report (cadastral ref → classification, buildability, protections, utilities, access, risk). EN/DE/ES. Legal liability: under validation.",
+        "de": "Auto-Report (Katasterref → Klassifizierung, Baubarkeit, Schutzgebiete, Versorgung, Zugang, Risiko). EN/DE/ES. Rechtliche Haftung: in Validierung."
+      },
+      "listaEspera": true
+    },
+    {
+      "id": "etiquetado",
+      "titulo": {
+        "es": "Etiquetado inteligente DO / Alérgenos / Idiomas",
+        "en": "Smart labeling PDO / Allergens / Languages",
+        "de": "Smartes Etikett g.U. / Allergene / Sprachen"
+      },
+      "sector": {
+        "es": "Producto local (aceite, sobrasada, vino, sal, queso, cerveza)",
+        "en": "Local produce (oil, sobrasada, wine, salt, cheese, beer)",
+        "de": "Lokale Produkte (Öl, Sobrasada, Wein, Salz, Käse, Bier)"
+      },
+      "descripcion": {
+        "es": "Editor visual + motor normativo UE 1169/2011 + IA traductora legal + QR dinámico. Cambio de alérgeno → regenera todo. Responsabilidad legal: en validación.",
+        "en": "Visual editor + EU 1169/2011 engine + legal translator AI + dynamic QR. Allergen change → regenerates all. Legal liability: under validation.",
+        "de": "Visueller Editor + EU 1169/2011 Engine + rechtlicher KI-Übersetzer + dynamischer QR. Allergenwechsel → alles neu. Rechtliche Haftung: in Validierung."
+      },
+      "listaEspera": true
+    },
+    {
+      "id": "puerto",
+      "titulo": {
+        "es": "Gemelo digital «Estado del puerto»",
+        "en": "Digital twin «Marina status»",
+        "de": "Digitaler Zwilling «Hafenstatus»"
+      },
+      "sector": {
+        "es": "Marinas, varaderos, brokers náuticos",
+        "en": "Marinas, boatyards, marine brokers",
+        "de": "Marinas, Werften, Bootsmakler"
+      },
+      "descripcion": {
+        "es": "Panel tiempo real (AIS + planning manual) + portal cliente EN/DE/ES para autorreserva y check-in digital. Requiere hardware/sensores. En fase de definición.",
+        "en": "Real-time panel (AIS + manual planning) + client portal EN/DE/ES for self-booking and digital check-in. Requires hardware/sensors. In definition phase.",
+        "de": "Echtzeit-Panel (AIS + manuelle Planung) + Kundenportal EN/DE/ES für Selbstbuchung und digitalen Check-in. Benötigt Hardware/Sensoren. In Definitionsphase."
+      },
+      "listaEspera": true
+    },
+    {
+      "id": "cosecha",
+      "titulo": {
+        "es": "Predictor «Cosecha y mercado» para el Pla",
+        "en": "«Harvest & market» predictor for Pla",
+        "de": "«Ernte & Markt»-Prognose für den Pla"
+      },
+      "sector": {
+        "es": "Agricultores (almendro, olivo, viña, cereal)",
+        "en": "Farmers (almond, olive, vine, cereal)",
+        "de": "Landwirte (Mandel, Olive, Wein, Getreide)"
+      },
+      "descripcion": {
+        "es": "App móvil + IA ligera (SIAR/AEMET + Sentinel-2 NDVI) → alertas WhatsApp: riesgo mildiu, madurez óptima, previsión precio. Sin responsabilidad aún.",
+        "en": "Mobile app + light AI (SIAR/AEMET + Sentinel-2 NDVI) → WhatsApp alerts: mildew risk, optimal maturity, price forecast. No liability yet.",
+        "de": "Mobile App + leichte KI (SIAR/AEMET + Sentinel-2 NDVI) → WhatsApp-Alarme: Mehltau-Risiko, optimale Reife, Preisprognose. Noch keine Haftung."
+      },
+      "listaEspera": true
+    }
   ]
 }
