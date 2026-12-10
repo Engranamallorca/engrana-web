@@ -3,3 +3,6 @@
 
 # Salida del generador de la web v6 (la crea Netlify al desplegar)
 dist/
+
+# Estado local de Netlify CLI
+.netlify/
