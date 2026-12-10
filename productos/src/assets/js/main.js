@@ -2,24 +2,27 @@
 (function() {
   'use strict';
 
-  // ─── CONFIG ────────────────────────────────────────────────────────
   const TRACK_ENDPOINT = '/.netlify/functions/track-event';
   const LANG = document.documentElement.lang || 'es';
   const PRODUCT_ID = window.PRODUCT_ID || null;
   const DEMO_CONFIG = window.DEMO_CONFIG || {};
   const TEXTOS = window.TEXTOS || {};
   const PRODUCTOS_UI = window.PRODUCTOS_UI || [];
+  const PLANTILLAS = window.PLANTILLAS || {};
+  const COPIAR_TXT = window.COPIAR_TXT || 'Copiar';
+  const COPIADO_TXT = window.COPIADO_TXT || '✓ Copiado';
+  const COPIAR_FILA_TXT = window.COPIAR_FILA_TXT || 'Copiar fila para seguimiento';
+  const REF_TXT = window.REF_TXT || 'Ref. generado';
   let refCode = null;
   let businessName = null;
   let ownerAlertMsg = null;
 
-  // ─── UTILIDADES ────────────────────────────────────────────────────
   function $(sel, ctx = document) { return ctx.querySelector(sel); }
   function $$(sel, ctx = document) { return Array.from(ctx.querySelectorAll(sel)); }
   function esc(html) { return String(html).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;'); }
-  function track(evento, detalle = null) {
+  function track(evento, detalle = '') {
     if (!navigator.onLine) return;
-    const payload = { evento, producto: PRODUCT_ID, ref: refCode, idioma: LANG, detalle };
+    const payload = { evento, producto: PRODUCT_ID, ref: refCode, idioma: LANG, detalle: String(detalle) };
     fetch(TRACK_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true }).catch(() => {});
   }
   function getParams() {
@@ -32,19 +35,20 @@
   function fmtDec(n, locale) { return new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 }).format(n); }
   const LOCALE = { es: 'es-ES', en: 'en-GB', de: 'de-DE' }[LANG] || 'es-ES';
 
-  // ─── INICIALIZACIÓN COMÚN ──────────────────────────────────────────
   function initCommon() {
     const params = getParams();
     refCode = params.ref;
     businessName = params.n;
-    if (refCode) { sessionStorage.setItem('engrana_ref', refCode); track('page_view'); }
+    if (refCode) { sessionStorage.setItem('engrana_ref', refCode); }
     else { refCode = sessionStorage.getItem('engrana_ref'); }
+    // page_view siempre en páginas de producto
+    if (PRODUCT_ID) track('page_view');
     if (refCode) setRefInForms(refCode);
     if (businessName) showBusinessName(businessName);
 
     if (params.producto) { $$('select[name="producto"]').forEach(sel => { sel.value = params.producto; }); }
 
-    $$('.cta-group a[data-product]').forEach(a => a.addEventListener('click', () => track('cta_click', { cta: a.classList.contains('btn--primary') ? 'contratar' : a.classList.contains('btn--secondary') ? 'llamada' : 'whatsapp', product: a.dataset.product })));
+    $$('.cta-group a[data-product]').forEach(a => a.addEventListener('click', () => track('cta_click', a.classList.contains('btn--primary') ? 'cta:contratar' : a.classList.contains('btn--secondary') ? 'cta:llamada' : 'cta:whatsapp')));
 
     const modal = $('#waitlist-modal');
     if (modal) {
@@ -63,9 +67,9 @@
         const data = new FormData(form);
         if (refCode && !data.has('ref')) data.append('ref', refCode);
         try {
-          const resp = await fetch(form.action, { method: 'POST', body: new URLSearchParams(data), headers: { 'Accept': 'application/json' } });
+          const resp = await fetch('/', { method: 'POST', body: new URLSearchParams(data), headers: { 'Accept': 'application/json' } });
           if (resp.ok) {
-            track('form_submit', { form: form.name, product: data.get('producto') || data.get('producto_interes') });
+            track('form_submit', `form:${form.name}`);
             if (form.closest('dialog')) { status.textContent = TEXTOS.enviado || 'Enviado correctamente'; btn.disabled = true; }
             else { window.location.href = `/${LANG}/gracias/`; }
           } else { throw new Error('Error ' + resp.status); }
@@ -76,7 +80,7 @@
     $$('video').forEach(v => v.addEventListener('play', () => track('video_play'), { once: true }));
   }
 
-  // ─── DEMO CONCIERGE ────────────────────────────────────────────────
+  // ─── CONCIERGE ────────────────────────────────────────────────────
   function initConciergeDemo() {
     const root = $('#demo-root-concierge'); if (!root) return;
     const cfg = DEMO_CONFIG;
@@ -97,7 +101,7 @@
           </div>
           <aside class="owner-panel ${ownerAlertMsg ? '' : 'hidden'}" id="owner-panel" role="complementary" aria-label="${esc(ui.panelTitulo)}">
             <div class="owner-header"><span class="owner-avatar">📱</span><strong>${esc(ui.panelTitulo)}</strong></div>
-            <div class="owner-alert" id="owner-alert">${ownerAlertMsg ? esc(ownerAlertMsg) : ''}</div>
+            <div class="owner-alert" id="owner-alert">${ownerAlertMsg || ''}</div>
             <p class="owner-note">${esc(ui.panelNota)}</p>
           </aside>
         </div>`;
@@ -105,7 +109,7 @@
       $('#chat-form', root).addEventListener('submit', e => { e.preventDefault(); const t = $('#chat-input', root).value.trim(); if (t) send(t, 'libre'); });
     }
     function send(text, idx) {
-      history.push({ from: 'user', text }); track('demo_interact', { demo: 'concierge', q: typeof idx === 'number' ? idx : 'libre' });
+      history.push({ from: 'user', text }); track('demo_interact', `q:${idx}`);
       const lower = text.toLowerCase();
       const esDelicado = delicados.some(d => lower.includes(d));
       const resp = respuestas[text];
@@ -120,7 +124,7 @@
     render();
   }
 
-  // ─── DEMO SIMULADOR ────────────────────────────────────────────────
+  // ─── SIMULADOR ────────────────────────────────────────────────────
   function initSimuladorDemo() {
     const root = $('#demo-root-simulador'); if (!root) return;
     const cfg = DEMO_CONFIG;
@@ -136,7 +140,7 @@
       if (state.menu) { const m = (precios.menuPorPersona || 0) * state.invitados; total += m; desglose.push({ label: `${ui.menu} (${state.invitados})`, valor: m }); }
       if (state.barraHoras > 0) { const b = (precios.barraLibreHora || 0) * state.barraHoras; total += b; desglose.push({ label: `${ui.barraHoras} (${state.barraHoras}h)`, valor: b }); }
       if (state.habitaciones > 0) { const a = (precios.alojamientoPorHabitacion || 0) * state.habitaciones; total += a; desglose.push({ label: `${ui.habitaciones} (${state.habitaciones})`, valor: a }); }
-      for (const [k, v] of Object.entries(state.extras)) { if (v && precios.extras?.[k]) { const val = precios.extras[k]; total += val; desglose.push({ label: k.charAt(0).toUpperCase()+k.slice(1), valor: val }); } }
+      for (const [k, v] of Object.entries(state.extras)) { if (v && precios.extras?.[k]) { const val = precios.extras[k]; total += val; desglose.push({ label: ui.extrasLabels?.[k] || k.charAt(0).toUpperCase()+k.slice(1), valor: val }); } }
       const conFactor = Math.round(total * t.factor);
       const porInv = state.invitados ? Math.round(conFactor / state.invitados) : 0;
       return { total: conFactor, porInv, desglose, factor: t.factor };
@@ -144,8 +148,9 @@
 
     function render() {
       const c = calc();
-      const seasonOpts = Object.entries(temporadas).map(([k,v]) => `<option value="${k}" ${k===state.temporada?'selected':''}>${esc(k)} (×${v.factor})</option>`).join('');
-      const extraOpts = Object.keys(precios.extras||{}).map(k => `<label><input type="checkbox" class="sim-ext" data-key="${k}" ${state.extras[k]?'checked':''}> ${esc(k.charAt(0).toUpperCase()+k.slice(1))}</label>`).join('');
+      const seasonLabels = { baja: ui.temporadaBaja, media: ui.temporadaMedia, alta: ui.temporadaAlta };
+      const seasonOpts = Object.entries(temporadas).map(([k,v]) => `<option value="${k}" ${k===state.temporada?'selected':''}>${esc(seasonLabels[k] || k)}</option>`).join('');
+      const extraOpts = Object.keys(precios.extras||{}).map(k => `<label><input type="checkbox" class="sim-ext" data-key="${k}" ${state.extras[k]?'checked':''}> ${esc(ui.extrasLabels?.[k] || k.charAt(0).toUpperCase()+k.slice(1))}</label>`).join('');
       root.innerHTML = `
         <div class="simulador-wrap">
           <form id="sim-form" class="sim-form">
@@ -161,9 +166,8 @@
           </form>
           <div class="sim-result">
             <h3>${esc(ui.desglose)}</h3>
-            <ul class="sim-desglose">${c.desglose.map(d => `<li><span>${esc(d.label)}</span><strong>${fmtDec(d.valor, LOCALE)}</strong></li>`).join('')}</ul>
-            <p class="sim-factor">${esc(ui.factor)}: ×${c.factor}</p>
-            <p class="sim-total"><strong>${esc(ui.total)}: ${fmtDec(c.total, LOCALE)}</strong> · ${esc(ui.porInvitado)}: ${fmtDec(c.porInv, LOCALE)}</p>
+            <ul class="sim-desglose">${c.desglose.map(d => `<li><span>${esc(d.label)}</span><strong>${fmt(d.valor, LOCALE)}</strong></li>`).join('')}</ul>
+            <p class="sim-total"><strong>${esc(ui.total)}: ${fmt(c.total, LOCALE)}</strong> · ${esc(ui.porInvitado)}: ${fmt(c.porInv, LOCALE)}</p>
             <p class="demo-aviso">${esc(cfg.avisos?.[LANG] || cfg.avisos?.es || '')}</p>
             <div class="sim-actions"><button type="button" class="btn btn--secondary" id="sim-print">${esc(ui.imprimir)}</button><button type="button" class="btn btn--outline" id="sim-send">${esc(ui.enviarDemo)}</button></div>
             <p class="sim-status" id="sim-status" aria-live="polite"></p>
@@ -179,15 +183,15 @@
         else if (id === 'sim-bar') state.barraHoras = parseInt(val) || 0;
         else if (id === 'sim-hab') state.habitaciones = parseInt(val) || 0;
         else if (e.target.classList.contains('sim-ext')) state.extras[e.target.dataset.key] = val;
-        render(); track('demo_interact', { demo: 'simulador', field: id });
+        render(); track('demo_interact', `campo:${id}`);
       });
-      $('#sim-print', root).addEventListener('click', () => { track('demo_interact', { demo: 'simulador', action: 'print' }); window.print(); });
-      $('#sim-send', root).addEventListener('click', () => { track('demo_interact', { demo: 'simulador', action: 'send_demo' }); $('#sim-status', root).textContent = ui.msgEnviado; });
-      render();
+      $('#sim-print', root).addEventListener('click', () => { track('demo_interact', 'print'); window.print(); });
+      $('#sim-send', root).addEventListener('click', () => { track('demo_interact', 'enviar'); $('#sim-status', root).textContent = ui.msgEnviado; });
     }
+    render(); // ← LLAMADA INICIAL FUERA
   }
 
-  // ─── DEMO RUTAS ────────────────────────────────────────────────────
+  // ─── RUTAS ────────────────────────────────────────────────────────
   function initRutasDemo() {
     const root = $('#demo-root-rutas'); if (!root) return;
     const perfiles = DEMO_CONFIG.perfiles || [];
@@ -214,7 +218,7 @@
             <div class="ruta-info" id="ruta-info"></div>
             <button type="button" class="btn btn--primary" id="btn-gpx" disabled>${esc(ui.descargar)}</button>
           </div>
-          <div class="rutas-map" id="rutas-map" style="height:320px"></div>
+          <div class="rutas-map" id="rutas-map"></div>
           <div class="rutas-elevacion" id="rutas-elevacion"></div>
           <p class="demo-aviso">${esc(DEMO_CONFIG.avisos?.[LANG] || DEMO_CONFIG.avisos?.es || '')}</p>
         </div>`;
@@ -240,7 +244,7 @@
       const perf = perfiles.find(p => p.archivo === file);
       $('#ruta-info', root).innerHTML = `<p><strong>${esc(perf?.label[LANG] || file.replace('.json',''))}</strong></p><p>${km} ${esc(ui.km)} · ${desnivel} ${esc(ui.desnivel)}</p><p>${esc(ui.tiempo)}: ${estimateTime(km, desnivel)}</p>`;
       $('#btn-gpx', root).disabled = false;
-      track('demo_interact', { demo: 'rutas', perfil: file });
+      track('demo_interact', `perfil:${file}`);
     }
 
     function drawRoute(puntos) {
@@ -258,7 +262,13 @@
       const xScale = (w - 2*pad) / Math.max(1, puntos.length - 1);
       const yScale = (h - 2*pad) / (maxE - minE || 1);
       const path = puntos.map((p, i) => `${pad + i*xScale},${h - pad - (p[2]-minE)*yScale}`).join(' ');
-      el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="Perfil de elevación"><defs><linearGradient id="grad" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#E5A52F"/><stop offset="100%" stop-color="#103D33"/></linearGradient></defs><path d="M${path}" fill="none" stroke="url(#grad)" stroke-width="2"/><path d="M${path} L${w-pad},${h-pad} L${pad},${h-pad} Z" fill="url(#grad)" opacity="0.2"/></svg>`;
+      // Ejes
+      const xAxis = `<line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#999" stroke-width="1"/>`;
+      const yAxis = `<line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h-pad}" stroke="#999" stroke-width="1"/>`;
+      const xLabel = `<text x="${w/2}" y="${h-8}" text-anchor="middle" font-size="11" fill="#666">${esc(ui.ejeKm)}</text>`;
+      const yLabel = `<text x="12" y="${h/2}" text-anchor="middle" font-size="11" fill="#666" transform="rotate(-90,12,${h/2})">${esc(ui.ejeAlt)}</text>`;
+      const minMax = `<text x="${pad}" y="${h-pad+14}" font-size="10" fill="#666">${minE}m</text><text x="${w-pad}" y="${h-pad+14}" text-anchor="end" font-size="10" fill="#666">${maxE}m</text>`;
+      el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="${esc(ui.perfilAria)}"><defs><linearGradient id="grad" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#E5A52F"/><stop offset="100%" stop-color="#103D33"/></linearGradient></defs>${xAxis}${yAxis}${xLabel}${yLabel}${minMax}<path d="M${path}" fill="none" stroke="url(#grad)" stroke-width="2"/><path d="M${path} L${w-pad},${h-pad} L${pad},${h-pad} Z" fill="url(#grad)" opacity="0.2"/></svg>`;
     }
 
     function estimateTime(km, desnivel) {
@@ -275,24 +285,26 @@
       const blob = new Blob([gpx], { type: 'application/gpx+xml' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = `${routeData.id}.gpx`; a.click(); URL.revokeObjectURL(url);
-      track('demo_interact', { demo: 'rutas', action: 'download_gpx', route: currentRoute });
+      track('demo_interact', 'gpx');
     }
 
     render();
   }
 
-  // ─── HERRAMIENTA ENLACES ───────────────────────────────────────────
+  // ─── HERRAMIENTA ENLACES ──────────────────────────────────────────
   function initHerramienta() {
     const form = $('#link-gen'); if (!form) return;
     const result = $('#tool-result');
     const urlOut = $('#tool-url');
+    const refOut = $('#tool-ref');
+    const refLabel = $('#tool-ref-label');
     const qrWrap = $('#tool-qr');
     const copyBtn = $('#tool-copy');
     const dlBtn = $('#tool-download');
+    const copyRowBtn = $('#tool-copy-row');
     const msgLinkedin = $('#tool-msg-linkedin');
     const msgInsta = $('#tool-msg-instagram');
     const msgWA = $('#tool-msg-whatsapp');
-    const refOut = $('#tool-ref'); // nuevo
 
     form.addEventListener('submit', e => {
       e.preventDefault();
@@ -303,34 +315,42 @@
       const prod = PRODUCTOS_UI.find(p => p.id === productoId);
       if (!prod) return;
       const prodName = prod.nombre[idioma] || prod.nombre.es || productoId;
+      const sector = prod.sector[idioma] || prod.sector.es || 'negocio';
       const ref = 'E-' + Math.random().toString(36).slice(2, 8).toUpperCase();
       const base = `https://productos.engrana-mallorca.com/${idioma}/${prod.slug[idioma]}/`;
       const full = `${base}?ref=${ref}&n=${encodeURIComponent(nombre)}`;
 
-      // QR SVG
       if (window.qrcode) {
         const qr = qrcode(0, 'M'); qr.addData(full); qr.make();
         qrWrap.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2 });
       } else { qrWrap.textContent = 'QR lib no cargada'; }
 
       urlOut.value = full;
-      if (refOut) refOut.value = ref;
+      refOut.value = ref;
+      refLabel.textContent = REF_TXT;
 
-      const msg = textos.herramientaEnlaces.mensajes;
-      const sector = prod.sector?.[idioma] || prod.sector?.es || 'negocio';
-      msgLinkedin.value = `Hola ${nombre}, he preparado una demo de ${prodName} (${sector}) para vosotros. ${full} ¿Os parece bien si os la enseño 2 min?`;
-      msgInsta.value = `Hola ${nombre}! 👋 He preparado una demo de ${prodName} para ${sector}. ${full} ¿Queréis verla?`;
-      msgWA.value = `Hola ${nombre}, te paso la demo de ${prodName} que te comentaba: ${full} Cualquier duda, aquí estoy.`;
+      // Plantillas desde window.PLANTILLAS
+      const tpl = PLANTILLAS[idioma] || PLANTILLAS.es || {};
+      const fill = (str) => str.replace('{nombre}', nombre).replace('{producto}', prodName).replace('{sector}', sector).replace('{url}', full);
+      msgLinkedin.value = fill(tpl.linkedin || '');
+      msgInsta.value = fill(tpl.instagram || '');
+      msgWA.value = fill(tpl.whatsapp || '');
+
       result.classList.remove('hidden');
-      track('demo_interact', { demo: 'herramienta_enlaces', product: productoId });
+      track('demo_interact', `herramienta:${productoId}`);
     });
 
     copyBtn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(urlOut.value); copyBtn.textContent = '✓ Copiado'; setTimeout(() => copyBtn.textContent = textos.herramientaEnlaces.resultados.copiar[LANG], 1500); } catch { copyBtn.textContent = 'Error'; }
+      try { await navigator.clipboard.writeText(urlOut.value); copyBtn.textContent = COPIADO_TXT; setTimeout(() => copyBtn.textContent = COPIAR_TXT, 1500); } catch { copyBtn.textContent = 'Error'; }
     });
     dlBtn.addEventListener('click', () => {
       const svg = qrWrap.querySelector('svg');
-      if (svg) { const canvas = document.createElement('canvas'); const ctx = canvas.getContext('2d'); const data = new XMLSerializer().serializeToString(svg); const img = new Image(); img.onload = () => { canvas.width = img.width; canvas.height = img.height; ctx.drawImage(img, 0, 0); const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = `qr-${refOut?.value || 'demo'}.png`; a.click(); }; img.src = 'data:image/svg+xml;base64,' + btoa(data); }
+      if (svg) { const canvas = document.createElement('canvas'); const ctx = canvas.getContext('2d'); const data = new XMLSerializer().serializeToString(svg); const img = new Image(); img.onload = () => { canvas.width = img.width; canvas.height = img.height; ctx.drawImage(img, 0, 0); const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = `qr-${ref}.png`; a.click(); }; img.src = 'data:image/svg+xml;base64,' + btoa(data); }
+    });
+    copyRowBtn.addEventListener('click', async () => {
+      const fecha = new Date().toISOString().split('T')[0];
+      const row = `${fecha};${nombre};${prodName};${idioma};${ref};${full}`;
+      try { await navigator.clipboard.writeText(row); copyRowBtn.textContent = COPIADO_TXT; setTimeout(() => copyRowBtn.textContent = COPIAR_FILA_TXT, 1500); } catch { copyRowBtn.textContent = 'Error'; }
     });
   }
 

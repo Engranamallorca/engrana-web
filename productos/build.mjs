@@ -164,12 +164,29 @@ function baseTemplate({ lang, title, description, canonical, hreflang, htmlLang,
   const canonicalTag = canonical ? `<link rel="canonical" href="${esc(canonical)}">` : '';
   const textosResueltos = {};
   function resolve(obj) { if (!obj) return ''; return obj[lang] ?? obj.es ?? ''; }
-  // Resuelve claves que usa main.js
   textosResueltos.enviando = resolve(textos.comunes.enviando);
   textosResueltos.error = resolve(textos.comunes.error);
   textosResueltos.enviado = resolve(textos.comunes.enviado);
   textosResueltos.cerrar = resolve(textos.comunes.cerrar);
   textosResueltos.demoAviso = resolve(textos.producto.demoAviso);
+
+  // Solo en herramienta: plantillas de mensajes y textos de botones
+  let extraScript = '';
+  if (bodyClass.includes('page-tool')) {
+    const plantillas = textos.herramientaEnlaces.plantillas;
+    const resultados = textos.herramientaEnlaces.resultados;
+    const tpl = {};
+    for (const k of ['linkedin','instagram','whatsapp']) {
+      tpl[k] = plantillas[k] ? (plantillas[k][lang] || plantillas[k].es || '') : '';
+    }
+    extraScript = `<script>
+      window.PLANTILLAS = ${JSON.stringify(tpl)};
+      window.COPIAR_TXT = "${esc(resultados.copiar[lang])}";
+      window.COPIADO_TXT = "${esc('✓ Copiado')}";
+      window.COPIAR_FILA_TXT = "${esc(resultados.copiarFila[lang])}";
+      window.REF_TXT = "${esc(resultados.ref[lang])}";
+    </script>`;
+  }
 
   return `<!DOCTYPE html>
 <html lang="${htmlLang}">
@@ -191,9 +208,10 @@ function baseTemplate({ lang, title, description, canonical, hreflang, htmlLang,
   <main>${main}</main>
   ${footer}
   ${scripts}
+  ${extraScript}
   <script>
     window.TEXTOS = ${JSON.stringify(textosResueltos)};
-    window.PRODUCTOS_UI = ${JSON.stringify(productos.map(p => ({ id: p.id, slug: p.slug, nombre: p.nombre })))};
+    window.PRODUCTOS_UI = ${JSON.stringify(productos.map(p => ({ id: p.id, slug: p.slug, nombre: p.nombre, sector: p.sector })))};
     document.documentElement.lang = "${lang}";
   </script>
   <script src="/assets/js/main.js"></script>
@@ -261,35 +279,20 @@ function renderHerramientaEnlacesContent(lang) {
     <p class="aviso">${esc(t.aviso[lang])}</p>
 
     <form id="link-gen" class="tool-form">
-      <div class="form-row">
-        <label for="tool-nombre">${esc(t.campos.nombre[lang])} *</label>
-        <input type="text" id="tool-nombre" name="nombre" required placeholder="${esc(textos.comunes.demoPlaceholder[lang])}">
-      </div>
-      <div class="form-row">
-        <label for="tool-producto">${esc(t.campos.producto[lang])} *</label>
-        <select id="tool-producto" name="producto" required>
-          <option value="">${esc(textos.comunes.selectPlaceholder[lang])}</option>
-          ${productosOpts}
-        </select>
-      </div>
-      <div class="form-row">
-        <label for="tool-idioma">${esc(t.campos.idioma[lang])} *</label>
-        <select id="tool-idioma" name="idioma" required>
-          ${LANG_CODES.map(l => `<option value="${l}">${esc(idiomas.banderas[l] + ' ' + idiomas.nombres[l])}</option>`).join('')}
-        </select>
-      </div>
+      <div class="form-row"><label for="tool-nombre">${esc(t.campos.nombre[lang])} *</label><input type="text" id="tool-nombre" name="nombre" required placeholder="${esc(textos.comunes.demoPlaceholder[lang])}"></div>
+      <div class="form-row"><label for="tool-producto">${esc(t.campos.producto[lang])} *</label><select id="tool-producto" name="producto" required><option value="">${esc(textos.comunes.selectPlaceholder[lang])}</option>${productosOpts}</select></div>
+      <div class="form-row"><label for="tool-idioma">${esc(t.campos.idioma[lang])} *</label><select id="tool-idioma" name="idioma" required>${LANG_CODES.map(l => `<option value="${l}">${esc(idiomas.banderas[l] + ' ' + idiomas.nombres[l])}</option>`).join('')}</select></div>
       <button type="submit" class="btn btn--primary">${esc(t.botonGenerar[lang])}</button>
     </form>
 
     <div id="tool-result" class="tool-result hidden" aria-live="polite">
       <h2>${esc(t.resultados.enlace[lang])}</h2>
-      <div class="result-row">
-        <input type="text" id="tool-url" readonly>
-        <button type="button" id="tool-copy" class="btn btn--secondary">${esc(t.resultados.copiar[lang])}</button>
-      </div>
+      <div class="result-row"><input type="text" id="tool-url" readonly><button type="button" id="tool-copy" class="btn btn--secondary">${esc(t.resultados.copiar[lang])}</button></div>
+      <div class="result-row"><input type="text" id="tool-ref" readonly><span id="tool-ref-label" class="ref-label"></span></div>
       <h3>${esc(t.resultados.qr[lang])}</h3>
       <div id="tool-qr" class="qr-wrap"></div>
       <button type="button" id="tool-download" class="btn btn--secondary">${esc(t.resultados.descargar[lang])}</button>
+      <button type="button" id="tool-copy-row" class="btn btn--outline">${esc(t.resultados.copiarFila[lang])}</button>
 
       <h3>${esc(t.mensajes.linkedin[lang])}</h3>
       <textarea id="tool-msg-linkedin" class="msg-box" readonly rows="4"></textarea>
@@ -590,8 +593,9 @@ function renderHerramienta(lang) {
   const header = renderHeader(lang, { es: pathname, en: pathname, de: pathname });
   const footer = renderFooter(lang);
   const main = `<div class="tool-page">${renderHerramientaEnlacesContent(lang)}</div>`;
+  const headExtra = `<script src="/assets/vendor/qrcode.js"></script>`;
   const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
-  return baseTemplate({ lang, title: `${esc(textos.herramientaEnlaces.titulo[lang])} — ${seo.title}`, description: '', canonical, hreflang: '', htmlLang: lang, bodyClass: 'page-tool', header, main, footer, scripts, noindex: true });
+  return baseTemplate({ lang, title: `${esc(textos.herramientaEnlaces.titulo[lang])} — ${seo.title}`, description: '', canonical, hreflang: '', htmlLang: lang, bodyClass: 'page-tool', header, main, footer, scripts, noindex: true, headExtra });
 }
 
 // ─── ESCRITURA DE ARCHIVOS ───────────────────────────────────────────

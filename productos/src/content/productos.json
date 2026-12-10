@@ -402,6 +402,9 @@
             "fecha": "Fecha de la boda",
             "invitados": "Invitados",
             "temporada": "Temporada",
+            "temporadaBaja": "Baja",
+            "temporadaMedia": "Media",
+            "temporadaAlta": "Alta",
             "servicios": "Servicios",
             "ceremonia": "Ceremonia",
             "menu": "Menú",
@@ -409,8 +412,14 @@
             "barraHoras": "Horas de barra libre",
             "habitaciones": "Habitaciones",
             "extras": "Extras",
+            "extrasLabels": {
+              "foto": "Foto",
+              "video": "Vídeo",
+              "dron": "Dron",
+              "fuegos": "Fuegos artificiales",
+              "bus": "Autobús"
+            },
             "desglose": "Desglose",
-            "factor": "Factor temporada",
             "total": "Total",
             "porInvitado": "Precio por invitado",
             "imprimir": "Imprimir / Guardar PDF",
@@ -422,6 +431,9 @@
             "fecha": "Wedding date",
             "invitados": "Guests",
             "temporada": "Season",
+            "temporadaBaja": "Low",
+            "temporadaMedia": "Mid",
+            "temporadaAlta": "High",
             "servicios": "Services",
             "ceremonia": "Ceremony",
             "menu": "Menu",
@@ -429,8 +441,14 @@
             "barraHoras": "Open bar hours",
             "habitaciones": "Rooms",
             "extras": "Extras",
+            "extrasLabels": {
+              "foto": "Photo",
+              "video": "Video",
+              "dron": "Drone",
+              "fuegos": "Fireworks",
+              "bus": "Bus"
+            },
             "desglose": "Breakdown",
-            "factor": "Season factor",
             "total": "Total",
             "porInvitado": "Price per guest",
             "imprimir": "Print / Save PDF",
@@ -442,15 +460,24 @@
             "fecha": "Hochzeitsdatum",
             "invitados": "Gäste",
             "temporada": "Saison",
-            "servicios": "Services",
+            "temporadaBaja": "Nebensaison",
+            "temporadaMedia": "Zwischensaison",
+            "temporadaAlta": "Hauptsaison",
+            "servicios": "Leistungen",
             "ceremonia": "Zeremonie",
             "menu": "Menü",
             "alojamiento": "Unterkunft",
             "barraHoras": "Open-Bar-Stunden",
             "habitaciones": "Zimmer",
             "extras": "Extras",
+            "extrasLabels": {
+              "foto": "Foto",
+              "video": "Video",
+              "dron": "Drohne",
+              "fuegos": "Feuerwerk",
+              "bus": "Bus"
+            },
             "desglose": "Aufschlüsselung",
-            "factor": "Saisonfaktor",
             "total": "Gesamt",
             "porInvitado": "Preis pro Gast",
             "imprimir": "Drucken / Als PDF speichern",
@@ -662,7 +689,8 @@
             "tiempo": "Tiempo estimado",
             "descargar": "Descargar .gpx",
             "ejeKm": "Kilómetros",
-            "ejeAlt": "Altitud (m)"
+            "ejeAlt": "Altitud (m)",
+            "perfilAria": "Perfil de elevación"
           },
           "en": {
             "titulo": "Test routes",
@@ -676,7 +704,8 @@
             "tiempo": "Estimated time",
             "descargar": "Download .gpx",
             "ejeKm": "Kilometres",
-            "ejeAlt": "Elevation (m)"
+            "ejeAlt": "Elevation (m)",
+            "perfilAria": "Elevation profile"
           },
           "de": {
             "titulo": "Test-Routen",
@@ -690,7 +719,8 @@
             "tiempo": "Geschätzte Zeit",
             "descargar": ".gpx herunterladen",
             "ejeKm": "Kilometer",
-            "ejeAlt": "Höhe (m)"
+            "ejeAlt": "Höhe (m)",
+            "perfilAria": "Höhenprofil"
           }
         }
       },

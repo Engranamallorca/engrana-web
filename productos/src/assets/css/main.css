@@ -278,11 +278,7 @@ a:hover { color: var(--verde-oscuro); }
 .owner-alert { background: var(--blanco); border: 1px solid var(--oro); border-radius: var(--radio); padding: 0.75rem; font-weight: 500; color: var(--verde-oscuro); white-space: pre-wrap; }
 .owner-note { font-size: 0.75rem; color: var(--gris); margin-top: 0.5rem; }
 
-@media (min-width: 768px) {
-  .demo-root { display: grid; grid-template-columns: 1fr 320px; gap: 1.5rem; align-items: start; }
-  .chat-wrap { height: 520px; }
-  .owner-panel { position: sticky; top: 1.5rem; margin-top: 0; }
-}
+
 
 /* ===== DEMO SIMULADOR ===== */
 .simulador-wrap { display: grid; gap: 1.5rem; }
@@ -329,3 +325,20 @@ a:hover { color: var(--verde-oscuro); }
 .result-row input { flex: 1; padding: 0.75rem; font-family: monospace; font-size: 0.9rem; background: var(--crema); border: 1px solid var(--borde); border-radius: var(--radio); }
 .tool-result h3 { font-size: 1rem; margin-top: 1.25rem; margin-bottom: 0.5rem; }
 .tool-result h3:first-child { margin-top: 0; }
+
+/* ===== DEMO CONCIERGE — grid en escritorio ===== */
+@media (min-width: 768px) {
+  .demo-root-wrap { display: grid; grid-template-columns: 1fr 320px; gap: 1.5rem; align-items: start; }
+  .chat-wrap { height: 520px; }
+  .owner-panel { position: sticky; top: 1.5rem; margin-top: 0; }
+}
+
+/* ===== DEMO RUTAS — layout ===== */
+.rutas-wrap { display: grid; gap: 1.5rem; }
+@media (min-width: 900px) { .rutas-wrap { grid-template-columns: 280px 1fr; } }
+.rutas-sidebar { display: flex; flex-direction: column; gap: 1rem; }
+@media (min-width: 900px) { .rutas-sidebar { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; } }
+.rutas-map { border-radius: var(--radio-grande); overflow: hidden; background: var(--gris-claro); height: 320px; } /* móvil */
+@media (min-width: 900px) { .rutas-map { height: 500px; } }
+.rutas-elevacion { grid-column: 1 / -1; margin-top: 1rem; }
+.rutas-elevacion svg { width: 100%; height: auto; display: block; }
