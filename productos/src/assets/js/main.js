@@ -185,7 +185,7 @@
         else if (id === 'sim-bar') state.barraHoras = parseInt(val) || 0;
         else if (id === 'sim-hab') state.habitaciones = parseInt(val) || 0;
         else if (e.target.classList.contains('sim-ext')) { state.extras[e.target.dataset.key] = val; track('demo_interact', `extra:${e.target.dataset.key}`); }
-        render(); track('demo_interact', `campo:${id}`);
+        render(); if (id) track('demo_interact', `campo:${id}`);
       });
       $('#sim-print', root).addEventListener('click', () => { track('demo_interact', 'print'); window.print(); });
       $('#sim-send', root).addEventListener('click', () => { track('demo_interact', 'enviar'); $('#sim-status', root).textContent = ui.msgEnviado; });

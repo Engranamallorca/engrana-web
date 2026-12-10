@@ -131,13 +131,13 @@ function canonicalUrl(lang, pathname) {
 }
 
 function pageTitle(lang, productName) {
-  const base = seo.title;
+  const base = getText(seo.title, lang);
   if (!productName) return base;
-  return `${esc(productName)} — ${base}`;
+  return `${productName} — ${base}`;
 }
 
 function pageDescription(lang, desc) {
-  return esc(desc || seo.description);
+  return desc || getText(seo.description, lang);
 }
 
 // ─── COPIA DE ASSETS ─────────────────────────────────────────────────
@@ -447,22 +447,24 @@ function renderProximamente(lang) {
   `).join('\n');
 
   const modalHtml = `<dialog id="waitlist-modal" class="modal">
-    <form method="POST" data-netlify="true" action="${esc('/' + lang + '/proximamente/')}" class="modal-content netlify-form" name="waitlist">
-      <input type="checkbox" name="bot-field" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <input type="hidden" name="form-name" value="waitlist">
-      <input type="hidden" name="producto_interes" id="modal-producto">
-      <input type="hidden" name="ref" id="wl-ref">
-      <h3>${esc(t.modalTitulo[lang])}</h3>
-      <div class="form-row"><label for="wl-nombre">${esc(t.modalCampos.nombre[lang])} *</label><input type="text" id="wl-nombre" name="nombre" required></div>
-      <div class="form-row"><label for="wl-email">${esc(t.modalCampos.email[lang])} *</label><input type="email" id="wl-email" name="email" required></div>
-      <div class="form-row"><label for="wl-negocio">${esc(t.modalCampos.negocio[lang])}</label><input type="text" id="wl-negocio" name="negocio"></div>
-      <button type="submit" class="btn btn--primary">${esc(t.modalEnviar[lang])}</button>
-      <p class="form-status" aria-live="polite"></p>
-    </form>
-    <button type="button" class="btn btn--ghost modal-close" aria-label="${esc(textos.comunes.cerrar[lang])}">${esc(textos.comunes.cerrar[lang])}</button>
-  </dialog>`;
+  <form method="POST" data-netlify="true" action="${'/' + lang + '/proximamente/'}" class="modal-content netlify-form" name="waitlist">
+    <input type="checkbox" name="bot-field" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="form-name" value="waitlist">
+    <input type="hidden" name="producto_interes" id="modal-producto">
+    <input type="hidden" name="ref" id="wl-ref">
+    <h3>${t.modalTitulo[lang]}</h3>
+    <div class="form-row"><label for="wl-nombre">${t.modalCampos.nombre[lang]} *</label><input type="text" id="wl-nombre" name="nombre" required></div>
+    <div class="form-row"><label for="wl-email">${t.modalCampos.email[lang]} *</label><input type="email" id="wl-email" name="email" required></div>
+    <div class="form-row"><label for="wl-negocio">${t.modalCampos.negocio[lang]}</label><input type="text" id="wl-negocio" name="negocio"></div>
+    <div class="form-row checkbox-row"><input type="checkbox" id="wl-consent" name="consentimiento" required><label for="wl-consent">${t.consentimiento[lang]}</label></div>
+    <p class="form-hint">${t.privacidad[lang]}</p>
+    <button type="submit" class="btn btn--primary">${t.modalEnviar[lang]}</button>
+    <p class="form-status" aria-live="polite"></p>
+  </form>
+  <button type="button" class="btn btn--ghost modal-close" aria-label="${textos.comunes.cerrar[lang]}">${textos.comunes.cerrar[lang]}</button>
+</dialog>`;
 
-  const main = `<section class="coming-section"><div class="container"><h1>${esc(t.titulo[lang])}</h1><p class="lead">${esc(t.subtitulo[lang])}</p><p class="legal-notice">${esc(t.avisoLegal[lang])}</p><div class="cards-grid">${cards}</div></div></section>${modalHtml}`;
+  const main = `<section class="coming-section"><div class="container"><h1>${t.titulo[lang]}</h1><p class="lead">${t.subtitulo[lang]}</p><p class="legal-notice">${t.avisoLegal[lang]}</p><div class="cards-grid">${cards}</div></div></section>${modalHtml}`;
   const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
   return baseTemplate({ lang, title: `${esc(t.titulo[lang])} — ${seo.title}`, description: seo.description, canonical, hreflang, htmlLang: lang, bodyClass: 'page-coming', header, main, footer, scripts, noindex: false });
 }
@@ -486,7 +488,7 @@ function renderAlta(lang) {
     <div class="form-row"><label for="alta-notas">${esc(t.campos.notas[lang])}</label><textarea id="alta-notas" name="notas" rows="4"></textarea></div>
   `;
   const altaForm = netlifyForm(lang, 'alta', `/${lang}/gracias/`, { 'form-name': 'alta' }, t.enviar[lang], extraFields);
-  const main = `<section class="form-page"><div class="container"><h1>${esc(t.titulo[lang])}</h1><p class="lead">${esc(t.subtitulo[lang])}</p>${altaForm}</div></section>`;
+  const main = `<section class="form-page"><div class="container"><h1>${t.titulo[lang]}</h1><p class="lead">${t.subtitulo[lang]}</p>${altaForm}</div></section>`;
   const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
   return baseTemplate({ lang, title: `${esc(t.titulo[lang])} — ${seo.title}`, description: '', canonical, hreflang, htmlLang: lang, bodyClass: 'page-form page-alta', header, main, footer, scripts, noindex: true });
 }
