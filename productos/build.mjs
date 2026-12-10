@@ -170,14 +170,16 @@ function baseTemplate({ lang, title, description, canonical, hreflang, htmlLang,
   textosResueltos.cerrar = resolve(textos.comunes.cerrar);
   textosResueltos.demoAviso = resolve(textos.producto.demoAviso);
 
-  // Solo en herramienta: plantillas de mensajes y textos de botones
   let extraScript = '';
   if (bodyClass.includes('page-tool')) {
     const plantillas = textos.herramientaEnlaces.plantillas;
     const resultados = textos.herramientaEnlaces.resultados;
     const tpl = {};
-    for (const k of ['linkedin','instagram','whatsapp']) {
-      tpl[k] = plantillas[k] ? (plantillas[k][lang] || plantillas[k].es || '') : '';
+    for (const lng of LANG_CODES) {
+      tpl[lng] = {};
+      for (const k of ['linkedin','instagram','whatsapp']) {
+        tpl[lng][k] = plantillas[k]?.[lng] || plantillas[k]?.es || '';
+      }
     }
     extraScript = `<script>
       window.PLANTILLAS = ${JSON.stringify(tpl)};
@@ -444,13 +446,12 @@ function renderProximamente(lang) {
     </article>
   `).join('\n');
 
-  // Un solo formulario Netlify dentro del dialog, CON name="waitlist"
   const modalHtml = `<dialog id="waitlist-modal" class="modal">
     <form method="POST" data-netlify="true" action="${esc('/' + lang + '/proximamente/')}" class="modal-content netlify-form" name="waitlist">
       <input type="checkbox" name="bot-field" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="form-name" value="waitlist">
       <input type="hidden" name="producto_interes" id="modal-producto">
-      <input type="hidden" name="ref" id="wl-ref">                                 <!-- A3 -->
+      <input type="hidden" name="ref" id="wl-ref">
       <h3>${esc(t.modalTitulo[lang])}</h3>
       <div class="form-row"><label for="wl-nombre">${esc(t.modalCampos.nombre[lang])} *</label><input type="text" id="wl-nombre" name="nombre" required></div>
       <div class="form-row"><label for="wl-email">${esc(t.modalCampos.email[lang])} *</label><input type="email" id="wl-email" name="email" required></div>
@@ -477,7 +478,7 @@ function renderAlta(lang) {
   const productosOpts = productos.map(p => `<option value="${p.id}">${esc(getText(p.nombre, lang))}</option>`).join('');
 
   const extraFields = `
-    <input type="hidden" name="ref" id="alta-ref">                                   <!-- A3 -->
+    <input type="hidden" name="ref" id="alta-ref">
     <div class="form-row"><label for="alta-producto">${esc(t.campos.producto[lang])} *</label><select id="alta-producto" name="producto" required><option value="">${esc(textos.comunes.selectPlaceholder[lang])}</option>${productosOpts}</select></div>
     <div class="form-row"><label for="alta-nombre">${esc(t.campos.nombre[lang])} *</label><input type="text" id="alta-nombre" name="nombre" required></div>
     <div class="form-row"><label for="alta-email">${esc(t.campos.email[lang])} *</label><input type="email" id="alta-email" name="email" required></div>

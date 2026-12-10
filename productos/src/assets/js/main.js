@@ -184,7 +184,7 @@
         else if (id === 'sim-men') state.menu = val;
         else if (id === 'sim-bar') state.barraHoras = parseInt(val) || 0;
         else if (id === 'sim-hab') state.habitaciones = parseInt(val) || 0;
-        else if (e.target.classList.contains('sim-ext')) state.extras[e.target.dataset.key] = val;
+        else if (e.target.classList.contains('sim-ext')) { state.extras[e.target.dataset.key] = val; track('demo_interact', `extra:${e.target.dataset.key}`); }
         render(); track('demo_interact', `campo:${id}`);
       });
       $('#sim-print', root).addEventListener('click', () => { track('demo_interact', 'print'); window.print(); });
@@ -269,7 +269,7 @@
       const xAxis = `<line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#999" stroke-width="1"/>`;
       const yAxis = `<line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h-pad}" stroke="#999" stroke-width="1"/>`;
       const kmLeft = `<text x="${pad}" y="${h-pad+20}" font-size="10" fill="#666">0 km</text>`;
-      const kmRight = `<text x="${w-pad}" y="${h-pad+20}" text-anchor="end" font-size="10" fill="#666">${esc(kmTotal.toFixed(1).replace('.',','))} km</text>`;
+      const kmRight = `<text x="${w-pad}" y="${h-pad+20}" text-anchor="end" font-size="10" fill="#666">${esc(kmTotal.toLocaleString(LOCALE, { maximumFractionDigits: 1 }))} km</text>`;
       const altBottom = `<text x="${pad-8}" y="${h-pad+4}" text-anchor="end" font-size="10" fill="#666">${minE}m</text>`;
       const altTop = `<text x="${pad-8}" y="${pad+4}" text-anchor="end" font-size="10" fill="#666">${maxE}m</text>`;
       const xLabel = `<text x="${w/2}" y="${h-6}" text-anchor="middle" font-size="11" fill="#666">${esc(ui.ejeKm)}</text>`;
