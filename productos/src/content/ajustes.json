@@ -3,71 +3,39 @@
     "nombre": "Engrana",
     "claim": "Ingeniería digital para empresas que quieren trabajar mejor",
     "email": "info@engrana-mallorca.com",
-    "telefono": "+34 600 000 000",
-    "whatsapp": "34600000000",
+    "telefono": "",
+    "whatsapp": "",
     "direccion": "Muro, Pla de Mallorca, Illes Balears",
     "nif": "PENDIENTE",
     "web": "https://engrana-mallorca.com",
     "productosWeb": "https://productos.engrana-mallorca.com"
   },
   "stripePaymentLinks": {
-    "concierge": {
-      "piloto": "https://pay.stripe.com/REEMPLAZA_CON_TU_LINK_PILOTO_CONCIERGE",
-      "normal": "https://pay.stripe.com/REEMPLAZA_CON_TU_LINK_NORMAL_CONCIERGE"
-    },
-    "simulador": {
-      "piloto": "https://pay.stripe.com/REEMPLAZA_CON_TU_LINK_PILOTO_SIMULADOR",
-      "normal": "https://pay.stripe.com/REEMPLAZA_CON_TU_LINK_NORMAL_SIMULADOR"
-    },
-    "rutas": {
-      "piloto": "https://pay.stripe.com/REEMPLAZA_CON_TU_LINK_PILOTO_RUTAS",
-      "normal": "https://pay.stripe.com/REEMPLAZA_CON_TU_LINK_NORMAL_RUTAS"
-    }
+    "concierge": { "piloto": "", "normal": "" },
+    "simulador": { "piloto": "", "normal": "" },
+    "rutas": { "piloto": "", "normal": "" }
   },
-  "calComUrl": "https://cal.com/engrana/20min",
+  "calComUrl": "",
   "pilotSpots": {
     "concierge": 3,
     "simulador": 3,
     "rutas": 3
   },
   "videos": {
-    "concierge": {
-      "es": "concierge-es.mp4",
-      "en": "",
-      "de": ""
-    },
-    "simulador": {
-      "es": "simulador-es.mp4",
-      "en": "",
-      "de": ""
-    },
-    "rutas": {
-      "es": "rutas-es.mp4",
-      "en": "",
-      "de": ""
-    }
+    "concierge": { "es": "concierge-es.mp4", "en": "", "de": "" },
+    "simulador": { "es": "simulador-es.mp4", "en": "", "de": "" },
+    "rutas": { "es": "rutas-es.mp4", "en": "", "de": "" }
   },
-  "tracking": {
-    "endpoint": "/.netlify/functions/track-event"
-  },
+  "tracking": { "endpoint": "/.netlify/functions/track-event" },
   "idiomas": {
     "porDefecto": "es",
     "soportados": ["es", "en", "de"],
-    "nombres": {
-      "es": "Español",
-      "en": "English",
-      "de": "Deutsch"
-    },
-    "banderas": {
-      "es": "🇪🇸",
-      "en": "🇬🇧",
-      "de": "🇩🇪"
-    }
+    "nombres": { "es": "Español", "en": "English", "de": "Deutsch" },
+    "banderas": { "es": "🇪🇸", "en": "🇬🇧", "de": "🇩🇪" }
   },
   "seo": {
     "title": "Engrana Productos — Herramientas con IA hechas en Mallorca para negocios de Mallorca",
     "description": "Concierge IA para agroturismos, simulador de bodas, rutas ciclistas para hoteles. Precio piloto -50 % para los 3 primeros. Hecho en Muro.",
-    "ogImage": "/assets/img/og-productos.jpg",
-    "twitterHandle": "@engrana_mallorca"
+    "ogImage": "/assets/img/og-productos.jpg"
   }
 }

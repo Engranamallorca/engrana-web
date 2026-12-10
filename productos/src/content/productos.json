@@ -12,26 +12,26 @@
         "de": "Dein Gast schreibt um 23 Uhr auf Deutsch: «Wo gibt's glutenfreies Brot?», «Taxi zum Flughafen um 5», «Fahrradroute für Kinder?». Du schläfst. Rezeption geschlossen. Morgen das Gleiche."
       },
       "precioPiloto": { "setup": 450, "mensual": 60, "meses": 6, "iva": 21 },
-      "precioNormal": { "setup": 900, "mensual": 120, "meses": 12, "iva": 21 },
+      "precioNormal": { "setup": 900, "mensual": 120, "iva": 21 },
       "incluye": {
         "es": [
           "Asistente WhatsApp Business 24/7 (ES/EN/DE/CA)",
-          "Base de conocimiento: tu guía + 50 FAQs reales + datos locales (farmacias, panaderías, taxis, rutas, urgencias)",
-          "Respuesta instantánea; si no sabe → aviso a tu móvil en 10 seg («Se lo paso a María, contesta en 10 min»)",
+          "Base de conocimiento: tu guía + tus preguntas frecuentes + datos locales (farmacias, panaderías, taxis, rutas, urgencias)",
+          "Respuesta instantánea; si no sabe → aviso inmediato a tu móvil («Se lo paso a María, contesta en breve»)",
           "Plantilla de bienvenida automática al check-in (QR en la llave)",
           "Re-entrenamiento mensual incluido"
         ],
         "en": [
           "WhatsApp Business assistant 24/7 (ES/EN/DE/CA)",
-          "Knowledge base: your guide + 50 real FAQs + local data (pharmacies, bakeries, taxis, routes, emergencies)",
-          "Instant reply; if unknown → alert to your mobile in 10 sec («Forwarding to María, replies in 10 min»)",
+          "Knowledge base: your guide + your FAQs + local data (pharmacies, bakeries, taxis, routes, emergencies)",
+          "Instant reply; if unknown → immediate alert to your mobile («Forwarding to María, replies shortly»)",
           "Automated welcome template at check-in (QR on key)",
           "Monthly retraining included"
         ],
         "de": [
           "WhatsApp Business Assistent 24/7 (ES/EN/DE/CA)",
-          "Wissensdatenbank: Ihr Guide + 50 echte FAQs + lokale Daten (Apotheken, Bäckereien, Taxis, Routen, Notfälle)",
-          "Sofortantwort; wenn unbekannt → Alarm auf Ihr Handy in 10 Sek. («Leite an Maria weiter, Antwort in 10 Min»)",
+          "Wissensdatenbank: Ihr Guide + Ihre FAQs + lokale Daten (Apotheken, Bäckereien, Taxis, Routen, Notfälle)",
+          "Sofortantwort; wenn unbekannt → sofortiger Alarm auf Ihr Handy («Leite an Maria weiter, Antwort folgt»)",
           "Automatische Willkommensvorlage beim Check-in (QR am Schlüssel)",
           "Monatliches Neutraining inklusive"
         ]
@@ -39,17 +39,17 @@
       "pasos": {
         "es": [
           "Entrevista de 1 h: extraemos tu guía, horarios, contactos locales, tono",
-          "Cargamos datos, probamos 200 preguntas reales, ajustamos",
+          "Cargamos datos, lo probamos con preguntas reales de tus huéspedes, ajustamos",
           "Activamos: QR en recepción, enlace en confirmación de reserva, listo"
         ],
         "en": [
           "1 h interview: we extract your guide, hours, local contacts, tone",
-          "Load data, test 200 real questions, adjust",
+          "Load data, test with real guest questions, adjust",
           "Activate: QR at reception, link in booking confirmation, done"
         ],
         "de": [
           "1 Std. Interview: extrahieren Ihren Guide, Zeiten, lokale Kontakte, Tonfall",
-          "Daten laden, 200 echte Fragen testen, anpassen",
+          "Daten laden, mit echten Gästefragen testen, anpassen",
           "Aktivieren: QR an Rezeption, Link in Buchungsbestätigung, fertig"
         ]
       },
@@ -65,9 +65,9 @@
         }
       },
       "faq": [
-        { "p": { "es": "¿Qué pasa con los datos de mis huéspedes?", "en": "What about guest data?", "de": "Was passiert mit Gästedaten?" }, "r": { "es": "Los mensajes pasan por WhatsApp Business (Meta). Nosotros no guardamos conversaciones ni datos personales. Tú sigues siendo el responsable del tratamiento.", "en": "Messages go through WhatsApp Business (Meta). We don't store conversations or personal data. You remain the data controller.", "de": "Nachrichten laufen über WhatsApp Business (Meta). Wir speichern keine Gespräche oder personenbezogenen Daten. Sie bleiben Verantwortlicher." } },
+        { "p": { "es": "¿Qué pasa con los datos de mis huéspedes?", "en": "What about guest data?", "de": "Was passiert mit Gästedaten?" }, "r": { "es": "Los mensajes pasan por WhatsApp Business (Meta) y por el proveedor de IA que te indicaremos por escrito antes de contratar. Firmamos contigo un contrato de encargado de tratamiento.", "en": "Messages go through WhatsApp Business (Meta) and the AI provider we'll indicate in writing before contracting. We sign a data processing agreement with you.", "de": "Nachrichten laufen über WhatsApp Business (Meta) und den KI-Anbieter, den wir Ihnen schriftlich vor Vertragsschluss nennen. Wir schließen einen Auftragsverarbeitungsvertrag mit Ihnen." } },
         { "p": { "es": "¿Y si la IA dice algo incorrecto?", "en": "What if the AI says something wrong?", "de": "Was passiert, wenn die KI etwas Falsches sagt?" }, "r": { "es": "La demo usa respuestas preparadas. En producción, la IA solo responde con tu información verificada. Temas delicados (precios, cancelaciones, quejas) siempre avisan a tu móvil para que respondas tú.", "en": "Demo uses prepared answers. In production, AI only answers with your verified info. Sensitive topics (prices, cancellations, complaints) always alert your mobile for you to reply.", "de": "Demo nutzt vorbereitete Antworten. In Produktion antwortet KI nur mit Ihren geprüften Infos. Sensible Themen (Preise, Stornierungen, Beschwerden) alarmieren immer Ihr Handy zur eigenen Antwort." } },
-        { "p": { "es": "¿Puedo darme de baja?", "en": "Can I cancel?", "de": "Kann ich kündigen?" }, "r": { "es": "Sí, en cualquier momento. Avísanos 30 días antes y te devolvemos la parte no usada de la cuota mensual. La puesta en marcha no es reembolsable (trabajo ya hecho).", "en": "Yes, anytime. 30 days notice, unused monthly fee refunded. Setup fee non-refundable (work already done).", "de": "Ja, jederzeit. 30 Tage Kündigungsfrist, ungenutzte Monatsgebühr wird erstattet. Einrichtungsgebühr nicht erstattbar (bereits erbrachte Leistung)." } }
+        { "p": { "es": "¿Puedo darme de baja?", "en": "Can I cancel?", "de": "Kann ich kündigen?" }, "r": { "es": "Sí, en cualquier momento con 30 días de aviso por email. La cuota del mes en curso no es reembolsable. La puesta en marcha no es reembolsable (trabajo ya hecho).", "en": "Yes, anytime with 30 days email notice. Current month fee non-refundable. Setup fee non-refundable (work already done).", "de": "Ja, jederzeit mit 30 Tagen E-Mail-Frist. Laufender Monatsbeitrag nicht erstattbar. Einrichtungsgebühr nicht erstattbar (bereits erbrachte Leistung)." } }
       ],
       "nuevo": true
     },
@@ -83,44 +83,44 @@
         "de": "Internationale Paare fragen 10 Locations an. Sie erhalten generische PDFs, verstehen nicht, was jeder Euro beinhaltet, und melden sich nicht mehr. Sie verlieren die Hochzeit, bevor Sie die Location zeigen."
       },
       "precioPiloto": { "setup": 600, "mensual": 50, "meses": 6, "iva": 21 },
-      "precioNormal": { "setup": 1200, "mensual": 100, "meses": 12, "iva": 21 },
+      "precioNormal": { "setup": 1200, "mensual": 100, "iva": 21 },
       "incluye": {
         "es": [
-          "Calculadora web interactiva (PWA) con tu marca: fecha, invitados, ceremonia, menú, barra libre, alojamiento, extras (foto, vídeo, dron, fuegos, bus)",
+          "Calculadora web interactiva con tu marca: fecha, invitados, ceremonia, menú, barra libre, alojamiento, extras (foto, vídeo, dron, fuegos, bus)",
           "Presupuesto desglosado en ES/EN/DE + precio por invitado + calendario visual de preparativos (Gantt) + checklist interactiva",
           "PDF bonito para la pareja y sus padres (impresión nativa del navegador)",
           "Captura de lead integrada: email de la pareja → tu hoja de cálculo / CRM",
           "Actualización de precios cuando quieras (tú editas un JSON, sin programar)"
         ],
         "en": [
-          "Interactive web calculator (PWA) with your brand: date, guests, ceremony, menu, open bar, lodging, extras (photo, video, drone, fireworks, bus)",
+          "Interactive web calculator with your brand: date, guests, ceremony, menu, open bar, lodging, extras (photo, video, drone, fireworks, bus)",
           "Itemized budget in ES/EN/DE + price per guest + visual prep calendar (Gantt) + interactive checklist",
           "Beautiful PDF for couple and parents (native browser print)",
           "Lead capture integrated: couple's email → your spreadsheet / CRM",
           "Price updates anytime (you edit a JSON, no coding)"
         ],
         "de": [
-          "Interaktiver Web-Rechner (PWA) mit Ihrer Marke: Datum, Gäste, Zeremonie, Menü, open bar, Unterkunft, Extras (Foto, Video, Drohne, Feuerwerk, Bus)",
+          "Interaktiver Web-Rechner mit Ihrer Marke: Datum, Gäste, Zeremonie, Menü, open bar, Unterkunft, Extras (Foto, Video, Drohne, Feuerwerk, Bus)",
           "Detailliertes Budget in ES/EN/DE + Preis pro Gast + visueller Vorbereitungskalender (Gantt) + interaktive Checkliste",
           "Schönes PDF für Paar und Eltern (nativer Browser-Druck)",
           "Lead-Erfassung integriert: E-Mail des Paares → Ihre Tabelle / CRM",
-          "Preisaktualisierungen jederzeit (Sie bearbeiten ein JSON, kein Code)"
+          "Preisaktualisierungen jederzeit (Sie bearbeiten eine JSON-Datei, kein Code)"
         ]
       },
       "pasos": {
         "es": [
           "Entrevista 2 h: extraemos tus reglas, precios base, márgenes, estacionalidad, proveedores",
-          "Configuramos calculadora, probamos 20 bodas reales, ajustamos textos en 3 idiomas",
+          "Configuramos calculadora, lo probamos con presupuestos que ya hayas hecho, ajustamos textos en 3 idiomas",
           "Publicas el enlace en tu web/Instagram; cada lead llega a tu hoja automáticamente"
         ],
         "en": [
           "2 h interview: extract your rules, base prices, margins, seasonality, suppliers",
-          "Configure calculator, test 20 real weddings, adjust texts in 3 languages",
+          "Configure calculator, test with budgets you've already made, adjust texts in 3 languages",
           "Publish link on web/Instagram; every lead lands in your sheet automatically"
         ],
         "de": [
           "2 Std. Interview: extrahieren Ihre Regeln, Basispreise, Margen, Saisonalität, Lieferanten",
-          "Rechner konfigurieren, 20 echte Hochzeiten testen, Texte in 3 Sprachen anpassen",
+          "Rechner konfigurieren, mit Ihren bestehenden Budgets testen, Texte in 3 Sprachen anpassen",
           "Link auf Web/Instagram veröffentlichen; jeder Lead landet automatisch in Ihrer Tabelle"
         ]
       },
@@ -137,13 +137,7 @@
           "menuPorPersona": 120,
           "barraLibreHora": 15,
           "alojamientoPorHabitacion": 180,
-          "extras": {
-            "foto": 1200,
-            "video": 1500,
-            "dron": 400,
-            "fuegos": 600,
-            "bus": 350
-          }
+          "extras": { "foto": 1200, "video": 1500, "dron": 400, "fuegos": 600, "bus": 350 }
         },
         "avisos": {
           "es": "Precios de ejemplo, no son tarifas de ninguna finca real. La versión final usa tus precios reales.",
@@ -153,7 +147,7 @@
       },
       "faq": [
         { "p": { "es": "¿El PDF lo genera la web o hace falta un programa?", "en": "Does the web generate the PDF or need software?", "de": "Erzeugt das Web das PDF oder braucht man Software?" }, "r": { "es": "Usa la impresión nativa del navegador (Ctrl+P / Cmd+P → Guardar como PDF). Sin librerías externas, sin coste, funciona en móvil y ordenador.", "en": "Uses native browser print (Ctrl+P / Cmd+P → Save as PDF). No external libraries, no cost, works on mobile and desktop.", "de": "Nutzt nativen Browser-Druck (Strg+P / Cmd+P → Als PDF speichern). Keine externen Bibliotheken, kein Kosten, funktioniert auf Mobil und Desktop." } },
-        { "p": { "es": "¿Los leads llegan a mi CRM actual?", "en": "Do leads go to my current CRM?", "de": "Kommen Leads in mein aktuelles CRM?" }, "r": { "es": "Sí. El formulario envía a una hoja de Google Sheets (que ya usas) y desde ahí puedes conectar con Make/n8n a tu CRM, o te la enviamos por email.", "en": "Yes. Form submits to a Google Sheet (which you already use) and from there you can connect via Make/n8n to your CRM, or we email it to you.", "de": "Ja. Formular sendet an ein Google Sheet (das Sie schon nutzen) und von dort via Make/n8n in Ihr CRM, oder wir mailen es Ihnen." } },
+        { "p": { "es": "¿Los leads llegan a mi CRM actual?", "en": "Do leads go to my current CRM?", "de": "Kommen Leads in mein aktuelles CRM?" }, "r": { "es": "Sí. El formulario envía a una hoja de Google Sheets y desde ahí puedes conectar con Make/n8n a tu CRM, o te la enviamos por email.", "en": "Yes. Form submits to a Google Sheet and from there you can connect via Make/n8n to your CRM, or we email it to you.", "de": "Ja. Formular sendet an ein Google Sheet und von dort via Make/n8n in Ihr CRM, oder wir mailen es Ihnen." } },
         { "p": { "es": "¿Puedo cambiar precios yo mismo?", "en": "Can I change prices myself?", "de": "Kann ich Preise selbst ändern?" }, "r": { "es": "Sí. Editas un archivo JSON (te enseñamos) o nos lo pides y lo hacemos en 10 min. Incluido en la cuota.", "en": "Yes. You edit a JSON file (we show you) or ask us and we do it in 10 min. Included in monthly fee.", "de": "Ja. Sie bearbeiten eine JSON-Datei (wir zeigen Ihnen wie) oder bitten uns, wir machen es in 10 Min. In Monatsgebühr enthalten." } }
       ],
       "nuevo": true
@@ -165,48 +159,48 @@
       "sector": { "es": "Hoteles bike-friendly y alquiler", "en": "Bike-friendly hotels & rental", "de": "Fahrradfreundliche Hotels & Verleih" },
       "icono": "🚴",
       "problema": {
-        "es": "Ciclistas alemanes/británicos preguntan en recepción: «Ruta 80 km, 1000 m desnivel, buen café, poco tráfico». Recepción imprime PDF genérico de 2015. El ciclista se va decepcionado. Pierdes alquiler, lavandería, fidelidad.",
-        "en": "German/UK cyclists ask at reception: «80 km, 1000 m elevation, good coffee, low traffic». Reception prints 2015 generic PDF. Cyclist leaves disappointed. You lose rental, laundry, loyalty.",
-        "de": "Deutsche/UK-Radfahrer fragen an der Rezeption: «80 km, 1000 Hm, gutes Café, wenig Verkehr». Rezeption druckt 2015er Standard-PDF. Radfahrer geht enttäuscht. Sie verlieren Verleih, Wäsche, Treue."
+        "es": "Ciclistas alemanes/británicos preguntan en recepción: «Ruta 80 km, 1000 m desnivel, buen café, poco tráfico». Recepción imprime un PDF genérico. El ciclista se va decepcionado. Pierdes alquiler, lavandería, fidelidad.",
+        "en": "German/UK cyclists ask at reception: «80 km, 1000 m elevation, good coffee, low traffic». Reception prints a generic PDF. Cyclist leaves disappointed. You lose rental, laundry, loyalty.",
+        "de": "Deutsche/UK-Radfahrer fragen an der Rezeption: «80 km, 1000 Hm, gutes Café, wenig Verkehr». Rezeption druckt ein Standard-PDF. Radfahrer geht enttäuscht. Sie verlieren Verleih, Wäsche, Treue."
       },
       "precioPiloto": { "setup": 0, "mensual": 75, "meses": 6, "iva": 21 },
-      "precioNormal": { "setup": 0, "mensual": 150, "meses": 12, "iva": 21 },
+      "precioNormal": { "setup": 0, "mensual": 150, "iva": 21 },
       "incluye": {
         "es": [
-          "Widget marca blanca para tu web + QR en recepción: elige nivel, km, desnivel, preferencias (café, puerto, llano, vistas) → ruta real al instante",
-          "Mapa interactivo (MapLibre + OpenFreeMap) + perfil de elevación + tiempo estimado según ritmo + paradas sugeridas (cafeterías, fuentes, tiendas, miradores)",
-          "Plan B automático si hay tramontana fuerte o lluvia (ruta alternativa más resguardada)",
-          "Descarga .gpx / .fit para Garmin, Wahoo, móvil",
+          "Widget marca blanca para tu web + QR en recepción: elige perfil (llano, suave, puerto, épico) → ruta curada al instante",
+          "Mapa interactivo (MapLibre + OpenFreeMap) + perfil de elevación + tiempo estimado según ritmo",
+          "Ruta alternativa recomendada para tramontana o lluvia, elegida por recepción",
+          "Descarga .gpx para Garmin, Wahoo, móvil",
           "Estadísticas de uso mensuales: cuántas rutas, qué perfiles, qué idiomas"
         ],
         "en": [
-          "White-label widget for your web + QR at reception: choose level, km, elevation, preferences (coffee, mountain, flat, views) → real route instantly",
-          "Interactive map (MapLibre + OpenFreeMap) + elevation profile + estimated time by pace + suggested stops (cafés, fountains, shops, viewpoints)",
-          "Automatic Plan B for strong tramontana or rain (more sheltered alternative route)",
-          "Download .gpx / .fit for Garmin, Wahoo, phone",
+          "White-label widget for your web + QR at reception: choose profile (flat, rolling, mountain, epic) → curated route instantly",
+          "Interactive map (MapLibre + OpenFreeMap) + elevation profile + estimated time by pace",
+          "Recommended alternative route for tramontana or rain, chosen by reception",
+          "Download .gpx for Garmin, Wahoo, phone",
           "Monthly usage stats: routes generated, profiles, languages"
         ],
         "de": [
-          "White-Label-Widget für Ihre Web + QR an Rezeption: Level, km, Hm, Präferenzen (Café, Pass, flach, Aussicht) → echte Route sofort",
-          "Interaktive Karte (MapLibre + OpenFreeMap) + Höhenprofil + geschätzte Zeit nach Tempo + vorgeschlagene Stopps (Cafés, Brunnen, Läden, Aussichtspunkte)",
-          "Automatischer Plan B bei starker Tramontana oder Regen (geschütztere Alternativroute)",
-          "Download .gpx / .fit für Garmin, Wahoo, Handy",
+          "White-Label-Widget für Ihre Web + QR an Rezeption: Profil wählen (flach, wellig, bergig, episch) → kuratierte Route sofort",
+          "Interaktive Karte (MapLibre + OpenFreeMap) + Höhenprofil + geschätzte Zeit nach Tempo",
+          "Empfohlene Alternativroute bei Tramontana oder Regen, von der Rezeption gewählt",
+          "Download .gpx für Garmin, Wahoo, Handy",
           "Monatliche Nutzungsstatistiken: generierte Routen, Profile, Sprachen"
         ]
       },
       "pasos": {
         "es": [
-          "Definimos tu zona base (ej. Playa de Muro) y 4 rutas maestras precalculadas (bahía, interior, Formentor, Lluc)",
+          "Definimos tu zona base (ej. Playa de Muro) y 4 rutas maestras curadas (bahía, interior, Formentor, Lluc)",
           "Integramos widget en tu web (un <script>) y ponemos QR en recepción",
           "Cada mes te pasamos estadísticas; si quieres añadir rutas nuevas, lo hacemos en horas"
         ],
         "en": [
-          "Define your base zone (e.g. Playa de Muro) and 4 pre-calculated master routes (bay, interior, Formentor, Lluc)",
+          "Define your base zone (e.g. Playa de Muro) and 4 curated master routes (bay, interior, Formentor, Lluc)",
           "Embed widget in your web (one <script>) and put QR at reception",
           "Monthly stats delivered; new routes added in hours if needed"
         ],
         "de": [
-          "Definieren Sie Ihre Basiszone (z.B. Playa de Muro) und 4 vorkalkulierte Masterrouten (Bucht, Innenland, Formentor, Lluc)",
+          "Definieren Sie Ihre Basiszone (z.B. Playa de Muro) und 4 kuratierte Masterrouten (Bucht, Inland, Formentor, Lluc)",
           "Widget in Ihre Web einbinden (ein <script>) und QR an Rezeption platzieren",
           "Monatliche Statistiken geliefert; neue Routen in Stunden hinzufügbar"
         ]
@@ -232,15 +226,15 @@
       },
       "faq": [
         { "p": { "es": "¿Funciona sin cobertura en la montaña?", "en": "Does it work without coverage in mountains?", "de": "Funktioniert es ohne Empfang in den Bergen?" }, "r": { "es": "El widget genera la ruta online. El ciclista descarga el .gpx y lo sigue en su GPS/celular sin cobertura. El mapa en recepción sí necesita internet.", "en": "Widget generates route online. Cyclist downloads .gpx and follows on GPS/phone offline. Reception map needs internet.", "de": "Widget generiert Route online. Radfahrer lädt .gpx herunter und folgt auf GPS/Handy offline. Kartenanzeige an Rezeption braucht Internet." } },
-        { "p": { "es": "¿Y si el ciclista se pierde?", "en": "What if cyclist gets lost?", "de": "Was passiert, wenn sich der Radfahrer verfährt?" }, "r": { "es": "El .gpx carga en cualquier navegador (Garmin, Wahoo, Komoot, Strava, móvil) con navegación por voz. Además, la ruta pasa por pueblos con cobertura.", "en": "The .gpx loads in any navigator (Garmin, Wahoo, Komoot, Strava, phone) with voice navigation. Route also passes through villages with coverage.", "de": "Das .gpx lädt in jedem Navigator (Garmin, Wahoo, Komoot, Strava, Handy) mit Sprachnavigation. Route führt auch durch Dörfer mit Empfang." } },
+        { "p": { "es": "¿Y si el ciclista se pierde?", "en": "What if cyclist gets lost?", "de": "Was passiert, wenn sich der Radfahrer verfährt?" }, "r": { "es": "El .gpx carga en cualquier GPS o app (Garmin, Wahoo, Komoot, móvil). Además, la ruta pasa por pueblos con cobertura.", "en": "The .gpx loads in any GPS or app (Garmin, Wahoo, Komoot, phone). Route also passes through villages with coverage.", "de": "Das .gpx lädt in jedem GPS oder App (Garmin, Wahoo, Komoot, Handy). Route führt auch durch Dörfer mit Empfang." } },
         { "p": { "es": "¿Puedo añadir mis propias paradas (mi café, mi tienda)?", "en": "Can I add my own stops (my café, my shop)?", "de": "Kann ich eigene Stopps hinzufügen (mein Café, mein Laden)?" }, "r": { "es": "Sí. Nos pasas la lista (nombre, coordenadas, tipo) y la integramos en tu widget. Incluido en la cuota.", "en": "Yes. Send us the list (name, coordinates, type) and we integrate it in your widget. Included in fee.", "de": "Ja. Senden Sie uns die Liste (Name, Koordinaten, Typ) und wir integrieren sie in Ihr Widget. In Gebühr enthalten." } }
       ],
       "nuevo": true
     }
   ],
   "proximamente": [
-    { "id": "urbanismo", "titulo": { "es": "Validador urbanístico «¿Puedo construir aquí?»", "en": "Planning validator «Can I build here?»", "de": "Bauprüfung «Darf ich hier bauen?»" }, "sector": { "es": "Inmobiliarias de extranjeros", "en": "Foreign buyer agencies", "de": "Makler für Auslandskäufer" }, "descripcion": { "es": "Informe automático en 5 min (referencia catastral → clasificación, edificabilidad, protecciones, suministros, acceso, riesgo). EN/DE/ES. Responsabilidad legal: en validación.", "en": "Auto report in 5 min (cadastral ref → classification, buildability, protections, utilities, access, risk). EN/DE/ES. Legal liability: under validation.", "de": "Auto-Report in 5 Min (Katasterref → Klassifizierung, Baubarkeit, Schutzgebiete, Versorgung, Zugang, Risiko). EN/DE/ES. Rechtliche Haftung: in Validierung." }, "listaEspera": true },
-    { "id": "etiquetado", "titulo": { "es": "Etiquetado inteligente DO / Alérgenos / Idiomas", "en": "Smart labeling PDO / Allergens / Languages", "de": "Smartes Etikett g.U. / Allergene / Sprachen" }, "sector": { "es": "Producto local (aceite, sobrasada, vino, sal, queso, cerveza)", "en": "Local produce (oil, sobrasada, wine, salt, cheese, beer)", "de": "Lokale Produkte (Öl, Sobrasada, Wein, Salz, Käse, Bier)" }, "descripcion": { "es": "Editor visual + motor normativo UE 1169/2011 + IA traductora legal + QR dinámico. Cambio de alérgeno → regenera todo en 1 min. Responsabilidad legal: en validación.", "en": "Visual editor + EU 1169/2011 engine + legal translator AI + dynamic QR. Allergen change → regenerates all in 1 min. Legal liability: under validation.", "de": "Visueller Editor + EU 1169/2011 Engine + rechtlicher KI-Übersetzer + dynamischer QR. Allergenwechsel → alles in 1 Min neu. Rechtliche Haftung: in Validierung." }, "listaEspera": true },
+    { "id": "urbanismo", "titulo": { "es": "Validador urbanístico «¿Puedo construir aquí?»", "en": "Planning validator «Can I build here?»", "de": "Bauprüfung «Darf ich hier bauen?»" }, "sector": { "es": "Inmobiliarias de extranjeros", "en": "Foreign buyer agencies", "de": "Makler für Auslandskäufer" }, "descripcion": { "es": "Informe automático (referencia catastral → clasificación, edificabilidad, protecciones, suministros, acceso, riesgo). EN/DE/ES. Responsabilidad legal: en validación.", "en": "Auto report (cadastral ref → classification, buildability, protections, utilities, access, risk). EN/DE/ES. Legal liability: under validation.", "de": "Auto-Report (Katasterref → Klassifizierung, Baubarkeit, Schutzgebiete, Versorgung, Zugang, Risiko). EN/DE/ES. Rechtliche Haftung: in Validierung." }, "listaEspera": true },
+    { "id": "etiquetado", "titulo": { "es": "Etiquetado inteligente DO / Alérgenos / Idiomas", "en": "Smart labeling PDO / Allergens / Languages", "de": "Smartes Etikett g.U. / Allergene / Sprachen" }, "sector": { "es": "Producto local (aceite, sobrasada, vino, sal, queso, cerveza)", "en": "Local produce (oil, sobrasada, wine, salt, cheese, beer)", "de": "Lokale Produkte (Öl, Sobrasada, Wein, Salz, Käse, Bier)" }, "descripcion": { "es": "Editor visual + motor normativo UE 1169/2011 + IA traductora legal + QR dinámico. Cambio de alérgeno → regenera todo. Responsabilidad legal: en validación.", "en": "Visual editor + EU 1169/2011 engine + legal translator AI + dynamic QR. Allergen change → regenerates all. Legal liability: under validation.", "de": "Visueller Editor + EU 1169/2011 Engine + rechtlicher KI-Übersetzer + dynamischer QR. Allergenwechsel → alles neu. Rechtliche Haftung: in Validierung." }, "listaEspera": true },
     { "id": "puerto", "titulo": { "es": "Gemelo digital «Estado del puerto»", "en": "Digital twin «Marina status»", "de": "Digitaler Zwilling «Hafenstatus»" }, "sector": { "es": "Marinas, varaderos, brokers náuticos", "en": "Marinas, boatyards, marine brokers", "de": "Marinas, Werften, Bootsmakler" }, "descripcion": { "es": "Panel tiempo real (AIS + planning manual) + portal cliente EN/DE/ES para autorreserva y check-in digital. Requiere hardware/sensores. En fase de definición.", "en": "Real-time panel (AIS + manual planning) + client portal EN/DE/ES for self-booking and digital check-in. Requires hardware/sensors. In definition phase.", "de": "Echtzeit-Panel (AIS + manuelle Planung) + Kundenportal EN/DE/ES für Selbstbuchung und digitalen Check-in. Benötigt Hardware/Sensoren. In Definitionsphase." }, "listaEspera": true },
     { "id": "cosecha", "titulo": { "es": "Predictor «Cosecha y mercado» para el Pla", "en": "«Harvest & market» predictor for Pla", "de": "«Ernte & Markt»-Prognose für den Pla" }, "sector": { "es": "Agricultores (almendro, olivo, viña, cereal)", "en": "Farmers (almond, olive, vine, cereal)", "de": "Landwirte (Mandel, Olive, Wein, Getreide)" }, "descripcion": { "es": "App móvil + IA ligera (SIAR/AEMET + Sentinel-2 NDVI) → alertas WhatsApp: riesgo mildiu, madurez óptima, previsión precio. Modelo local en prueba. Sin responsabilidad aún.", "en": "Mobile app + light AI (SIAR/AEMET + Sentinel-2 NDVI) → WhatsApp alerts: mildew risk, optimal maturity, price forecast. Local model testing. No liability yet.", "de": "Mobile App + leichte KI (SIAR/AEMET + Sentinel-2 NDVI) → WhatsApp-Alarme: Mehltau-Risiko, optimale Reife, Preisprognose. Lokales Modell in Test. Noch keine Haftung." }, "listaEspera": true }
   ]
