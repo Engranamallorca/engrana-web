@@ -170,6 +170,15 @@ function baseTemplate({ lang, title, description, canonical, hreflang, htmlLang,
   textosResueltos.cerrar = resolve(textos.comunes.cerrar);
   textosResueltos.demoAviso = resolve(textos.producto.demoAviso);
 
+  // --- Open Graph / Twitter ---
+  const ogTitle = title;
+  const ogDesc = description || getText(seo.description, lang);
+  const ogUrl = canonical || '';
+  const ogImage = `${empresa.productosWeb}${seo.ogImage}`;
+  const ogLocaleMap = { es: 'es_ES', en: 'en_GB', de: 'de_DE' };
+  const ogLocale = ogLocaleMap[lang] || 'es_ES';
+  const ogSiteName = esc(empresa.nombre);
+
   let extraScript = '';
   if (bodyClass.includes('page-tool')) {
     const plantillas = textos.herramientaEnlaces.plantillas;
@@ -196,10 +205,20 @@ function baseTemplate({ lang, title, description, canonical, hreflang, htmlLang,
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
-  <meta name="description" content="${esc(description)}">
+  <meta name="description" content="${esc(description || getText(seo.description, lang))}">
   <meta name="robots" content="${robots}">
   ${canonicalTag}
   ${hreflang}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${ogSiteName}">
+  <meta property="og:title" content="${esc(ogTitle)}">
+  <meta property="og:description" content="${esc(ogDesc)}">
+  ${ogUrl ? `<meta property="og:url" content="${esc(ogUrl)}">` : ''}
+  <meta property="og:image" content="${esc(`${empresa.productosWeb}${seo.ogImage}`)}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="${ogLocaleMap[lang] || 'es_ES'}">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/manrope-latin-wght-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/newsreader-latin-wght-italic.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css">
@@ -544,7 +563,7 @@ function renderGracias(lang) {
   </section>`;
 
   const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
-  return baseTemplate({ lang, title: `${esc(t.titulo[lang])} — ${getText(seo.title, lang)}`, description: '', canonical, hreflang, htmlLang: lang, bodyClass: 'page-gracias', header, main, footer, scripts, noindex: true });
+  return baseTemplate({ lang, title: `${t.titulo[lang]} — ${getText(seo.title, lang)}`, description: '', canonical, hreflang, htmlLang: lang, bodyClass: 'page-gracias', header, main, footer, scripts, noindex: true });
 }
 
 // ─── RENDER: LEGALES ─────────────────────────────────────────────────
@@ -566,7 +585,7 @@ function renderLegal(lang, type) {
   </section>`;
 
   const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
-  return baseTemplate({ lang, title: `${esc(legal.titulo[lang])} — ${getText(seo.title, lang)}`, description: '', canonical, hreflang, htmlLang: lang, bodyClass: 'page-legal', header, main, footer, scripts, noindex: false });
+  return baseTemplate({ lang, title: `${legal.titulo[lang]} — ${getText(seo.title, lang)}`, description: '', canonical, hreflang, htmlLang: lang, bodyClass: 'page-legal', header, main, footer, scripts, noindex: false });
 }
 
 // ─── RENDER: 404 ─────────────────────────────────────────────────────
@@ -587,7 +606,7 @@ function render404(lang) {
   </section>`;
 
   const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
-  return baseTemplate({ lang, title: `${esc(t.titulo[lang])} — ${getText(seo.title, lang)}`, description: '', canonical, hreflang, htmlLang: lang, bodyClass: 'page-404', header, main, footer, scripts, noindex: true });
+  return baseTemplate({ lang, title: `${t.titulo[lang]} — ${getText(seo.title, lang)}`, description: '', canonical, hreflang, htmlLang: lang, bodyClass: 'page-404', header, main, footer, scripts, noindex: true });
 }
 
 // ─── RENDER: HERRAMIENTA DE ENLACES (página interna, solo ES) ────────
@@ -599,7 +618,7 @@ function renderHerramienta(lang) {
   const main = `<div class="tool-page">${renderHerramientaEnlacesContent(lang)}</div>`;
   const headExtra = `<script src="/assets/vendor/qrcode.js"></script>`;
   const scripts = `<script>document.documentElement.lang = "${lang}";</script>`;
-  return baseTemplate({ lang, title: `${esc(textos.herramientaEnlaces.titulo[lang])} — ${getText(seo.title, lang)}`, description: '', canonical, hreflang: '', htmlLang: lang, bodyClass: 'page-tool', header, main, footer, scripts, noindex: true, headExtra });
+  return baseTemplate({ lang, title: `${textos.herramientaEnlaces.titulo[lang]} — ${getText(seo.title, lang)}`, description: '', canonical, hreflang: '', htmlLang: lang, bodyClass: 'page-tool', header, main, footer, scripts, noindex: true, headExtra });
 }
 
 // ─── ESCRITURA DE ARCHIVOS ───────────────────────────────────────────
