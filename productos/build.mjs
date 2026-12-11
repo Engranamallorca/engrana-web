@@ -668,7 +668,7 @@ function writeRootIndex() {
       var lang = (navigator.language || navigator.userLanguage || 'es').toLowerCase().slice(0,2);
       if (lang === 'ca') lang = 'es';
       var target = (lang === 'en' || lang === 'de') ? lang : 'es';
-      window.location.replace('/' + target + '/');
+      window.location.replace('/' + target + '/' + window.location.search + window.location.hash);
     })();
   </script>
 </head>
