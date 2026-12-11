@@ -1,0 +1,21 @@
+COPY FACEBOOK — Página de Engrana
+Imágenes: imagen-facebook-vertical.png (1200×1500) o imagen-facebook-cuadrada.png (1080×1080)
+-----------------------------------------------------------------
+
+Hoy queremos compartir con vosotros algo que nos hace mucha ilusión: Baleares en Línea ha publicado un reportaje sobre Engrana. 😊
+
+Muchas gracias al equipo del medio por el interés y por el cariño con el que han contado nuestra historia.
+
+Para quien todavía no nos conozca: en Engrana ayudamos a empresas de Mallorca a trabajar mejor con la tecnología. Automatizamos tareas que se repiten cada día, aplicamos la inteligencia artificial donde de verdad aporta, conectamos los programas que ya utilizan y creamos herramientas a medida para cada equipo. Siempre paso a paso y adaptándonos a cómo trabaja cada empresa.
+
+Lo hacemos desde Muro, cerca de las empresas con las que colaboramos.
+
+Si tenéis un rato, podéis leer el reportaje aquí 👉 https://balearesenlinea.es/engrana-mallorca/
+
+Y si en vuestra empresa hay algo que os gustaría simplificar, estaremos encantados de hablar: https://www.engrana-mallorca.com/
+
+-----------------------------------------------------------------
+NOTAS
+- Tono cercano y de agradecimiento, sin llamada a la venta agresiva. No promocionar como anuncio pagado.
+- Si se conoce la página de Facebook del medio, mencionarla (@Baleares en Línea) tras comprobar el nombre exacto.
+- Facebook genera una vista previa del enlace; si muestra imágenes cambiadas (ver referencias-utilizadas.txt, punto 4), publicar con la imagen propia en lugar de la vista previa.

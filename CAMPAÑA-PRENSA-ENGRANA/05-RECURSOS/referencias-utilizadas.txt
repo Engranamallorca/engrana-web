@@ -1,0 +1,53 @@
+REFERENCIAS UTILIZADAS — Campaña de prensa «Engrana en Baleares en Línea»
+==========================================================================
+
+1. FUENTE DE LA NOTICIA
+- Medio: BALEARES EN LÍNEA
+- Reportaje: «Engrana, tecnología aplicada a la automatización empresarial desde Muro, Mallorca»
+- URL: https://balearesenlinea.es/engrana-mallorca/
+- Web de Engrana: https://www.engrana-mallorca.com/
+- Datos tomados del encargo: fundador Jaume Moranta, sede en Muro (Mallorca), proyectos INOX-BRICO, Taxi 25 Muro y Gaspar Picó SL.
+- IMPORTANTE: desde este entorno de trabajo NO se ha podido abrir la página del medio (el proxy de red bloquea balearesenlinea.es). El titular y el contenido se han tomado del encargo, no de la página. Conviene revisar que el titular coincide literalmente antes de publicar.
+
+2. QUÉ NO SE HA HECHO (A PROPÓSITO)
+- No se ha usado el logotipo del medio ni ninguna captura o portada suya. El nombre «BALEARES EN LÍNEA» aparece solo compuesto en tipografía. La tarjeta tipo «artículo» de LinkedIn, Story y WhatsApp es una representación editorial propia: solo contiene el titular real, la URL real y una foto de Muro; no tiene texto inventado del reportaje.
+- El sello circular dice «EN LOS MEDIOS · BALEARES EN LÍNEA». No se menciona ningún premio, certificación ni reconocimiento institucional.
+- No hay cifras, métricas, resultados ni testimonios inventados.
+- No hay imágenes generadas por IA. No se han gastado créditos.
+- Logotipo de Engrana: archivos oficiales del repositorio sin modificar (web/assets → logo-light.png y logo-dark.png; copiados como logo-engrana-blanco.png y logo-engrana-oscuro.png).
+
+3. IMÁGENES UTILIZADAS (05-RECURSOS/editables/assets/)
+
+| Archivo | Tipo (web/assets/media.json) | Dónde se usa |
+| muro-aerea.jpg | foto real de Muro | LinkedIn, carrusel 01 y 03, Story enlace, imagen contactos |
+| muro-vista.jpg | foto real de Muro | Story noticia, WhatsApp |
+| inox-panel-comercial-2026.jpg | captura real del panel comercial de INOX-BRICO, facilitada por Jaume (datos de clientes difuminados) | Carrusel 03 |
+| taxi25-panel-administracion-2026.jpg | captura real del panel de administración de Taxi 25 Muro, facilitada por Jaume (importes y nombres difuminados) | Carrusel 03 |
+| st-revision.jpg | Adobe Stock, licenciado (archivo-licenciado) | Fondo LinkedIn |
+| st-responsable.jpg | Adobe Stock, licenciado | Carrusel 04 |
+| st-equipo.jpg | Adobe Stock, licenciado | Facebook vertical y cuadrada |
+(Las capturas antiguas de la web —inox-pipeline, inox-panel, taxi25-acceso y taxi25-admin— se han retirado de la campaña por indicación de Jaume. st-teclado.jpg y st-pasillo.jpg se guardan como alternativas; no se usan.)
+
+- Las fotos de stock son material licenciado que ya se usa en la web. Son reales (no IA), pero NO son personas de Engrana ni de sus clientes. No se deben presentar como «nuestro equipo».
+- Las capturas de INOX-BRICO y Taxi 25 Muro son las últimas versiones, con los nombres de clientes, taxistas e importes difuminados. Aún se leen sectores y provincias de clientes de INOX-BRICO (p. ej. «A Coruña · Tornillerías»), pero no los nombres. CONFIRMAR con INOX-BRICO y Taxi 25 Muro que aceptan que se publiquen antes de difundir.
+- Tipografías: Manrope y Newsreader (licencia SIL OFL, archivos en assets/fonts).
+
+4. INCIDENCIA DETECTADA EN EL MEDIO
+- En la página del reportaje en Baleares en Línea, según ha indicado Jaume, las imágenes de Taxi 25 Muro e INOX-BRICO están cambiadas (en Taxi aparece la de INOX-BRICO y al revés).
+- En la web de Engrana las imágenes son correctas: taxi-25-muro usa og-taxi.jpg e inox-brico usa og-inox.jpg. El error parece estar en el medio.
+- Recomendación: pedir al medio que las corrija ANTES de difundir la campaña, porque la gente que entre desde redes las verá.
+
+5. RECURSOS QUE FALTAN (NO SE HAN INVENTADO)
+- Retrato real de Jaume Moranta (fundador). No existe en el repositorio (docs/web-v6/GRABACIONES.md, punto 7). Con un retrato real, la pieza de LinkedIn ganaría mucho: sustituir el fondo de stock por esa foto.
+- Fotografías reales de Gaspar Picó SL. No hay ninguna. En el carrusel 03 se usa una foto aérea de Muro rotulada «Muro · imagen de la zona» y una nota aclara que no es la empresa. La foto «almacen-fertilizantes-baleares» de la web NO se ha usado porque no está confirmado que sea de Gaspar Picó.
+- Usuario exacto del medio en Instagram y Facebook para mencionarlo: no se ha podido comprobar.
+
+6. ARCHIVOS EDITABLES
+- 05-RECURSOS/editables/campana.html → todas las piezas. Cada pieza se abre con ?p=<nombre> (linkedin, ig1…ig5, story_noticia, story_enlace, story_enlace_limpia, facebook_v, facebook_c, whatsapp, contactos). Textos, colores (variables :root) y fotos se cambian ahí.
+- 05-RECURSOS/editables/exportar.mjs → vuelve a generar todos los PNG al tamaño exacto (node exportar.mjs; requiere Playwright). Se puede exportar solo una pieza: node exportar.mjs linkedin
+- El HTML también se puede importar a Adobe Express si se prefiere editar allí (no se ha hecho).
+
+7. COMPROBACIONES REALIZADAS
+- Dimensiones verificadas una a una (ver 05-RECURSOS/comprobacion-dimensiones.txt).
+- Ortografía y tildes revisadas en todas las piezas y textos.
+- Nada se ha publicado. Todas las publicaciones se hacen a mano.

@@ -1,0 +1,13 @@
+01-LINKEDIN/imagen-linkedin.png                         1200x1500  esperado 1200x1500  OK
+02-INSTAGRAM/carrusel-01.png                            1080x1350  esperado 1080x1350  OK
+02-INSTAGRAM/carrusel-02.png                            1080x1350  esperado 1080x1350  OK
+02-INSTAGRAM/carrusel-03.png                            1080x1350  esperado 1080x1350  OK
+02-INSTAGRAM/carrusel-04.png                            1080x1350  esperado 1080x1350  OK
+02-INSTAGRAM/carrusel-05.png                            1080x1350  esperado 1080x1350  OK
+02-INSTAGRAM/story-enlace-guia-sticker.png              1080x1920  esperado 1080x1920  OK
+02-INSTAGRAM/story-enlace.png                           1080x1920  esperado 1080x1920  OK
+02-INSTAGRAM/story-noticia.png                          1080x1920  esperado 1080x1920  OK
+03-FACEBOOK/imagen-facebook-cuadrada.png                1080x1080  esperado 1080x1080  OK
+03-FACEBOOK/imagen-facebook-vertical.png                1200x1500  esperado 1200x1500  OK
+04-WHATSAPP/imagen-contactos-1200x630.png               1200x630  esperado 1200x630  OK
+04-WHATSAPP/imagen-whatsapp.png                         1080x1920  esperado 1080x1920  OK
