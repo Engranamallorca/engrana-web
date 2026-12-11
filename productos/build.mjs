@@ -635,18 +635,34 @@ function writeGlobal404(html) { writeFileSync(join(DIST, '404.html'), html); }
 
 // index.html en raíz para redirección por idioma
 function writeRootIndex() {
+  const ogTitle = getText(seo.title, 'es');
+  const ogDesc = getText(seo.description, 'es');
+  const ogUrl = `${empresa.productosWeb}/`;
+  const ogImage = `${empresa.productosWeb}${seo.ogImage}`;
+  const ogSiteName = esc(empresa.nombre);
+
   const html = `<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(getText(seo.title, 'es'))}</title>
-  <meta name="description" content="${esc(getText(seo.description, 'es'))}">
+  <title>${esc(ogTitle)}</title>
+  <meta name="description" content="${esc(ogDesc)}">
   <meta name="robots" content="noindex, follow">
-  <link rel="alternate" hreflang="es" href="https://productos.engrana-mallorca.com/es/">
-  <link rel="alternate" hreflang="en" href="https://productos.engrana-mallorca.com/en/">
-  <link rel="alternate" hreflang="de" href="https://productos.engrana-mallorca.com/de/">
-  <link rel="alternate" hreflang="x-default" href="https://productos.engrana-mallorca.com/es/">
+  <link rel="alternate" hreflang="es" href="${esc('https://productos.engrana-mallorca.com/es/')}">
+  <link rel="alternate" hreflang="en" href="${esc('https://productos.engrana-mallorca.com/en/')}">
+  <link rel="alternate" hreflang="de" href="${esc('https://productos.engrana-mallorca.com/de/')}">
+  <link rel="alternate" hreflang="x-default" href="${esc('https://productos.engrana-mallorca.com/es/')}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${ogSiteName}">
+  <meta property="og:title" content="${esc(ogTitle)}">
+  <meta property="og:description" content="${esc(ogDesc)}">
+  <meta property="og:url" content="${esc(ogUrl)}">
+  <meta property="og:image" content="${esc(ogImage)}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
   <script>
     (function() {
       var lang = (navigator.language || navigator.userLanguage || 'es').toLowerCase().slice(0,2);
