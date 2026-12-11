@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Folleto A5 Engrana — Plantilla Completa (ES/EN/DE)</title>
+<style>
+  @font-face { font-family: 'Manrope'; src: url('./fonts/manrope-latin-wght-normal.woff2') format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Manrope'; src: url('./fonts/manrope-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Newsreader'; src: url('./fonts/newsreader-latin-wght-italic.woff2') format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Newsreader'; src: url('./fonts/newsreader-latin-ext-wght-italic.woff2') format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+  :root {
+    --verde: #103D33;
+    --verde-claro: #2C6E5C;
+    --oro: #E5A52F;
+    --crema: #F5F3EC;
+    --papel: #EDEAE0;
+    --tinta: #0F1E1A;
+    --tinta-clara: #5E6B66;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  @page {
+    size: 154mm 216mm; /* 148x210 + 3mm sangrado cada lado */
+    margin: 0;
+    /* Línea de corte: 148x210 mm centrado (3mm sangrado cada lado) */
+  }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: #F5F3EC;
+    color: #0F1E1A;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .page {
+    width: 148mm;
+    height: 210mm;
+    padding: 15mm;
+    position: relative;
+    page-break-after: always;
+    background: #F5F3EC;
+    color: #0F1E1A;
+  }
+
+  /* NO .page::before con attr(data-name) */
+
+  h1 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 22pt;
+    line-height: 1.2;
+    color: #103D33;
+    margin-bottom: 8pt;
+  }
+  h1 em {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: #E5A52F;
+    font-size: inherit;
+  }
+
+  h2 {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 16pt;
+    line-height: 1.25;
+    color: #103D33;
+    margin: 12pt 0 6pt;
+  }
+
+  p {
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #0F1E1A;
+    margin: 0 0 8pt;
+  }
+
+  .lead {
+    font-size: 12pt;
+    color: #2C6E5C;
+    margin-bottom: 10pt;
+  }
+
+  .eyebrow {
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #2C6E5C;
+    margin-bottom: 6pt;
+    display: flex;
+    align-items: center;
+    gap: 4pt;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 12pt;
+    height: 1.5pt;
+    background: #E5A52F;
+    flex: none;
+  }
+
+  .bullet-list {
+    list-style: none;
+    margin: 0 0 10pt;
+  }
+  .bullet-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 6pt;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    padding: 4pt 0;
+    color: #0F1E1A;
+  }
+  .bullet-list li::before {
+    content: '✓';
+    color: #E5A52F;
+    font-weight: 800;
+    font-size: 9pt;
+    flex-shrink: 0;
+  }
+
+  .price-box {
+    background: #103D33;
+    color: #F5F3EC;
+    border-radius: 8pt;
+    padding: 12pt 16pt;
+    margin: 10pt 0;
+    text-align: center;
+  }
+  .price-box .label {
+    font-size: 9pt;
+    color: #E5A52F;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4pt;
+  }
+  .price-box .amount {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 18pt;
+    color: #F5F3EC;
+    line-height: 1.2;
+  }
+  .price-box .amount span {
+    white-space: nowrap;
+  }
+  .price-box .detail {
+    font-size: 9pt;
+    color: #EDEAE0;
+    margin-top: 4pt;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6pt;
+    margin-top: 12pt;
+    padding: 8pt 16pt;
+    background: #103D33;
+    color: #F5F3EC;
+    border-radius: 999pt;
+    font-size: 10pt;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .btn .arrow {
+    width: 10pt;
+    height: 10pt;
+  }
+
+  .logo {
+    position: absolute;
+    bottom: 10mm;
+    right: 15mm;
+    width: 30mm;
+    height: auto;
+  }
+  .logo img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .qr-box {
+    position: absolute;
+    bottom: 10mm;
+    left: 15mm;
+    width: 25mm;
+    height: 25mm;
+  }
+  .qr-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .qr-personal {
+    position: absolute;
+    bottom: 10mm;
+    left: 50mm;
+    width: 30mm;
+    height: 30mm;
+    border: 1pt dashed #5E6B66;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6pt;
+    color: #5E6B66;
+    text-align: center;
+    padding: 2pt;
+  }
+
+  .page-img {
+    width: 100%;
+    max-width: 118mm;
+    height: auto;
+    border-radius: 4pt;
+    margin: 6pt auto 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     CONCIERGE — ES
+============================================================ -->
+
+<!-- CARA A — CONCIERGE ES -->
+<div class="page" data-name="folio-concierge-a-es">
+  <div class="eyebrow">Concierge de WhatsApp</div>
+  <h1>Tu huésped pregunta a las 23 h.<br>Tú <em>duermes</em>.</h1>
+  <p class="lead">El asistente responde con tu guía. Lo que no sabe, te avisa.</p>
+
+  <ul class="bullet-list">
+    <li>Asistente WhatsApp 24/7 en ES/EN/DE/CA</li>
+    <li>Tu guía + tus FAQs + datos locales</li>
+    <li>Lo que no sabe → aviso a tu móvil</li>
+    <li>Bienvenida automática al check-in (QR en la llave)</li>
+    <li>Actualización mensual incluida</li>
+  </ul>
+
+  <div class="price-box">
+    <div class="label">Precio piloto para los 3 primeros</div>
+    <div class="amount">
+      <span>450 € puesta en marcha</span><br>
+      <span>60 €/mes + IVA</span>
+    </div>
+    <div class="detail">Durante 6 meses; después, 120 €/mes + IVA. Sin permanencia.</div>
+  </div>
+
+  <p style="font-size:10pt; color:#2C6E5C; margin-top:12pt; font-weight:600;">
+    productos.engrana-mallorca.com/es/concierge/
+  </div>
+  <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
+  <div class="qr-box"><img src="./img/qr-concierge-folio.png" alt="QR demo"></div>
+</div>
+
+<!-- CARA B — CONCIERGE ES -->
+<div class="page" data-name="folio-concierge-b-es">
+  <div class="eyebrow">Cómo se pone en marcha</div>
+  <h1>Tres pasos.</h1>
+  <ol style="margin: 0; padding-left: 20pt; font-size: 11pt; line-height: 1.6;">
+    <li>Entrevista 1 h: extraemos tu guía, horarios, contactos, tono</li>
+    <li>Cargamos datos, probamos, ajustamos</li>
+    <li>Activamos: QR en recepción, enlace en confirmación, listo</li>
+  </ol>
+
+  <h2 style="margin-top: 16pt;">Precio piloto</h2>
+  <div class="price-box">
+    <div class="label">Precio piloto para los 3 primeros</div>
+    <div class="amount">
+      <span>450 € puesta en marcha</span><br>
+      <span>60 €/mes + IVA</span>
+    </div>
+    <div class="detail">Durante 6 meses; después, 120 €/mes + IVA. Sin permanencia.</div>
+  </div>
+
+  <h2 style="margin-top: 16pt;">Contacto</h2>
+  <p>Jaume Moranta · Engrana · Muro (Mallorca)</p>
+  <p>WhatsApp: +34 662 358 770</p>
+  <p>info@engrana-mallorca.com</p>
+  <p>productos.engrana-mallorca.com/es/concierge/</p>
+
+  <div class="qr-box"><img src="./img/qr-concierge-folio.png" alt="QR demo" style="width: 100%; height: auto;"></div>
+  <div class="qr-personal">Tu QR personal</div>
+  <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
+</div>
+
+<!-- ============================================================
+     SIMULADOR — ES
+============================================================ -->
+
+<!-- CARA A — SIMULADOR ES -->
+<div class="page" data-name="folio-simulador-a-es">
+  <div class="eyebrow">Simulador de presupuesto de boda</div>
+  <h1>El PDF no se lee<br>en el <em>móvil</em>.</h1>
+  <p class="lead">La calculadora muestra total, precio por invitado y calendario al instante.</p>
+
+  <ul class="bullet-list">
+    <li>Calculadora con tu marca: fecha, invitados, ceremonia, menú, barra, extras</li>
+    <li>Desglose, precio por invitado, calendario Gantt, checklist</li>
+    <li>PDF directo del navegador (Ctrl+P / Cmd+P)</li>
+    <li>Lead directo a tu hoja/CRM</li>
+    <li>Cambias tus precios cuando quieras</li>
+  </ul>
+
+  <div class="price-box">
+    <div class="label">Precio piloto para los 3 primeros</div>
+    <div class="amount">
+      <span>600 € puesta en marcha</span><br>
+      <span>50 €/mes + IVA</span>
+    </div>
+    <div class="detail">Durante 6 meses; después, 100 €/mes + IVA. Sin permanencia.</div>
+  </div>
+
+  <p style="font-size:10pt; color:#2C6E5C; margin-top:12pt; font-weight:600;">
+    productos.engrana-mallorca.com/es/simulador/
+  </p>
+  <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
+  <div class="qr-box"><img src="./img/qr-simulador-folio.png" alt="QR demo"></div>
+</div>
+
+<!-- CARA B — SIMULADOR ES -->
+<div class="page" data-name="folio-simulador-b-es">
+  <div class="eyebrow">Cómo se pone en marcha</div>
+  <h1>Dos horas.<br>Tu calculadora lista.</h1>
+  <ol style="margin: 0; padding-left: 20pt; font-size: 11pt; line-height: 1.6;">
+    <li>Entrevista 2 h: extraemos tus reglas, precios, márgenes, estacionalidad, proveedores</li>
+    <li>Configuramos, probamos con tus presupuestos reales, ajustamos 3 idiomas</li>
+    <li>Publicas el enlace; cada lead cae en tu hoja/CRM</li>
+  </ol>
+
+  <h2 style="margin-top: 16pt;">Precio piloto</h2>
+  <div class="price-box">
+    <div class="label">Precio piloto para los 3 primeros</div>
+    <div class="amount">
+      <span>600 € puesta en marcha</span><br>
+      <span>50 €/mes + IVA</span>
+    </div>
+    <div class="detail">Durante 6 meses; después, 100 €/mes + IVA. Sin permanencia.</div>
+  </div>
+
+  <h2 style="margin-top: 16pt;">Contacto</h2>
+  <p>Jaume Moranta · Engrana · Muro (Mallorca)</p>
+  <p>WhatsApp: +34 662 358 770</p>
+  <p>info@engrana-mallorca.com</p>
+  <p>productos.engrana-mallorca.com/es/simulador/</p>
+
+  <div class="qr-box" style="position: static; margin: 20pt auto 0; width: 40mm; height: 40mm;">
+    <img src="./img/qr-simulador-folio.png" alt="QR demo" style="width: 100%; height: auto;">
+  </div>
+  <div class="qr-personal">Tu QR personal</div>
+  <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
+</div>
+
+<!-- ============================================================
+     RUTAS — ES
+============================================================ -->
+
+<!-- CARA A — RUTAS ES -->
+<div class="page" data-name="folio-rutas-a-es">
+  <div class="eyebrow">Rutas ciclistas</div>
+  <h1>El ciclista sale con<br>la ruta en su <em>GPS</em>.</h1>
+  <p class="lead">Widget + QR. 4 perfiles, mapa, elevación, .gpx, alternativa tramuntana/lluvia.</p>
+
+  <ul class="bullet-list">
+    <li>Widget marca blanca + QR en recepción</li>
+    <li>4 perfiles: llano, suave, puerto, épico</li>
+    <li>Mapa interactivo + perfil elevación + .gpx</li>
+    <li>Alternativa tramuntana/lluvia (elige recepción)</li>
+    <li>Estadísticas mensuales de uso</li>
+  </ul>
+
+  <div class="price-box">
+    <div class="label">Precio piloto para los 3 primeros</div>
+    <div class="amount">75 €/mes + IVA</div>
+    <div class="detail">Durante 6 meses; después, 150 €/mes + IVA. Sin puesta en marcha, sin permanencia.</div>
+  </div>
+
+  <p style="font-size:10pt; color:#2C6E5C; margin-top:12pt; font-weight:600;">
+    productos.engrana-mallorca.com/es/rutas/
+  </p>
+  <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
+  <div class="qr-box"><img src="./img/qr-rutas-folio.png" alt="QR demo"></div>
+</div>
+
+<!-- CARA B — RUTAS ES -->
+<div class="page" data-name="folio-rutas-b-es">
+  <div class="eyebrow">Cómo se pone en marcha</div>
+  <h1>Tres pasos.</h1>
+  <ol style="margin: 0; padding-left: 20pt; font-size: 11pt; line-height: 1.6;">
+    <li>Definimos tu zona base (ej. Playa de Muro) y 4 rutas curadas</li>
+    <li>Integramos widget (1 <code>&lt;script&gt;</code>) + QR en recepción</li>
+    <li>Cada mes stats; nuevas rutas en horas</li>
+  </ol>
+
+  <h2 style="margin-top: 16pt;">Precio piloto</h2>
+  <div class="price-box">
+    <div class="label">Precio piloto para los 3 primeros</div>
+    <div class="amount">75 €/mes + IVA</div>
+    <div class="detail">Durante 6 meses; después, 150 €/mes + IVA. Sin puesta en marcha, sin permanencia.</div>
+  </div>
+
+  <h2 style="margin-top: 16pt;">Contacto</h2>
+  <p>Jaume Moranta · Engrana · Muro (Mallorca)</p>
+  <p>WhatsApp: +34 662 358 770</p>
+  <p>info@engrana-mallorca.com</p>
+  <p>productos.engrana-mallorca.com/es/rutas/</p>
+
+  <div class="qr-box" style="position: static; margin: 20pt auto 0; width: 40mm; height: 40mm;">
+    <img src="./img/qr-rutas-folio.png" alt="QR demo" style="width: 100%; height: auto;">
+  </div>
+  <div class="qr-personal">Tu QR personal</div>
+  <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
+</div>
+
+<!-- ============================================================
+     CONCIERGE — EN
+============================================================ -->
+
+<!-- CARA A — CONCIERGE EN -->
+<div class="page" data-name="folio-concierge-a-en">
+  <div class="eyebrow">WhatsApp Concierge</div>
+  <h1>Your guest asks at 11 PM.<br>You <em>sleep</em>.</h1>
+  <p class="lead">The assistant replies with your guide. What it doesn't know, it forwards to you.</p>
+
+  <ul class="bullet-list">
+    <li>WhatsApp assistant 24/7 in ES/EN/DE/CA</li>
+    <li>Your guide + your FAQs + local data</li>
+    <li>Unknowns → instant alert to your mobile</li>
+    <li>Automated welcome at check-in (QR on the key)</li>
+    <li>Monthly retraining included</li>
+  </ul>
+
+  <div class="price-box">
+    <div class="label">Pilot price for the first 3</div>
+    <div class="amount">
+      <span>€450 setup</span><br>
+      <span>€60/mo + VAT</span>
+    </div>
+    <div class="detail">For 6 months; then €120/mo + VAT. No lock-in.</div>
+  </div>
+
+  <p style="font-size:10pt; color:#2C6E5C; margin-top:12pt; font-weight:600;">
+    productos.engrana-mallorca.com/en/concierge/
+  </p>
+  <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
+  <div class="qr-box"><img src="./img/qr-concierge-folio.png" alt="QR demo"></div>
+</div>
+
+<!-- CARA B — CONCIERGE EN -->
+<div class="page" data-name="folio-concierge-b-en">
+  <div class="eyebrow">How it works</div>
+  <h1>Three steps.</h1>
+  <ol style="margin: 0; padding-left: 20pt; font-size: 11pt; line-height: 1.6;">
+    <li>1 h interview: we extract your guide, hours, local contacts, tone</li>
+    <li>Load data, test, adjust</li>
+    <li>Activate: QR at reception, link in booking confirmation, done</li>
+  </ol>
+
+  <h2 style="margin-top: 16pt;">Pilot price</h2>
+  <div class="price-box">
+    <div class="label">Pilot price for the first 3</div>
+    <div class="amount">
+      <span>€450 setup</span><br>
+      <span>€60/mo + VAT</span>
+    </div>
+    <div class="detail">For 6 months; then €120/mo + VAT. No lock-in.</div>
+  </div>
+
+  <h2 style="margin-top: 16pt;">Contact</h2>
+  <p>Jaume Moranta · Engrana · Muro (Mallorca)</p>
+  <p>WhatsApp: +34 662 358 770</p>
+  <p>info@engrana-mallorca.com</p>
+  <p>productos.engrana-mallorca.com/en/concierge/</p>
+
+  <div class="qr-box" style="position: static; margin: 20pt auto 0; width: 40mm; height: 40mm;">
+    <img src="./img/qr-concierge-folio.png" alt="QR demo" style="width: 100%; height: auto;">
+  </div>
+  <div class="qr-personal">Your personal QR</div>
+  <div class="logo"><img src="./img/logo-engrana-claro-480.png" alt="Engrana"></div>
+</div>
+
+<!-- ============================================================
+     SIMULADOR — EN
+============================================================ -->
+
+<!-- CARA A — SIMULADOR EN -->
+<div class="page" data-name="folio-simulador-a-en">
+  <div class="eyebrow">Wedding Budget Calculator</div>
+  <h1>The PDF doesn't read well<br>on <em>mobile</em>.</h1>
+  <p class="lead">The calculator shows total, price per guest and calendar instantly.</p>
+
+  <ul class="bullet-list">
+    <li>Calculator with your brand: date, guests, ceremony, menu, open bar, extras</li>
+    <li>Breakdown, price per guest, Gantt calendar, checklist</li>
+    <li>PDF straight from the browser (Ctrl+P / Cmd+P)</li>
+    <li>Lead straight to your sheet/CRM</li>
+    <li>You change your prices whenever you want</li>
+  </ul>
+
+  <div class="price-box">
+    <div class="label">Pilot price for the first 3</div>
+    <div class="amount">
+      <span>€600 setup</span><br>
+      <span>€50/mo + VAT</span>
+    </div>
+    <div class="detail">For 6 months; then €100/mo + VAT. No lock-in.</div>
+  </div>
+
+  <p style="font-size:10pt; color:#2C6E5C; margin-top:12pt; font-weight:600;">
+    productos.engrana-mallorca.com/en/simulador/
+  </p>
+  <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
+  <div class="qr-box"><img src="./img/qr-simulador-folio.png" alt="QR demo"></div>
+</div>
+
+<!-- CARA B — SIMULADOR EN -->
+<div class="page" data-name="folio-simulador-b-en">
+  <div class="eyebrow">How it works</div>
+  <h1>Two hours.<br>Your calculator ready.</h1>
+  <ol style="margin: 0; padding-left: 20pt; font-size: 11pt; line-height: 1.6;">
+    <li>2 h interview: extract your rules, prices, margins, seasonality, suppliers</li>
+    <li>Configure, test with your real budgets, adjust texts in 3 languages</li>
+    <li>Publish the link; every lead lands in your sheet/CRM</li>
+  </ol>
+
+  <h2 style="margin-top: 16pt;">Pilot price</h2>
+  <div class="price-box">
+    <div class="label">Pilot price for the first 3</div>
+    <div class="amount">
+      <span>€600 setup</span><br>
+      <span>€50/mo + VAT</span>
+    </div>
+    <div class="detail">For 6 months; then €100/mo + VAT. No lock-in.</div>
+  </div>
+
+  <h2 style="margin-top: 16pt;">Contact</h2>
+  <p>Jaume Moranta · Engrana · Muro (Mallorca)</p>
+  <p>WhatsApp: +34 662 358 770</p>
+  <p>info@engrana-mallorca.com</p>
+  <p>productos.engrana-mallorca.com/en/simulador/</p>
+
+  <div class="qr-box" style="position: static; margin: 20pt auto 0; width: 40mm; height: 40mm;">
+    <img src="./img/qr-simulador-folio.png" alt="QR demo" style="width: 100%; height: auto;">
+  </div>
+  <div class="qr-personal">Your personal QR</div>
+  <div class="logo"><img src="./img/logo-engrana-claro-480.png" alt="Engrana"></div>
+</div>
+
+<!-- ============================================================
+     RUTAS — EN
+============================================================ -->
+
+<!-- CARA A — RUTAS EN -->
+<div class="page" data-name="folio-rutas-a-en">
+  <div class="eyebrow">Cycling Routes</div>
+  <h1>The cyclist leaves with<br>the route on their <em>GPS</em>.</h1>
+  <p class="lead">Widget + QR. 4 profiles, map, elevation, .gpx, tramuntana/rain alternative.</p>
+
+  <ul class="bullet-list">
+    <li>White-label widget + QR at reception</li>
+    <li>4 profiles: flat, rolling, mountain, epic</li>
+    <li>Interactive map + elevation profile + .gpx</li>
+    <li>Tramuntana/rain alternative (reception chooses)</li>
+    <li>Monthly usage stats</li>
+  </ul>
+
+  <div class="price-box">
+    <div class="label">Pilot price for the first 3</div>
+    <div class="amount">€75/mo + VAT</div>
+    <div class="detail">For 6 months; then €150/mo + VAT. No setup, no lock-in.</div>
+  </div>
+
+  <p style="font-size:10pt; color:#2C6E5C; margin-top:12pt; font-weight:600;">
+    productos.engrana-mallorca.com/en/rutas/
+  </p>
+  <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
+  <div class="qr-box"><img src="./img/qr-rutas-folio.png" alt="QR demo"></div>
+</div>
+
+<!-- CARA B — RUTAS EN -->
+<div class="page" data-name="folio-rutas-b-en">
+  <div class="eyebrow">How it works</div>
+  <h1>Three steps.</h1>
+  <ol style="margin: 0; padding-left: 20pt; font-size: 11pt; line-height: 1.6;">
+    <li>Define your base zone (e.g. Playa de Muro) and 4 curated routes</li>
+    <li>Embed widget (1 <code>&lt;script&gt;</code>) + QR at reception</li>
+    <li>Monthly stats; new routes added in hours</li>
+  </ol>
+
+  <h2 style="margin-top: 16pt;">Pilot price</h2>
+  <div class="price-box">
+    <div class="label">Pilot price for the first 3</div>
+    <div class="amount">€75/mo + VAT</div>
+    <div class="detail">For 6 months; then €150/mo + VAT. No setup, no lock-in.</div>
+  </div>
+
+  <h2 style="margin-top: 16pt;">Contact</h2>
+  <p>Jaume Moranta · Engrana · Muro (Mallorca)</p>
+  <p>WhatsApp: +34 662 358 770</p>
+  <p>info@engrana-mallorca.com</p>
+  <p>productos.engrana-mallorca.com/en/rutas/</p>
+
+  <div class="qr-box" style="position: static; margin: 20pt auto 0; width: 40mm; height: 40mm;">
+    <img src="./img/qr-rutas-folio.png" alt="QR demo" style="width: 100%; height: auto;">
+  </div>
+  <div class="qr-personal">Your personal QR</div>
+  <div class="logo"><img src="./img/logo-engrana-claro-480.png" alt="Engrana"></div>
+</div>
+
+<!-- ============================================================
+     CONCIERGE — DE
+============================================================ -->
+
+<!-- CARA A — CONCIERGE DE -->
+<div class="page" data-name="folio-concierge-a-de">
+  <div class="eyebrow">WhatsApp Concierge</div>
+  <h1>Ihr Gast fragt um 23 Uhr.<br>Sie <em>schlafen</em>.</h1>
+  <p class="lead">Der Assistent antwortet mit Ihrem Guide. Was er nicht weiß, leitet er an Sie weiter.</p>
+
+  <ul class="bullet-list">
+    <li>WhatsApp Assistent 24/7 in ES/EN/DE/CA</li>
+    <li>Ihr Guide + Ihre FAQs + lokale Daten</li>
+    <li>Unbekanntes → sofortiger Alarm auf Ihr Handy</li>
+    <li>Automatische Begrüßung beim Check-in (QR am Schlüssel)</li>
+    <li>Monatliche Aktualisierung inklusive</li>
+  </ul>
+
+  <div class="price-box">
+    <div class="label">Pilotpreis für die ersten 3</div>
+    <div class="amount">
+      <span>450 € Einrichtung</span><br>
+      <span>60 €/Monat + MwSt.</span>
+    </div>
+    <div class="detail">Für 6 Monate; danach 120 €/Monat + MwSt. Keine Bindung.</div>
+  </div>
+
+  <p style="font-size:10pt; color:#2C6E5C; margin-top:12pt; font-weight:600;">
+    productos.engrana-mallorca.com/de/concierge/
+  </p>
+  <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
+  <div class="qr-box"><img src="./img/qr-concierge-folio.png" alt="QR demo"></div>
+</div>
+
+<!-- CARA B — CONCIERGE DE -->
+<div class="page" data-name="folio-concierge-b-de">
+  <div class="eyebrow">So geht's</div>
+  <h1>Drei Schritte.</h1>
+  <ol style="margin: 0; padding-left: 20pt; font-size: 11pt; line-height: 1.6;">
+    <li>1 Std. Interview: Guide, Zeiten, Kontakte, Tonfall extrahieren</li>
+    <li>Daten laden, testen, anpassen</li>
+    <li>Aktivieren: QR an Rezeption, Link in Buchungsbestätigung, fertig</li>
+  </ol>
+
+  <h2 style="margin-top: 16pt;">Pilotpreis</h2>
+  <div class="price-box">
+    <div class="label">Pilotpreis für die ersten 3</div>
+    <div class="amount">
+      <span>450 € Einrichtung</span><br>
+      <span>60 €/Monat + MwSt.</span>
+    </div>
+    <div class="detail">Für 6 Monate; danach 120 €/Monat + MwSt. Keine Bindung.</div>
+  </div>
+
+  <h2 style="margin-top: 16pt;">Kontakt</h2>
+  <p>Jaume Moranta · Engrana · Muro (Mallorca)</p>
+  <p>WhatsApp: +34 662 358 770</p>
+  <p>info@engrana-mallorca.com</p>
+  <p>productos.engrana-mallorca.com/de/concierge/</p>
+
+  <div class="qr-box" style="position: static; margin: 20pt auto 0; width: 40mm; height: 40mm;">
+    <img src="./img/qr-concierge-folio.png" alt="QR demo" style="width: 100%; height: auto;">
+  </div>
+  <div class="qr-personal">Ihr persönlicher QR</div>
+  <div class="logo"><img src="./img/logo-engrana-claro-480.png" alt="Engrana"></div>
+</div>
+
+<!-- ============================================================
+     SIMULADOR — DE
+============================================================ -->
+
+<!-- CARA A — SIMULADOR DE -->
+<div class="page" data-name="folio-simulador-a-de">
+  <div class="eyebrow">Hochzeitsbudget-Rechner</div>
+  <h1>Das PDF lässt sich auf dem<br>Handy <em>schlecht lesen</em>.</h1>
+  <p class="lead">Der Rechner zeigt Gesamt, Preis pro Gast und Kalender sofort.</p>
+
+  <ul class="bullet-list">
+    <li>Rechner mit Ihrer Marke: Datum, Gäste, Zeremonie, Menü, Open Bar, Extras</li>
+    <li>Aufschlüsselung, Preis pro Gast, Gantt-Kalender, Checkliste</li>
+    <li>PDF direkt aus dem Browser (Strg+P / Cmd+P)</li>
+    <li>Lead direkt in Ihre Tabelle/CRM</li>
+    <li>Sie ändern Ihre Preise, wann Sie wollen</li>
+  </ul>
+
+  <div class="price-box">
+    <div class="label">Pilotpreis für die ersten 3</div>
+    <div class="amount">
+      <span>600 € Einrichtung</span><br>
+      <span>50 €/Monat + MwSt.</span>
+    </div>
+    <div class="detail">Für 6 Monate; danach 100 €/Monat + MwSt. Keine Bindung.</div>
+  </div>
+
+  <p style="font-size:10pt; color:#2C6E5C; margin-top:12pt; font-weight:600;">
+    productos.engrana-mallorca.com/de/simulador/
+  </p>
+  <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
+  <div class="qr-box"><img src="./img/qr-simulador-folio.png" alt="QR demo"></div>
+</div>
+
+<!-- CARA B — SIMULADOR DE -->
+<div class="page" data-name="folio-simulador-b-de">
+  <div class="eyebrow">So funktioniert's</div>
+  <h1>Zwei Stunden.<br>Ihr Rechner bereit.</h1>
+  <ol style="margin: 0; padding-left: 20pt; font-size: 11pt; line-height: 1.6;">
+    <li>2 Std. Interview: Regeln, Preise, Margen, Saisonalität, Lieferanten extrahieren</li>
+    <li>Konfigurieren, mit Ihren echten Budgets testen, Texte in 3 Sprachen anpassen</li>
+    <li>Link veröffentlichen; jeder Lead landet in Ihrer Tabelle/CRM</li>
+  </ol>
+
+  <h2 style="margin-top: 16pt;">Pilotpreis</h2>
+  <div class="price-box">
+    <div class="label">Pilotpreis für die ersten 3</div>
+    <div class="amount">
+      <span>600 € Einrichtung</span><br>
+      <span>50 €/Monat + MwSt.</span>
+    </div>
+    <div class="detail">Für 6 Monate; danach 100 €/Monat + MwSt. Keine Bindung.</div>
+  </div>
+
+  <h2 style="margin-top: 16pt;">Kontakt</h2>
+  <p>Jaume Moranta · Engrana · Muro (Mallorca)</p>
+  <p>WhatsApp: +34 662 358 770</p>
+  <p>info@engrana-mallorca.com</p>
+  <p>productos.engrana-mallorca.com/de/simulador/</p>
+
+  <div class="qr-box" style="position: static; margin: 20pt auto 0; width: 40mm; height: 40mm;">
+    <img src="./img/qr-simulador-folio.png" alt="QR demo" style="width: 100%; height: auto;">
+  </div>
+  <div class="qr-personal">Ihr persönlicher QR</div>
+  <div class="logo"><img src="./img/logo-engrana-claro-480.png" alt="Engrana"></div>
+</div>
+
+<!-- ============================================================
+     RUTAS — DE
+============================================================ -->
+
+<!-- CARA A — RUTAS DE -->
+<div class="page" data-name="folio-rutas-a-de">
+  <div class="eyebrow">Fahrradrouten</div>
+  <h1>Der Radfahrer fährt mit<br>der Route auf seinem <em>GPS</em> los.</h1>
+  <p class="lead">Widget + QR. 4 Profile, Karte, Höhenprofil, .gpx, Tramuntana/Regen-Alternative.</p>
+
+  <ul class="bullet-list">
+    <li>White-Label-Widget + QR an der Rezeption</li>
+    <li>4 Profile: flach, wellig, bergig, episch</li>
+    <li>Interaktive Karte + Höhenprofil + .gpx</li>
+    <li>Empfohlene Alternativroute bei Tramuntana/Regen (Rezeption wählt)</li>
+    <li>Monatliche Nutzungsstatistiken</li>
+  </ul>
+
+  <div class="price-box">
+    <div class="label">Pilotpreis für die ersten 3</div>
+    <div class="amount">75 €/Monat + MwSt.</div>
+    <div class="detail">Für 6 Monate; danach 150 €/Monat + MwSt. Keine Einrichtung, keine Bindung.</div>
+  </div>
+
+  <p style="font-size:10pt; color:#2C6E5C; margin-top:12pt; font-weight:600;">
+    productos.engrana-mallorca.com/de/rutas/
+  </p>
+  <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
+  <div class="qr-box"><img src="./img/qr-rutas-folio.png" alt="QR demo"></div>
+</div>
+
+<!-- CARA B — RUTAS DE -->
+<div class="page" data-name="folio-rutas-b-de">
+  <div class="eyebrow">So funktioniert's</div>
+  <h1>Drei Schritte.</h1>
+  <ol style="margin: 0; padding-left: 20pt; font-size: 11pt; line-height: 1.6;">
+    <li>Basiszone definieren (z. B. Playa de Muro) + 4 kuratierte Routen</li>
+    <li>Widget in Ihre Web einbinden (ein <code>&lt;script&gt;</code>) + QR an Rezeption</li>
+    <li>Monatliche Statistiken; neue Routen in Stunden hinzufügbar</li>
+  </ol>
+
+  <h2 style="margin-top: 16pt;">Pilotpreis</h2>
+  <div class="price-box">
+    <div class="label">Pilotpreis für die ersten 3</div>
+    <div class="amount">75 €/Monat + MwSt.</div>
+    <div class="detail">Für 6 Monate; danach 150 €/Monat + MwSt. Keine Einrichtung, keine Bindung.</div>
+  </div>
+
+  <h2 style="margin-top: 16pt;">Kontakt</h2>
+  <p>Jaume Moranta · Engrana · Muro (Mallorca)</p>
+  <p>WhatsApp: +34 662 358 770</p>
+  <p>info@engrana-mallorca.com</p>
+  <p>productos.engrana-mallorca.com/de/rutas/</p>
+
+  <div class="qr-box" style="position: static; margin: 20pt auto 0; width: 40mm; height: 40mm;">
+    <img src="./img/qr-rutas-folio.png" alt="QR demo" style="width: 100%; height: auto;">
+  </div>
+  <div class="qr-personal">Ihr persönlicher QR</div>
+  <div class="logo"><img src="./img/logo-engrana-claro-480.png" alt="Engrana"></div>
+</div>
+
+</body>
+</html>
