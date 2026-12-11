@@ -48,7 +48,7 @@ Engrana ha salido en un **reportaje del diario digital Baleares en Línea**. Jau
 - **Tipo:** Reportaje
 - **Titular:** «Engrana, tecnología aplicada a la automatización empresarial desde Muro, Mallorca»
 - **Enlace:** https://balearesenlinea.es/engrana-mallorca/
-- **Fecha:** no la tenemos. Deja el campo en los datos y, si está vacío, no muestres fecha. **No la inventes.**
+- **Fecha:** **11 de diciembre de 2026** (guárdala como `2026-12-11` y muéstrala según el idioma: «11 de diciembre de 2026», «11 December 2026», «11. Dezember 2026»). Si en el futuro se añade otra aparición sin fecha, no se muestra fecha.
 
 Jaume ya lo ha difundido en Instagram con una serie de imágenes de marca: «Engrana en los medios», «Prensa», el titular en cursiva sobre una tarjeta clara, el sello circular «En los medios · Baleares en Línea» con unas comillas en dorado, y «Gracias a Baleares en Línea por contar nuestra historia». **Ese estilo sobrio de recorte de prensa encaja con la web: tómalo como referencia visual** (tarjeta crema, nombre del medio en mayúsculas espaciadas, titular en Newsreader cursiva, enlace «Leer el reportaje →»).
 - **No copies** el logotipo ni la tipografía del periódico; el nombre del medio va en texto.
@@ -92,7 +92,7 @@ Ahora mismo la web publicada muestra **`[PENDIENTE]`** en titular, NIF y domicil
   - Explica tu elección en una línea.
 - **Cómo:** la tarjeta de recorte de prensa descrita en 1.3. El enlace abre en otra pestaña con `target="_blank" rel="noopener"`. Nada de incrustar la web del diario ni cargar nada suyo: por las cookies y por velocidad.
 - Si la lista `PRESS` está vacía, no se pinta nada.
-- Opcional, si queda natural: añade en el JSON-LD de la organización `subjectOf` con un `NewsArticle` (headline, url, publisher Baleares en Línea), sin fecha si no la hay.
+- Opcional, si queda natural: añade en el JSON-LD de la organización `subjectOf` con un `NewsArticle` (headline, url, datePublished 2026-12-11, publisher Baleares en Línea).
 
 ### 3.5 Datos estructurados
 En `orgLd()` (JSON-LD `ProfessionalService`), si encaja, añade `sameAs` con la URL de la web de productos. Nada más: no inventes valoraciones, horarios ni dirección distinta.
@@ -123,7 +123,7 @@ En `orgLd()` (JSON-LD `ProfessionalService`), si encaja, añade `sameAs` con la 
 
 ## Lo que falta (lo aporta Jaume)
 
-- **Fecha del reportaje:** si Jaume la da, se añade; si no, el bloque va sin fecha.
+- **Fecha del reportaje:** confirmada, 11 de diciembre de 2026.
 - **Imágenes:** si quieres usar alguna imagen del reportaje o del carrusel de Instagram, dilo y Jaume la aportará. No uses fotos de bancos de imágenes con personas posando para ilustrar «el equipo»: Engrana es una sola persona y quedaría falso.
 
 ---
