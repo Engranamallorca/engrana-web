@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Historia Engrana 1080×1920 — Plantilla</title>
+<style>
+  @font-face { font-family: 'Manrope'; src: url('./fonts/manrope-latin-wght-normal.woff2') format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Manrope'; src: url('./fonts/manrope-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Newsreader'; src: url('./fonts/newsreader-latin-wght-italic.woff2') format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Newsreader'; src: url('./fonts/newsreader-latin-ext-wght-italic.woff2') format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+  :root {
+    --crema: #F5F3EC;
+    --verde: #103D33;
+    --verde-claro: #2C6E5C;
+    --oro: #E5A52F;
+    --tinta: #0F1E1A;
+    --tinta-clara: #5E6B66;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Manrope', sans-serif; background: var(--crema); color: var(--tinta); }
+
+  .screen {
+    width: 1080px;
+    height: 1920px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 250px 80px 250px; /* safe zone: 250px top/bottom */
+    text-align: center;
+    position: relative;
+    page-break-after: always;
+    background: var(--crema);
+    color: var(--tinta);
+  }
+
+  .screen.dark { background: var(--verde); color: var(--crema); }
+
+  .screen::before {
+    content: attr(data-name);
+    position: absolute; top: 20px; left: 40px;
+    font-size: 16px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--tinta-clara);
+    font-family: 'Manrope', sans-serif;
+  }
+
+  .safe-zone {
+    max-width: 880px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+
+  h1 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 76px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--tinta);
+    margin-bottom: 24px;
+    max-width: 880px;
+  }
+  h1 em { font-family: 'Newsreader', serif; font-style: italic; font-weight: 400; color: #E5A52F; font-size: inherit; }
+
+  .screen.dark h1 { color: var(--crema); }
+  .screen.dark h1 em { color: #E5A52F; }
+
+  p { font-size: 42px; line-height: 1.4; color: var(--tinta); max-width: 800px; margin: 0 auto 24px; }
+  .screen.dark p { color: var(--crema); }
+
+  .lead { font-size: 48px; color: var(--verde-claro); margin-bottom: 32px; max-width: 800px; }
+  .screen.dark .lead { color: var(--oro); }
+
+  .eyebrow {
+    font-size: 22px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--verde-claro);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 12px;
+  }
+  .eyebrow::before { content: ''; width: 28px; height: 3px; background: #E5A52F; flex: none; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 16px;
+    margin-top: 40px; padding: 24px 56px;
+    background: #103D33; color: #F5F3EC;
+    border-radius: 999px; font-size: 34px; font-weight: 700;
+    text-decoration: none;
+  }
+  .btn .arrow { width: 32px; height: 32px; }
+
+  .sticker-link {
+    position: absolute; bottom: 300px; left: 50%; transform: translateX(-50%);
+    width: 640px; height: 110px;
+    background: #E5A52F; color: #103D33;
+    border-radius: 999px;
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    font-size: 30px; font-weight: 800; font-family: 'Manrope';
+    text-decoration: none;
+  }
+  .sticker-link:hover { background: #F0B647; }
+
+  .logo { position: absolute; bottom: 80px; right: 60px; width: 140px; height: auto; }
+  .logo img { width: 100%; height: auto; display: block; }
+
+  .screen-img { width: 100%; max-width: 900px; height: auto; border-radius: 20px; margin: 24px auto 0; box-shadow: 0 20px 50px -30px rgba(8,40,32,0.45); }
+  .icon-row { display: flex; justify-content: center; gap: 24px; margin: 32px 0; flex-wrap: wrap; }
+  .icon { width: 110px; height: 110px; background: #EDEAE0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 56px; }
+
+  .gold { color: #E5A52F; }
+  .green { color: #103D33; }
+</style>
+</head>
+<body>
+
+<!-- PANTALLA 1: PROBLEMA -->
+<div class="screen" data-name="historia-concierge-1">
+  <div class="safe-zone">
+    <h1>Viernes, 23:00.<br>Tu huésped pregunta.<br>Tú duermes.</h1>
+    <div class="icon-row">
+      <div class="icon">💊</div>
+      <div class="icon">🍞</div>
+      <div class="icon">🚖</div>
+    </div>
+    <p class="lead">Nadie contesta.</p>
+  </div>
+</div>
+
+<!-- PANTALLA 2: DETALLE -->
+<div class="screen" data-name="historia-concierge-2">
+  <div class="safe-zone">
+    <p class="lead">Farmacia, pan sin gluten, taxi al aeropuerto.<br>Nadie contesta.</p>
+    <div class="icon-row">
+      <div class="icon">💊</div>
+      <div class="icon">🍞</div>
+      <div class="icon">🚖</div>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA 3: SOLUCIÓN -->
+<div class="screen" data-name="historia-concierge-3">
+  <div class="safe-zone">
+    <h1>La solución:<br>tu guía responde por ti.</h1>
+    <p class="lead">24/7. En ES/EN/DE/CA.</p>
+    <img src="./capturas/demo-concierge-chat.png" alt="Demo chat" class="screen-img">
+  </div>
+</div>
+
+<!-- PANTALLA 4: CTA -->
+<div class="screen" data-name="historia-concierge-4">
+  <div class="safe-zone">
+    <h1>Prueba la demo gratis</h1>
+    <p class="lead">2 min. Sin registrarte.</p>
+    <a href="https://productos.engrana-mallorca.com/es/concierge/?ref=E-IGC004" class="btn" target="_blank">Prueba la demo <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l6 7-6 7"/></svg></a>
+    <p style="margin-top:24px; font-size:28px; color:#5E6B66;">Enlace en la bio</p>
+  </div>
+</div>
+
+</body>
+</html>
