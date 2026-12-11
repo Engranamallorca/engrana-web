@@ -395,8 +395,6 @@ function pageHome(lang) {
   </div>
 </section>
 
-${productsHtml}
-
 <section class="section projects-home" aria-labelledby="pr-t">
   <div class="wrap">
     <div class="sec-head sec-head-row reveal"><div><p class="eyebrow">${esc(h.projects.eyebrow)}</p><h2 id="pr-t" class="h1">${em(h.projects.title)}</h2><p class="lead">${esc(h.projects.text)}</p></div>${btn(route('projects', lang), h.projects.all, 'btn btn-line-dark')}</div>
@@ -404,7 +402,7 @@ ${productsHtml}
   </div>
 </section>
 
-${pressCard(lang)}
+${productsHtml}
 
 <section class="section dark changing-home" aria-labelledby="ch-t">
   <div class="wrap">

@@ -56,7 +56,7 @@ export const HOME = {
           name: 'Simulador de presupuesto de boda',
           slug: 'simulador',
           hook: 'Parejas internacionales piden presupuesto a 10 fincas. Reciben PDFs genéricos, no entienden qué incluye cada euro, y dejan de responder.',
-          price: '600 € + 50 €/mes',
+          price: '600 € puesta en marcha + 50 €/mes',
         },
         {
           sector: 'Hoteles bike-friendly y alquiler',
@@ -136,7 +136,7 @@ export const HOME = {
           sector: 'Lodging & weddings',
           name: 'WhatsApp Concierge for Lodging',
           slug: 'concierge',
-          hook: 'Your guest messages at 11 PM in German: «Where to buy gluten-free bread?», «Taxi to airport at 5». You’re asleep. Reception closed.',
+          hook: 'Your guest messages at 11 PM in German: “Where to buy gluten-free bread?”, “Taxi to airport at 5”. You’re asleep. Reception closed.',
           price: '€450 setup + €60/month',
         },
         {
@@ -224,7 +224,7 @@ export const HOME = {
           sector: 'Beherbergung & Hochzeiten',
           name: 'WhatsApp Concierge für Beherbergung',
           slug: 'concierge',
-          hook: 'Ihr Gast schreibt um 23 Uhr auf Deutsch: «Wo gibt’s glutenfreies Brot?», «Taxi zum Flughafen um 5». Sie schlafen. Rezeption geschlossen.',
+          hook: 'Ihr Gast schreibt um 23 Uhr auf Deutsch: „Wo gibt’s glutenfreies Brot?“, „Taxi zum Flughafen um 5“. Sie schlafen. Rezeption geschlossen.',
           price: '450 € Einrichtung + 60 €/Monat',
         },
         {
@@ -238,7 +238,7 @@ export const HOME = {
           sector: 'Fahrradfreundliche Hotels & Verleih',
           name: 'Fahrradrouten für Hotels',
           slug: 'fahrradrouten',
-          hook: 'Radfahrer aus Deutschland und Großbritannien fragen an der Rezeption: «80 km, 1.000 Hm, gutes Café, wenig Verkehr». Rezeption druckt ein Standard-PDF.',
+          hook: 'Radfahrer aus Deutschland und Großbritannien fragen an der Rezeption: „80 km, 1.000 Hm, gutes Café, wenig Verkehr“. Rezeption druckt ein Standard-PDF.',
           price: '75 €/Monat, ohne Einrichtungsgebühr',
         },
       ],
