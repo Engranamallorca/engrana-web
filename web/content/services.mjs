@@ -128,7 +128,7 @@ export const SERVICES = [
   },
   // -------------------------------------------------------------- 02
   {
-    key: 'svc-crm', num: '02', image: 'inox-pipeline', image2: 'inox-panel', related: ['prj-inox'],
+    key: 'svc-crm', num: '02', image: 'st-revision', image2: 'inox-panel-comercial', related: ['prj-inox'],
     tools: ['Google Sheets', 'Excel', 'Gmail', 'Outlook', 'Calendario', 'Teléfono', 'CRM existente', 'ERP', 'WhatsApp Business'],
     es: {
       name: 'Sistemas comerciales y CRM',
@@ -372,7 +372,7 @@ export const SERVICES = [
   },
   // -------------------------------------------------------------- 04
   {
-    key: 'svc-web', num: '04', image: 'taxi25-admin', image2: 'st-equipo', related: ['prj-taxi'],
+    key: 'svc-web', num: '04', image: 'taxi25-panel', image2: 'st-equipo', related: ['prj-taxi'],
     tools: ['Aplicaciones web (PWA)', 'Google Sheets', 'Bases de datos', 'APIs', 'Netlify', 'Google Search Console', 'Formularios', 'Correo profesional'],
     es: {
       name: 'Desarrollo de aplicaciones y webs',

@@ -33,10 +33,9 @@ REAL = {
     'almacen-fertilizantes': ('img/almacen-fertilizantes-baleares.jpg', 'real'),
     'muro-aerea': ('img/muro-aerea.jpg', 'real'),
     'muro-vista': ('img/muro-vista.jpg', 'real'),
-    'inox-pipeline': ('img/inox-pipeline-comercial.jpg', 'captura'),
-    'inox-panel': ('img/inox-panel-comercial.jpg', 'captura'),
-    'taxi25-admin': ('img/taxi25-administracion.jpg', 'captura'),
-    'taxi25-acceso': ('img/taxi25-acceso.jpg', 'captura'),
+    # Capturas actuales (diciembre 2026) facilitadas por Jaume, con datos de clientes difuminados
+    'inox-panel-comercial': ('img/inox-panel-comercial-2026.jpg', 'captura'),
+    'taxi25-panel': ('img/taxi25-panel-administracion-2026.jpg', 'captura'),
     'ep01-portada': ('ENGRANA_EPISODIO_01/PORTADAS/portada_EP01_horizontal_1920x1080.jpg', 'propio'),
     'ep02-portada': ('ENGRANA_EPISODIO_02/PORTADAS/portada_EP02_horizontal_1920x1080.jpg', 'propio'),
 }
@@ -123,7 +122,7 @@ HERO_SHOTS = [
     ('clip', 1, '520299893', 2.0, 'preparación de pedidos'),
     ('clip', 2, '1945118149', 3.0, 'primer plano de producto'),
     ('clip', 2, '1581359338', 4.5, 'persona trabajando en un ordenador'),
-    ('shot', None, 'img/inox-pipeline-comercial.jpg', 0, 'interfaz real de un sistema comercial'),
+    ('shot', None, 'img/inox-panel-comercial-2026.jpg', 0, 'interfaz real de un sistema comercial'),
     ('clip', 2, '144598186', 2.0, 'empresa funcionando'),
 ]
 SEG = 3.6

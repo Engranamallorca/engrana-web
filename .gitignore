@@ -6,3 +6,5 @@ dist/
 
 # Estado local de Netlify CLI
 .netlify/
+
+__pycache__/

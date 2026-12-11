@@ -11,7 +11,7 @@ export const STATUS = {
 
 export const PROJECTS = [
   {
-    key: 'prj-inox', name: 'INOX-BRICO', cover: 'inox-pipeline', gallery: ['inox-pipeline', 'inox-panel'], service: 'svc-crm', overall: 'live',
+    key: 'prj-inox', name: 'INOX-BRICO', cover: 'inox-panel-comercial', gallery: ['inox-panel-comercial'], service: 'svc-crm', overall: 'live',
     url: 'https://www.inox-brico.com',
     es: {
       sector: 'Tornillería y fijaciones de acero inoxidable', location: 'Valencia', format: 'Herramientas web internas', statusText: 'En uso',
@@ -21,8 +21,8 @@ export const PROJECTS = [
       company: 'Distribuidora con sede en Valencia dedicada a la tornillería y las fijaciones de acero inoxidable para empresas: calidades A2, A4, Duplex y Superduplex bajo normas DIN e ISO.',
       problem: 'La información estaba repartida entre bandejas de correo, la hoja de contactos de la empresa y las notas de cada comercial. Cada solicitud podía implicar consultar proveedores, preparar una oferta y hacer seguimiento hasta el pedido. La hoja de contactos tenía que seguir siendo la base: no se quería migrar a un programa nuevo.',
       solution: 'Dos herramientas internas a su medida, con sus fases, sus plazos y su vocabulario: un pipeline comercial en el que cada solicitud avanza por fases hasta la entrega, y un panel «Hoy» con la jornada de cada comercial.',
-      captions: ['Pipeline comercial. Cada solicitud es una tarjeta que avanza por fases; en rojo, las que superan su plazo.', 'Panel «Hoy»: llamadas del día, correos por atender, agenda y siguientes llamadas.'],
-      note: 'Capturas reales del sistema en uso. Nombres de clientes y personas, referencias, identificadores e indicadores sustituidos por valores de ejemplo.',
+      captions: ['Panel «Hoy»: seguimientos de ofertas pendientes, con su vencimiento, y clientes que toca cuidar, con acceso directo a llamar, escribir o registrar el contacto.'],
+      note: 'Captura real del sistema en uso. Nombres de clientes y datos identificativos difuminados.',
       features: [
         ['Pipeline comercial', 'Solicitudes, ofertas y pedidos por fases (pendiente, entrada, procesando, sondeo, ofertado, confirmado, enviado, entregado), con plazo por fase y avisos de vencimiento.', 'live'],
         ['Proveedores y tareas', 'Solicitudes que dependen de un proveedor, etiquetas de lo que toca hacer y filtro por comercial.', 'live'],
@@ -41,8 +41,8 @@ export const PROJECTS = [
       company: 'A Valencia-based distributor of stainless-steel screws and fasteners for businesses: A2, A4, Duplex and Super Duplex grades to DIN and ISO standards.',
       problem: 'Information was scattered across inboxes, the company’s contact sheet and each rep’s notes. A request could involve checking suppliers, preparing a quote and following up until the order. The contact sheet had to remain the foundation: the company did not want to migrate to new software.',
       solution: 'Two tailor-made internal tools with their own stages, deadlines and vocabulary: a sales pipeline in which every request moves through stages until delivery, and a “Today” dashboard with each rep’s working day.',
-      captions: ['Sales pipeline. Each request is a card moving through stages; overdue items turn red.', '“Today” dashboard: today’s calls, emails to answer, agenda and next calls.'],
-      note: 'Real screenshots of the system in use. Customer and personal names, references, IDs and figures replaced with sample values.',
+      captions: ['“Today” dashboard: pending quote follow-ups with their due time, and customers who need attention, with one-click call, email or log contact.'],
+      note: 'Real screenshot of the system in use. Customer names and identifying data blurred.',
       features: [
         ['Sales pipeline', 'Requests, quotes and orders by stage (pending, intake, processing, sourcing, quoted, confirmed, shipped, delivered), with a deadline per stage and overdue alerts.', 'live'],
         ['Suppliers and tasks', 'Requests waiting on a supplier, next-action tags and a filter by rep.', 'live'],
@@ -61,8 +61,8 @@ export const PROJECTS = [
       company: 'Ein Großhändler mit Sitz in Valencia für Schrauben und Verbindungselemente aus Edelstahl für Unternehmen: Güten A2, A4, Duplex und Superduplex nach DIN- und ISO-Normen.',
       problem: 'Die Informationen waren über Postfächer, die Kontakttabelle des Unternehmens und die Notizen der einzelnen Mitarbeiter verteilt. Eine Anfrage konnte bedeuten, Lieferanten anzufragen, ein Angebot zu erstellen und bis zum Auftrag nachzufassen. Die Kontakttabelle sollte die Grundlage bleiben: Ein Umstieg auf neue Software war nicht gewünscht.',
       solution: 'Zwei maßgeschneiderte interne Werkzeuge mit eigenen Phasen, Fristen und Begriffen: eine Vertriebspipeline, in der jede Anfrage bis zur Lieferung durch die Phasen wandert, und ein „Heute“-Dashboard mit dem Arbeitstag jedes Mitarbeiters.',
-      captions: ['Vertriebspipeline. Jede Anfrage ist eine Karte, die durch die Phasen wandert; Überfälliges wird rot markiert.', '„Heute“-Dashboard: Anrufe des Tages, offene E-Mails, Termine und nächste Anrufe.'],
-      note: 'Echte Screenshots des Systems im Einsatz. Kunden- und Personennamen, Referenzen, IDs und Kennzahlen durch Beispielwerte ersetzt.',
+      captions: ['„Heute“-Dashboard: offene Angebots-Nachfassungen mit Fälligkeit und Kunden, um die man sich kümmern sollte – mit direktem Anruf, E-Mail oder Kontaktvermerk.'],
+      note: 'Echter Screenshot des Systems im Einsatz. Kundennamen und identifizierende Daten unkenntlich gemacht.',
       features: [
         ['Vertriebspipeline', 'Anfragen, Angebote und Aufträge nach Phasen (ausstehend, Eingang, in Bearbeitung, Lieferantenanfrage, angeboten, bestätigt, versendet, geliefert), mit Frist je Phase und Überfälligkeitshinweisen.', 'live'],
         ['Lieferanten und Aufgaben', 'Anfragen, die auf Lieferanten warten, Hinweise auf den nächsten Schritt und Filter nach Mitarbeiter.', 'live'],
@@ -132,7 +132,7 @@ export const PROJECTS = [
     },
   },
   {
-    key: 'prj-taxi', name: 'Taxi 25 Muro', cover: 'taxi25-admin', gallery: ['taxi25-acceso', 'taxi25-admin'], service: 'svc-web', overall: 'dev',
+    key: 'prj-taxi', name: 'Taxi 25 Muro', cover: 'taxi25-panel', gallery: ['taxi25-panel'], service: 'svc-web', overall: 'dev',
     es: {
       sector: 'Taxi', location: 'Muro, Mallorca', format: 'Aplicación web móvil', statusText: 'En desarrollo por fases',
       title: 'La gestión del día, en el móvil.',
@@ -141,8 +141,8 @@ export const PROJECTS = [
       company: 'Empresa de taxi de Muro, en Mallorca, con varios taxistas trabajando en la calle.',
       problem: 'Los viajes, la caja y los gastos de cada día se apuntaban a mano, y la administración tenía que reunir después la información de cada taxista. Hacía falta una herramienta en el móvil, sencilla y rápida de consultar entre servicio y servicio.',
       solution: 'Una aplicación propia, diseñada y desarrollada desde cero con su identidad visual: acceso por usuario para cada taxista y la administración, y un resumen del día con lo facturado y los viajes por taxista.',
-      captions: ['Pantalla de acceso con la identidad de Taxi 25 Muro. Captura real.', 'Administración: facturado hoy, viajes del día y resumen por taxista. Nombres e importes de ejemplo.'],
-      note: 'Capturas reales. En la administración, nombres e importes son de ejemplo.',
+      captions: ['Panel de administración: resumen del día y del mes, viajes de los últimos 14 días, avisos, lo que requiere atención y la actividad de cada taxista.'],
+      note: 'Captura real. Nombres e importes difuminados.',
       features: [
         ['Identidad visual propia', 'Pantallas con la marca de Taxi 25 Muro.', 'live'],
         ['Acceso por usuario', 'Cada taxista y la administración con su acceso; el móvil recuerda la sesión.', 'live'],
@@ -161,8 +161,8 @@ export const PROJECTS = [
       company: 'A taxi company in Muro, Mallorca, with several drivers working on the road.',
       problem: 'Trips, cash and daily expenses were written by hand, and the office then had to collect every driver’s information. The company needed a mobile tool that was simple and quick to check between jobs.',
       solution: 'A dedicated application, designed and built from scratch with its own visual identity: accounts for each driver and the office, and a daily summary with revenue and trips per driver.',
-      captions: ['Login screen with the Taxi 25 Muro identity. Real screenshot.', 'Admin view: today’s revenue, trips and a summary per driver. Sample names and amounts.'],
-      note: 'Real screenshots. In the admin view, names and amounts are sample values.',
+      captions: ['Admin dashboard: daily and monthly summary, trips over the last 14 days, alerts, items that need attention and each driver’s activity.'],
+      note: 'Real screenshot. Names and amounts blurred.',
       features: [
         ['Own visual identity', 'Screens branded for Taxi 25 Muro.', 'live'],
         ['User accounts', 'Each driver and the office have their own login; the phone remembers the session.', 'live'],
@@ -181,8 +181,8 @@ export const PROJECTS = [
       company: 'Ein Taxiunternehmen in Muro auf Mallorca mit mehreren Fahrern im Einsatz.',
       problem: 'Fahrten, Kasse und tägliche Ausgaben wurden von Hand notiert, und die Verwaltung musste die Informationen jedes Fahrers anschließend zusammentragen. Gebraucht wurde ein mobiles Werkzeug, das zwischen zwei Fahrten schnell und einfach abrufbar ist.',
       solution: 'Eine eigene Anwendung, von Grund auf entworfen und entwickelt, mit eigenem Erscheinungsbild: Zugänge für jeden Fahrer und die Verwaltung sowie eine Tagesübersicht mit Umsatz und Fahrten je Fahrer.',
-      captions: ['Anmeldemaske im Erscheinungsbild von Taxi 25 Muro. Echter Screenshot.', 'Verwaltung: Tagesumsatz, Fahrten und Übersicht je Fahrer. Namen und Beträge sind Beispielwerte.'],
-      note: 'Echte Screenshots. In der Verwaltungsansicht sind Namen und Beträge Beispielwerte.',
+      captions: ['Verwaltungs-Dashboard: Tages- und Monatsübersicht, Fahrten der letzten 14 Tage, Hinweise, offene Punkte und die Aktivität jedes Fahrers.'],
+      note: 'Echter Screenshot. Namen und Beträge unkenntlich gemacht.',
       features: [
         ['Eigenes Erscheinungsbild', 'Masken im Design von Taxi 25 Muro.', 'live'],
         ['Benutzerzugänge', 'Eigener Zugang für jeden Fahrer und die Verwaltung; das Smartphone merkt sich die Anmeldung.', 'live'],

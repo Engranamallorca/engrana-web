@@ -28,44 +28,6 @@
   ],
   "kind": "real"
  },
- "inox-pipeline": {
-  "w": 1536,
-  "h": 777,
-  "widths": [
-   640,
-   1280,
-   1536
-  ],
-  "kind": "captura"
- },
- "inox-panel": {
-  "w": 1536,
-  "h": 767,
-  "widths": [
-   640,
-   1280,
-   1536
-  ],
-  "kind": "captura"
- },
- "taxi25-admin": {
-  "w": 706,
-  "h": 1536,
-  "widths": [
-   640,
-   706
-  ],
-  "kind": "captura"
- },
- "taxi25-acceso": {
-  "w": 706,
-  "h": 1536,
-  "widths": [
-   640,
-   706
-  ],
-  "kind": "captura"
- },
  "ep01-portada": {
   "w": 1920,
   "h": 1080,
@@ -255,5 +217,27 @@
    1080
   ],
   "kind": "propio"
+ },
+ "inox-panel-comercial": {
+  "w": 2000,
+  "h": 1135,
+  "widths": [
+   640,
+   1280,
+   1920,
+   2000
+  ],
+  "kind": "captura"
+ },
+ "taxi25-panel": {
+  "w": 2000,
+  "h": 1177,
+  "widths": [
+   640,
+   1280,
+   1920,
+   2000
+  ],
+  "kind": "captura"
  }
 }
