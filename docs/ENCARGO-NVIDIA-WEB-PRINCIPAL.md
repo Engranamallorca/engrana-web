@@ -1,6 +1,6 @@
 # Para NVIDIA — Web principal engrana-mallorca.com: enlazar la web de productos y actualizarla con todo lo nuevo
 
-> Contexto: hasta ahora has construido la **web de productos** (`productos.engrana-mallorca.com`). Ya está **lanzada y funcionando en real**. Este encargo es sobre **otra web**: la principal de Engrana, `www.engrana-mallorca.com`. Tiene su propio código (carpeta `web/`), que no has visto todavía. Al final tienes: **Anexo A**, quién es Engrana y todo lo hecho; **Anexo B**, cómo está montada la web principal; **Anexo C**, el código que vas a tocar; **Anexo D**, los archivos completos de contenido, CSS y JS, para que escribas los 3 idiomas sin suponer nada y reutilices los estilos existentes; **Anexo E**, el informe de cuando se construyó la web principal.
+> Contexto: hasta ahora has construido la **web de productos** (`productos.engrana-mallorca.com`). Ya está **lanzada y funcionando en real**. Este encargo es sobre **otra web**: la principal de Engrana, `www.engrana-mallorca.com`. Tiene su propio código (carpeta `web/`), que no has visto todavía. **Trabaja sobre la versión más reciente de la web principal**, que incluye capturas nuevas de INOX-BRICO y Taxi 25 todavía no publicadas: es la que va en los anexos. Al final tienes: **Anexo A**, quién es Engrana y todo lo hecho; **Anexo B**, cómo está montada la web principal; **Anexo C**, el código que vas a tocar; **Anexo D**, los archivos completos de contenido, CSS y JS, para que escribas los 3 idiomas sin suponer nada y reutilices los estilos existentes; **Anexo E**, el informe de cuando se construyó la web principal.
 
 ---
 
@@ -48,11 +48,24 @@ Engrana ha salido en un **reportaje del diario digital Baleares en Línea**. Jau
 - **Enlace:** https://balearesenlinea.es/engrana-mallorca/
 - **Fecha:** **11 de diciembre de 2026** (guárdala como `2026-12-11` y muéstrala según el idioma: «11 de diciembre de 2026», «11 December 2026», «11. Dezember 2026»). Si en el futuro se añade otra aparición sin fecha, no se muestra fecha.
 
-Jaume ya lo ha difundido en Instagram con una serie de imágenes de marca: «Engrana en los medios», «Prensa», el titular en cursiva sobre una tarjeta clara, el sello circular «En los medios · Baleares en Línea» con unas comillas en dorado, y «Gracias a Baleares en Línea por contar nuestra historia». **Ese estilo sobrio de recorte de prensa encaja con la web: tómalo como referencia visual** (tarjeta crema, nombre del medio en mayúsculas espaciadas, titular en Newsreader cursiva, enlace «Leer el reportaje →»).
+Jaume ya lo ha difundido en redes (LinkedIn, Instagram, Facebook y WhatsApp) con una campaña propia, sin el logotipo del medio y sin texto inventado del reportaje, con estas imágenes de marca: «Engrana en los medios», «Prensa», el titular en cursiva sobre una tarjeta clara, el sello circular «En los medios · Baleares en Línea» con unas comillas en dorado, y «Gracias a Baleares en Línea por contar nuestra historia». **Ese estilo sobrio de recorte de prensa encaja con la web: tómalo como referencia visual** (tarjeta crema, nombre del medio en mayúsculas espaciadas, titular en Newsreader cursiva, enlace «Leer el reportaje →»).
 - **No copies** el logotipo ni la tipografía del periódico; el nombre del medio va en texto.
 - **No pongas citas** entre comillas como si fueran del artículo: no tenemos el texto literal. Sí puedes usar el titular, que es literal.
 
 ---
+
+### 1.4 Imágenes reales disponibles (ya están en `web/assets/media.json`)
+Jaume quiere que se usen las **capturas reales** de sus proyectos. Ya están en la web, en todos los formatos (avif, webp y jpg) y anchos, y se pintan con la función `img(nombre, alt, …)`:
+
+| Nombre | Qué es | Tamaño | Tipo |
+|---|---|---|---|
+| `inox-panel-comercial` | Panel comercial «Hoy» de INOX-BRICO: seguimientos de ofertas y clientes que toca cuidar | 2000×1135 | captura real, datos de clientes difuminados |
+| `taxi25-panel` | Panel de administración de Taxi 25 Muro: resumen del día y del mes, viajes de 14 días, avisos, actividad por taxista | 2000×1177 | captura real, nombres e importes difuminados |
+| `muro-aerea` | Vista aérea real de Muro | 1920×1280 | foto real |
+| `muro-vista` | Vista real de Muro | 1620×1080 | foto real |
+| `almacen-fertilizantes` | Almacén real | 1152×890 | foto real |
+
+Las capturas antiguas (`inox-pipeline`, `inox-panel`, `taxi25-acceso`, `taxi25-admin`) **ya no se usan**: no las recuperes. Los `st-*` son fotos de banco de imágenes con licencia y ya se usan como ambiente en algunas páginas. **No las uses para dar a entender que son el equipo, los clientes o el trabajo de Engrana.**
 
 ## 2. LA PRIMERA ORDEN: enlazar la web de productos desde la web principal
 
@@ -97,6 +110,14 @@ En `orgLd()` (JSON-LD `ProfessionalService`), si encaja, añade `sameAs` con la 
 
 ---
 
+### 3.6 Las capturas reales, bien a la vista
+- En la portada, el bloque «Proyectos reales» tiene que **enseñar las capturas** de INOX-BRICO (`inox-panel-comercial`) y Taxi 25 Muro (`taxi25-panel`) de forma que se vean como lo que son: **pantallas de software real en uso**. Por ejemplo, dentro de un marco sencillo de ventana de aplicación (barra superior con tres puntos), como en la pieza «Trabajo que ya está en marcha» de la campaña de prensa. Al lado, nombre del proyecto y una frase de qué hace.
+- **Gaspar Picó SL** no tiene captura. Si aparece junto a los otros dos, usa `muro-aerea` con un rótulo honesto del tipo «Muro · imagen de la zona», nunca una pantalla inventada.
+- Debajo, una nota pequeña: «Capturas reales con los datos de clientes difuminados.» (en los 3 idiomas).
+- En las fichas de proyecto (`pageProject`) ya salen; revisa solo que el marco y la nota sean coherentes con la portada.
+- `alt` descriptivos en los 3 idiomas, sin datos de clientes.
+- Para el bloque de prensa (3.4) puedes usar `muro-aerea` como imagen, igual que la campaña de prensa.
+
 ## 4. Reglas técnicas (las mismas de siempre)
 
 - Todo lo que venga de datos y vaya a HTML pasa por `esc()`, salvo los campos que ya se pintan con `em()` (titulares con `*palabra*`).
@@ -111,7 +132,7 @@ En `orgLd()` (JSON-LD `ProfessionalService`), si encaja, añade `sameAs` con la 
 ## 5. Formato de entrega
 
 1. **Una propuesta breve primero** (máx. 15 líneas): dónde va cada bloque, cómo resuelves el ancho del menú y dónde pones el artículo. **Espera el «ok» de Jaume** antes del código.
-2. Después, el código:
+2. Después, el código (todo en tu respuesta; si es muy largo, divídelo en varios mensajes y termina con «fin»):
    - Funciones COMPLETAS que cambies de `web/build.mjs` (`header`, `footer`, `pageHome`, `pageContact`, `orgLd`… solo las que toques).
    - Los bloques completos que cambies de `web/content/site.mjs`, `pages.mjs` y `legal.mjs`, en los 3 idiomas.
    - El CSS nuevo o modificado, indicando dónde va.
@@ -122,7 +143,7 @@ En `orgLd()` (JSON-LD `ProfessionalService`), si encaja, añade `sameAs` con la 
 ## Lo que falta (lo aporta Jaume)
 
 - **Fecha del reportaje:** confirmada, 11 de diciembre de 2026.
-- **Imágenes:** si quieres usar alguna imagen del reportaje o del carrusel de Instagram, dilo y Jaume la aportará. No uses fotos de bancos de imágenes con personas posando para ilustrar «el equipo»: Engrana es una sola persona y quedaría falso.
+- **Imágenes:** usa las del punto 1.4. No uses fotos de banco de imágenes con personas posando para ilustrar «el equipo»: Engrana es una sola persona y quedaría falso.
 
 ---
 
@@ -439,9 +460,9 @@ Sin consentimiento no se carga nada de Google. Al pulsar «Aceptar» se carga la
 
 ---
 
-## ANEXO C — Código actual de la web principal que vas a tocar
+## ANEXO C — Funciones de `web/build.mjs` que vas a tocar (versión más reciente)
 
-### `web/build.mjs` — `header()`
+### `header()`
 ```javascript
 function header(lang, key, altMap, theme) {
   const u = UI[lang];
@@ -473,7 +494,7 @@ function header(lang, key, altMap, theme) {
 }
 ```
 
-### `web/build.mjs` — `footer()`
+### `footer()`
 ```javascript
 function footer(lang, altMap) {
   const u = UI[lang];
@@ -509,7 +530,7 @@ function footer(lang, altMap) {
 }
 ```
 
-### `web/build.mjs` — `pageHome()`
+### `pageHome()`
 ```javascript
 function pageHome(lang) {
   const h = HOME[lang];
@@ -615,7 +636,54 @@ ${diagCta(lang, 'home')}
 }
 ```
 
-### `web/build.mjs` — `pageContact()`
+### `projectCard()`
+```javascript
+function projectCard(p, lang, { sizes = '(min-width: 900px) 33vw, 100vw' } = {}) {
+  const t = p[lang];
+  return `<article class="pcard reveal">
+  <a class="pcard-link" href="${route(p.key, lang)}">
+    <div class="pcard-media">${img(p.cover, t.captions?.[0] || p.name, { sizes, fit: p.cover.startsWith('taxi') ? 'top' : '' })}<span class="badge badge-${p.overall}">${esc(STATUS[lang][p.overall])}</span></div>
+    <div class="pcard-body"><p class="pcard-meta">${esc(p.name)} · ${esc(t.location)}</p><h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p><span class="more">${esc(UI[lang].viewProject)} ${ARROW}</span></div>
+  </a>
+</article>`;
+}
+```
+
+### `pageProject()`
+```javascript
+function pageProject(p, lang) {
+  const t = p[lang];
+  const u = UI[lang];
+  const s = svc(p.service);
+  const ph = pageHead(lang, {
+    eyebrow: esc(p.name), h1: t.title, intro: t.summary,
+    crumbItems: [[u.nav.projects, route('projects', lang)], [p.name, route(p.key, lang)]],
+    aside: `<dl class="facts"><div><dt>${esc(u.sector)}</dt><dd>${esc(t.sector)}</dd></div><div><dt>${esc(u.location)}</dt><dd>${esc(t.location)}</dd></div><div><dt>${esc(u.format)}</dt><dd>${esc(t.format)}</dd></div><div><dt>${esc(u.status)}</dt><dd><span class="badge badge-${p.overall}">${esc(t.statusText)}</span></dd></div>${p.url ? `<div><dt>Web</dt><dd><a href="${p.url}" rel="noopener" target="_blank">${esc(p.url.replace('https://', ''))}</a></dd></div>` : ''}</dl>`,
+  });
+  const portrait = (n) => MEDIA[n].h > MEDIA[n].w;
+  const gallery = p.gallery.map((g, i) => `<figure class="gal-item${portrait(g) ? ' portrait' : ''} reveal">${img(g, t.captions[i] || p.name, { sizes: portrait(g) ? '(min-width: 900px) 30vw, 80vw' : '(min-width: 900px) 70vw, 100vw' })}<figcaption>${esc(t.captions[i] || '')}</figcaption></figure>`).join('');
+  const others = PROJECTS.filter((o) => o.key !== p.key);
+  const body = `${ph.html}
+<section class="section tight"><div class="wrap"><div class="gallery${p.gallery.every(portrait) ? ' gallery-portrait' : ''}">${gallery}</div><p class="note">${esc(t.note)}</p></div></section>
+<section class="section paper"><div class="wrap story">
+  <div class="reveal"><h2 class="h3">${lang === 'es' ? 'La empresa' : lang === 'en' ? 'The company' : 'Das Unternehmen'}</h2><p>${esc(t.company)}</p></div>
+  <div class="reveal"><h2 class="h3">${lang === 'es' ? 'De dónde partía' : lang === 'en' ? 'Where it started' : 'Ausgangslage'}</h2><p>${esc(t.problem)}</p></div>
+  <div class="reveal"><h2 class="h3">${lang === 'es' ? 'Qué hemos construido' : lang === 'en' ? 'What we built' : 'Was wir gebaut haben'}</h2><p>${esc(t.solution)}</p></div>
+</div></section>
+<section class="section"><div class="wrap">
+  <h2 class="h2 reveal">${lang === 'es' ? 'Funcionalidades y estado' : lang === 'en' ? 'Features and status' : 'Funktionen und Status'}</h2>
+  <ul class="features">${t.features.map(([n, d, st]) => `<li class="reveal"><div><h3>${esc(n)}</h3><p>${esc(d)}</p></div><span class="badge badge-${st}">${esc(STATUS[lang][st])}</span></li>`).join('')}</ul>
+  <div class="results reveal"><h2 class="h3">${lang === 'es' ? 'Resultados' : lang === 'en' ? 'Results' : 'Ergebnisse'}</h2><p>${esc(t.results)}</p></div>
+  <p class="btn-row reveal">${btn(route(s.key, lang), s[lang].name, 'btn btn-line-dark')}</p>
+</div></section>
+<section class="section paper"><div class="wrap"><h2 class="h2 reveal">${esc(u.related)}</h2><div class="pgrid pgrid-2">${others.map((o) => projectCard(o, lang)).join('')}</div></div></section>
+${diagCta(lang, 'prj1')}`;
+  const ld = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: `${p.name}: ${t.title}`, about: t.summary, creator: { '@id': SITE.url + '/#org' }, url: abs(route(p.key, lang)), inLanguage: lang };
+  return layout({ lang, key: p.key, title: `${p.name}: ${t.title}`, meta: t.meta, body, ogImage: imgUrl(p.cover, 1280), jsonld: [ph.ld, ld] });
+}
+```
+
+### `pageContact()`
 ```javascript
 function pageContact(lang) {
   const t = PAGES.contact[lang];
@@ -637,7 +705,47 @@ function pageContact(lang) {
 }
 ```
 
-### `web/build.mjs` — `orgLd()`
+### `pageAbout()`
+```javascript
+function pageAbout(lang) {
+  const t = PAGES.about[lang];
+  const h = HOME[lang];
+  const u = UI[lang];
+  const ph = pageHead(lang, { h1: t.h1, intro: t.intro, crumbItems: [[u.nav.about, route('about', lang)]] });
+  const body = `${ph.html}
+<div class="wrap"><figure class="svc-hero-img reveal">${img('muro-aerea', t.local.caption, { sizes: '100vw' })}<figcaption class="cap">${esc(t.local.caption)}</figcaption></figure></div>
+<section class="section"><div class="wrap two-col">
+  <h2 class="h2 reveal">${esc(t.story.title)}</h2>
+  <div class="prose reveal">${t.story.paras.map((p) => `<p>${esc(p)}</p>`).join('')}<blockquote>${esc(t.story.philosophy)}</blockquote></div>
+</div></section>
+<section class="section paper"><div class="wrap">
+  <h2 class="h2 reveal">${em(h.about.title)}</h2>
+  <ul class="principles principles-lg">${h.about.principles.map(([a, b]) => `<li class="reveal"><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join('')}</ul>
+</div></section>
+<section class="section"><div class="wrap founder reveal">
+  <div class="founder-mark" aria-hidden="true">JM</div>
+  <div><p class="eyebrow">${esc(t.founder.title)}</p><h2 class="h2">${esc(t.founder.name)}</h2><p class="founder-role">${esc(t.founder.role)}</p><p class="lead">${esc(t.founder.text)}</p></div>
+</div></section>
+<section class="section dark"><div class="wrap about-in">
+  <figure class="about-photo reveal">${img('muro-vista', t.local.caption, { sizes: '(min-width: 900px) 45vw, 100vw' })}</figure>
+  <div class="reveal"><h2 class="h1">${em(t.local.title)}</h2><p class="lead">${esc(t.local.text)}</p>
+  <ul class="local">${t.local.items.map(([a, b]) => `<li><strong lang="ca">${esc(a)}</strong><span>${esc(b)}</span></li>`).join('')}</ul></div>
+</div></section>
+<section class="section paper process"><div class="wrap">
+  <div class="sec-head reveal"><p class="eyebrow">${esc(h.process.eyebrow)}</p><h2 class="h1">${em(h.process.title)}</h2></div>
+  <ol class="steps">${h.process.steps.map(([a, b], i) => `<li class="reveal"><span class="step-num">${String(i + 1).padStart(2, '0')}</span><h3>${esc(a)}</h3><p>${esc(b)}</p></li>`).join('')}</ol>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="sec-head reveal"><h2 class="h2">${esc(t.ideas.title)}</h2><p class="lead">${esc(t.ideas.text)}</p></div>
+  <div class="ideas">${IDEAS.map((i) => `<figure class="idea reveal">${img(i.image, i.en, { sizes: '(min-width: 900px) 25vw, 60vw' })}<figcaption><span lang="en">${esc(i.en)}</span>${lang !== 'en' ? `<em>${esc(i[lang])}</em>` : ''}<small>${esc(i.meaning[lang])}</small></figcaption></figure>`).join('')}</div>
+</div></section>
+${diagCta(lang, 'ab')}`;
+  const ld = { '@context': 'https://schema.org', '@type': 'AboutPage', name: plain(t.h1), url: abs(route('about', lang)), mainEntity: { '@id': SITE.url + '/#org' } };
+  return layout({ lang, key: 'about', title: t.seoTitle, meta: t.meta, body, ogImage: imgUrl('muro-aerea', 1280), jsonld: [ph.ld, ld] });
+}
+```
+
+### `orgLd()`
 ```javascript
 function orgLd(lang) {
   return {
@@ -657,119 +765,29 @@ function orgLd(lang) {
 }
 ```
 
-### `web/content/site.mjs` — textos de interfaz (es; en y de tienen la misma forma)
+### `img()`
 ```javascript
-  es: {
-    skip: 'Saltar al contenido', menu: 'Menú', close: 'Cerrar', home: 'Inicio',
-    nav: { solutions: 'Soluciones', projects: 'Proyectos', changing: 'Lo que está cambiando', about: 'Sobre Engrana', contact: 'Contacto', blog: 'Blog' },
-    cta: 'Diagnóstico gratuito', allSolutions: 'Ver todas las soluciones', langLabel: 'Idioma',
-    tagline: 'Tecnología aplicada · Mallorca · España',
-    footer: {
-      claim: 'Ingeniería digital para empresas que quieren trabajar mejor.',
-      solutions: 'Soluciones', company: 'Empresa', contact: 'Contacto',
-      where: 'Muro, Mallorca · y a distancia', response: 'Respuesta en menos de 48 horas',
-      privacy: 'Privacidad y cookies', cookies: 'Configurar cookies', rights: 'Todos los derechos reservados.',
-    },
-    breadcrumb: 'Ruta de navegación', readMore: 'Leer más', viewProject: 'Ver el proyecto', viewEpisode: 'Ver el episodio',
+function img(name, alt, { sizes = '100vw', cls = '', eager = false, fit = '' } = {}) {
+  const m = MEDIA[name];
+  if (!m) throw new Error('Imagen desconocida: ' + name);
+  const set = (ext) => m.widths.map((w) => `/assets/img/${name}-${w}.${ext} ${w}w`).join(', ');
+  const max = m.widths[m.widths.length - 1];
+  const h = Math.round((m.h / m.w) * max);
+  return `<picture${cls ? ` class="${cls}"` : ''}><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="/assets/img/${name}-${max}.jpg" srcset="${set('jpg')}" sizes="${sizes}" width="${max}" height="${h}" alt="${esc(alt)}"${fit ? ` style="object-position:${fit}"` : ''} ${eager ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'}></picture>`;
+}
 ```
 
-### `web/content/pages.mjs` — `HOME.es` (en y de tienen la misma forma)
-```javascript
-export const HOME = {
-  es: {
-    seoTitle: 'Engrana · Automatización, CRM e IA para empresas en Mallorca',
-    meta: 'Diseñamos automatizaciones, sistemas comerciales e inteligencia artificial para que las empresas trabajen con más orden, control y tiempo. Desde Muro, Mallorca.',
-    hero: {
-      h1: 'Tu empresa no necesita trabajar más. Necesita que todo *funcione mejor*.',
-      text: 'Diseñamos automatizaciones, sistemas comerciales e inteligencia artificial para que las empresas trabajen con más orden, control y tiempo.',
-      cta1: 'Descubrir qué podemos mejorar', cta2: 'Ver proyectos reales',
-    },
-    problem: {
-      eyebrow: 'El punto de partida',
-      title: 'Tu empresa ha cambiado. Sus procesos *no siempre*.',
-      text: 'Cada vez más pedidos, más canales y más clientes. Y la misma forma de organizarse que funcionaba hace diez años. Si te reconoces en tres o más de estas situaciones, hay margen de mejora.',
-      items: [
-        ['Pedidos que llegan por WhatsApp', 'Mezclados con audios, fotos y mensajes personales, y copiados a mano después.'],
-        ['Presupuestos que se preparan a mano', 'Precios copiados de una tarifa, revisados y enviados uno a uno.'],
-        ['Información repartida en Excel', 'Varias hojas, varias versiones y ninguna del todo al día.'],
-        ['Correos que quedan sin responder', 'Una bandeja compartida en la que nadie sabe quién contesta qué.'],
-        ['Clientes que necesitan seguimiento', 'Ofertas enviadas que se enfrían porque nadie vuelve a llamar.'],
-        ['Procesos que dependen de que alguien se acuerde', 'Y que fallan cuando esa persona está de vacaciones.'],
-      ],
-      captions: ['La oficina sostiene el día a día.', 'Datos que se copian de un sitio a otro.'],
-    },
-    connect: {
-      eyebrow: 'La transformación',
-      title: 'Conectamos lo que hoy *trabaja por separado*.',
-      text: 'No se trata de añadir otra herramienta. Se trata de que las que ya tenéis se pasen la información entre sí, para que nadie tenga que hacer de puente.',
-      center: 'Registro común', nodes: ['Correo', 'WhatsApp', 'Excel', 'CRM', 'Presupuestos', 'Pedidos', 'Comerciales'],
-      steps: [
-        ['Capturar', 'Lo que entra por cualquier canal queda registrado una sola vez, con su cliente y su estado.'],
-        ['Conectar', 'Cada herramienta recibe los datos que necesita: el presupuesto, el pedido, la ficha del cliente.'],
-        ['Actuar', 'Avisos y tareas cuando toca, para la persona que corresponde. Las decisiones siguen siendo vuestras.'],
-      ],
-    },
-    solutions: { eyebrow: 'Soluciones', title: 'Cinco especialidades. Un mismo objetivo: *que todo funcione*.', problemLabel: 'Resuelve', examplesLabel: 'Ejemplos' },
-    projects: { eyebrow: 'Proyectos reales', title: 'Tecnología que ya está trabajando en *empresas reales*.', text: 'Sin métricas infladas ni testimonios de catálogo: lo que está en uso, lo que está en desarrollo y lo que está previsto.', all: 'Ver todos los proyectos' },
-    changing: { eyebrow: 'Lo que está cambiando', title: 'La tecnología está cambiando *las reglas*.', text: 'Ideas, descubrimientos y aplicaciones reales que están transformando las empresas. Documentales breves, con fuentes.', all: 'Ver todos los episodios' },
-    about: {
-      eyebrow: 'Sobre Engrana', title: 'Tecnología con los *pies en el suelo*.',
-      text: 'Engrana nace en Muro, en el Pla de Mallorca, del trabajo comercial entre empresas y de conocer desde dentro un negocio familiar de distribución. No vendemos tecnología por venderla: buscamos que cada empresa trabaje mejor.',
-      principles: [['Cercanía', 'Vamos a tu empresa y hablamos claro.'], ['Capacidad técnica', 'Desarrollamos nuestras propias herramientas.'], ['Conocimiento comercial', 'Venimos de vender, no solo de programar.'], ['A medida', 'Con vuestras fases y vuestro vocabulario.'], ['Trato directo', 'Hablas con quien lo construye.'], ['Acompañamiento', 'Nos quedamos cerca cuando ya funciona.']],
-      cta: 'Conocer Engrana',
-    },
-    process: {
-      eyebrow: 'Cómo trabajamos', title: 'Primero entendemos. *Después construimos.*',
-      steps: [
-        ['Nos conocemos', 'Nos cuentas a qué se dedica tu empresa y qué te gustaría mejorar, en persona, por videollamada o por correo.'],
-        ['Analizamos los procesos', 'Vemos por dónde entra el trabajo, quién lo toca, qué se copia a mano y dónde se pierde información.'],
-        ['Diseñamos y demostramos', 'Te enseñamos la solución funcionando con datos de ejemplo antes de conectarla, con alcance y precio cerrados.'],
-        ['Implementamos y acompañamos', 'La ponemos en marcha por fases, formamos al equipo y ajustamos con el uso real.'],
-      ],
-    },
-    diag: {
-      eyebrow: 'Diagnóstico gratuito', title: '¿Y si tu empresa pudiera *funcionar mejor*?',
-      text: 'Cuéntanos cómo trabajáis y descubramos qué procesos podrían mejorarse. En unos minutos tendrás una primera estimación orientativa, sin dar tus datos.',
-      cta: 'Analizar mi empresa', points: ['Unos 4 minutos', 'Resultado al momento', 'Sin registro previo'],
-    },
-    closing: { title: 'Cada empresa tiene una forma *mejor de funcionar*.', cta: 'Hablemos', alt: 'o empieza por el diagnóstico gratuito' },
-  },
-```
-
-### `web/content/legal.mjs` — inicio (es)
-```javascript
-// =====================================================================
-// Privacidad y cookies. Los datos marcados como PENDIENTE debe completarlos
-// Engrana antes de publicar (titular, NIF, domicilio). No se inventan.
-// =====================================================================
-
-export const LEGAL = {
-  es: {
-    seoTitle: 'Privacidad y cookies', meta: 'Cómo trata Engrana los datos personales que recibe a través de esta web y qué cookies utiliza.',
-    h1: 'Privacidad y cookies', updated: 'Última actualización: 1 de diciembre de 2026',
-    pending: 'Dato pendiente de completar por Engrana antes de publicar',
-    sections: [
-      ['Responsable', ['Titular: <mark>[PENDIENTE: nombre o razón social]</mark> («Engrana»).', 'NIF: <mark>[PENDIENTE]</mark>. Domicilio: <mark>[PENDIENTE]</mark>, Muro (Mallorca, Illes Balears).', 'Contacto: <a href="mailto:info@engrana-mallorca.com">info@engrana-mallorca.com</a>.']],
-      ['Qué datos tratamos y para qué', ['Los que nos envías en los formularios de contacto y de diagnóstico: nombre, empresa, correo, teléfono (opcional), sector, mensaje y, si pides el informe, las respuestas y el resultado del diagnóstico.', 'Los usamos únicamente para responder a tu solicitud y, si lo pides, preparar el informe o una propuesta. No los usamos para enviar publicidad ni los cedemos a terceros.', 'El cálculo del diagnóstico se hace en tu navegador: si no pides el informe, tus respuestas no se envían a ningún sitio.']],
-      ['Base legal', ['Tu consentimiento al enviar el formulario y la aplicación de medidas precontractuales a petición tuya (art. 6.1.a y 6.1.b del RGPD).']],
-      ['Quién nos ayuda a tratarlos', ['Netlify, Inc. aloja la web y recibe los formularios (Netlify Forms). Es un proveedor de Estados Unidos que ofrece cláusulas contractuales tipo de la Comisión Europea.', 'El correo de respuesta se gestiona con nuestro proveedor de correo profesional. <mark>[PENDIENTE: confirmar proveedor y garantías]</mark>']],
-      ['Cuánto tiempo los guardamos', ['Mientras dure la relación o la conversación y, después, el tiempo necesario para atender posibles responsabilidades. <mark>[PENDIENTE: plazo concreto]</mark>']],
-      ['Tus derechos', ['Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a info@engrana-mallorca.com. Si crees que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).']],
-      ['Cookies', ['Sin tu permiso solo usamos lo imprescindible para que la web funcione y para recordar tu elección sobre cookies (almacenamiento local del navegador).', 'Si aceptas, cargamos la etiqueta de Google (Google Ads) para medir qué campañas traen visitas y solicitudes. Puedes cambiar tu elección en cualquier momento con el enlace «Configurar cookies» del pie de página.', 'Los vídeos de esta web se sirven desde nuestro propio alojamiento: no cargan YouTube ni otros reproductores externos.']],
-    ],
-  },
-```
-
-### `web/assets/css/site.css` — punto de corte del menú
+### `web/assets/css/site.css`: punto de corte del menú
 ```css
 @media (max-width: 1080px) {
 ```
 
 ---
 
-## ANEXO D — Archivos completos de la web principal
+## ANEXO D — Archivos completos de la web principal (versión más reciente)
 
 > Para consulta: textos actuales en los 3 idiomas, estilos y comportamiento. **No los reescribas enteros**: entrega solo lo que cambies, como dice el punto 5.
+
 ### `web/content/site.mjs` (completo)
 ```javascript
 // =====================================================================
@@ -1279,7 +1297,7 @@ export const STATUS = {
 
 export const PROJECTS = [
   {
-    key: 'prj-inox', name: 'INOX-BRICO', cover: 'inox-pipeline', gallery: ['inox-pipeline', 'inox-panel'], service: 'svc-crm', overall: 'live',
+    key: 'prj-inox', name: 'INOX-BRICO', cover: 'inox-panel-comercial', gallery: ['inox-panel-comercial'], service: 'svc-crm', overall: 'live',
     url: 'https://www.inox-brico.com',
     es: {
       sector: 'Tornillería y fijaciones de acero inoxidable', location: 'Valencia', format: 'Herramientas web internas', statusText: 'En uso',
@@ -1289,8 +1307,8 @@ export const PROJECTS = [
       company: 'Distribuidora con sede en Valencia dedicada a la tornillería y las fijaciones de acero inoxidable para empresas: calidades A2, A4, Duplex y Superduplex bajo normas DIN e ISO.',
       problem: 'La información estaba repartida entre bandejas de correo, la hoja de contactos de la empresa y las notas de cada comercial. Cada solicitud podía implicar consultar proveedores, preparar una oferta y hacer seguimiento hasta el pedido. La hoja de contactos tenía que seguir siendo la base: no se quería migrar a un programa nuevo.',
       solution: 'Dos herramientas internas a su medida, con sus fases, sus plazos y su vocabulario: un pipeline comercial en el que cada solicitud avanza por fases hasta la entrega, y un panel «Hoy» con la jornada de cada comercial.',
-      captions: ['Pipeline comercial. Cada solicitud es una tarjeta que avanza por fases; en rojo, las que superan su plazo.', 'Panel «Hoy»: llamadas del día, correos por atender, agenda y siguientes llamadas.'],
-      note: 'Capturas reales del sistema en uso. Nombres de clientes y personas, referencias, identificadores e indicadores sustituidos por valores de ejemplo.',
+      captions: ['Panel «Hoy»: seguimientos de ofertas pendientes, con su vencimiento, y clientes que toca cuidar, con acceso directo a llamar, escribir o registrar el contacto.'],
+      note: 'Captura real del sistema en uso. Nombres de clientes y datos identificativos difuminados.',
       features: [
         ['Pipeline comercial', 'Solicitudes, ofertas y pedidos por fases (pendiente, entrada, procesando, sondeo, ofertado, confirmado, enviado, entregado), con plazo por fase y avisos de vencimiento.', 'live'],
         ['Proveedores y tareas', 'Solicitudes que dependen de un proveedor, etiquetas de lo que toca hacer y filtro por comercial.', 'live'],
@@ -1309,8 +1327,8 @@ export const PROJECTS = [
       company: 'A Valencia-based distributor of stainless-steel screws and fasteners for businesses: A2, A4, Duplex and Super Duplex grades to DIN and ISO standards.',
       problem: 'Information was scattered across inboxes, the company’s contact sheet and each rep’s notes. A request could involve checking suppliers, preparing a quote and following up until the order. The contact sheet had to remain the foundation: the company did not want to migrate to new software.',
       solution: 'Two tailor-made internal tools with their own stages, deadlines and vocabulary: a sales pipeline in which every request moves through stages until delivery, and a “Today” dashboard with each rep’s working day.',
-      captions: ['Sales pipeline. Each request is a card moving through stages; overdue items turn red.', '“Today” dashboard: today’s calls, emails to answer, agenda and next calls.'],
-      note: 'Real screenshots of the system in use. Customer and personal names, references, IDs and figures replaced with sample values.',
+      captions: ['“Today” dashboard: pending quote follow-ups with their due time, and customers who need attention, with one-click call, email or log contact.'],
+      note: 'Real screenshot of the system in use. Customer names and identifying data blurred.',
       features: [
         ['Sales pipeline', 'Requests, quotes and orders by stage (pending, intake, processing, sourcing, quoted, confirmed, shipped, delivered), with a deadline per stage and overdue alerts.', 'live'],
         ['Suppliers and tasks', 'Requests waiting on a supplier, next-action tags and a filter by rep.', 'live'],
@@ -1329,8 +1347,8 @@ export const PROJECTS = [
       company: 'Ein Großhändler mit Sitz in Valencia für Schrauben und Verbindungselemente aus Edelstahl für Unternehmen: Güten A2, A4, Duplex und Superduplex nach DIN- und ISO-Normen.',
       problem: 'Die Informationen waren über Postfächer, die Kontakttabelle des Unternehmens und die Notizen der einzelnen Mitarbeiter verteilt. Eine Anfrage konnte bedeuten, Lieferanten anzufragen, ein Angebot zu erstellen und bis zum Auftrag nachzufassen. Die Kontakttabelle sollte die Grundlage bleiben: Ein Umstieg auf neue Software war nicht gewünscht.',
       solution: 'Zwei maßgeschneiderte interne Werkzeuge mit eigenen Phasen, Fristen und Begriffen: eine Vertriebspipeline, in der jede Anfrage bis zur Lieferung durch die Phasen wandert, und ein „Heute“-Dashboard mit dem Arbeitstag jedes Mitarbeiters.',
-      captions: ['Vertriebspipeline. Jede Anfrage ist eine Karte, die durch die Phasen wandert; Überfälliges wird rot markiert.', '„Heute“-Dashboard: Anrufe des Tages, offene E-Mails, Termine und nächste Anrufe.'],
-      note: 'Echte Screenshots des Systems im Einsatz. Kunden- und Personennamen, Referenzen, IDs und Kennzahlen durch Beispielwerte ersetzt.',
+      captions: ['„Heute“-Dashboard: offene Angebots-Nachfassungen mit Fälligkeit und Kunden, um die man sich kümmern sollte – mit direktem Anruf, E-Mail oder Kontaktvermerk.'],
+      note: 'Echter Screenshot des Systems im Einsatz. Kundennamen und identifizierende Daten unkenntlich gemacht.',
       features: [
         ['Vertriebspipeline', 'Anfragen, Angebote und Aufträge nach Phasen (ausstehend, Eingang, in Bearbeitung, Lieferantenanfrage, angeboten, bestätigt, versendet, geliefert), mit Frist je Phase und Überfälligkeitshinweisen.', 'live'],
         ['Lieferanten und Aufgaben', 'Anfragen, die auf Lieferanten warten, Hinweise auf den nächsten Schritt und Filter nach Mitarbeiter.', 'live'],
@@ -1400,7 +1418,7 @@ export const PROJECTS = [
     },
   },
   {
-    key: 'prj-taxi', name: 'Taxi 25 Muro', cover: 'taxi25-admin', gallery: ['taxi25-acceso', 'taxi25-admin'], service: 'svc-web', overall: 'dev',
+    key: 'prj-taxi', name: 'Taxi 25 Muro', cover: 'taxi25-panel', gallery: ['taxi25-panel'], service: 'svc-web', overall: 'dev',
     es: {
       sector: 'Taxi', location: 'Muro, Mallorca', format: 'Aplicación web móvil', statusText: 'En desarrollo por fases',
       title: 'La gestión del día, en el móvil.',
@@ -1409,8 +1427,8 @@ export const PROJECTS = [
       company: 'Empresa de taxi de Muro, en Mallorca, con varios taxistas trabajando en la calle.',
       problem: 'Los viajes, la caja y los gastos de cada día se apuntaban a mano, y la administración tenía que reunir después la información de cada taxista. Hacía falta una herramienta en el móvil, sencilla y rápida de consultar entre servicio y servicio.',
       solution: 'Una aplicación propia, diseñada y desarrollada desde cero con su identidad visual: acceso por usuario para cada taxista y la administración, y un resumen del día con lo facturado y los viajes por taxista.',
-      captions: ['Pantalla de acceso con la identidad de Taxi 25 Muro. Captura real.', 'Administración: facturado hoy, viajes del día y resumen por taxista. Nombres e importes de ejemplo.'],
-      note: 'Capturas reales. En la administración, nombres e importes son de ejemplo.',
+      captions: ['Panel de administración: resumen del día y del mes, viajes de los últimos 14 días, avisos, lo que requiere atención y la actividad de cada taxista.'],
+      note: 'Captura real. Nombres e importes difuminados.',
       features: [
         ['Identidad visual propia', 'Pantallas con la marca de Taxi 25 Muro.', 'live'],
         ['Acceso por usuario', 'Cada taxista y la administración con su acceso; el móvil recuerda la sesión.', 'live'],
@@ -1429,8 +1447,8 @@ export const PROJECTS = [
       company: 'A taxi company in Muro, Mallorca, with several drivers working on the road.',
       problem: 'Trips, cash and daily expenses were written by hand, and the office then had to collect every driver’s information. The company needed a mobile tool that was simple and quick to check between jobs.',
       solution: 'A dedicated application, designed and built from scratch with its own visual identity: accounts for each driver and the office, and a daily summary with revenue and trips per driver.',
-      captions: ['Login screen with the Taxi 25 Muro identity. Real screenshot.', 'Admin view: today’s revenue, trips and a summary per driver. Sample names and amounts.'],
-      note: 'Real screenshots. In the admin view, names and amounts are sample values.',
+      captions: ['Admin dashboard: daily and monthly summary, trips over the last 14 days, alerts, items that need attention and each driver’s activity.'],
+      note: 'Real screenshot. Names and amounts blurred.',
       features: [
         ['Own visual identity', 'Screens branded for Taxi 25 Muro.', 'live'],
         ['User accounts', 'Each driver and the office have their own login; the phone remembers the session.', 'live'],
@@ -1449,8 +1467,8 @@ export const PROJECTS = [
       company: 'Ein Taxiunternehmen in Muro auf Mallorca mit mehreren Fahrern im Einsatz.',
       problem: 'Fahrten, Kasse und tägliche Ausgaben wurden von Hand notiert, und die Verwaltung musste die Informationen jedes Fahrers anschließend zusammentragen. Gebraucht wurde ein mobiles Werkzeug, das zwischen zwei Fahrten schnell und einfach abrufbar ist.',
       solution: 'Eine eigene Anwendung, von Grund auf entworfen und entwickelt, mit eigenem Erscheinungsbild: Zugänge für jeden Fahrer und die Verwaltung sowie eine Tagesübersicht mit Umsatz und Fahrten je Fahrer.',
-      captions: ['Anmeldemaske im Erscheinungsbild von Taxi 25 Muro. Echter Screenshot.', 'Verwaltung: Tagesumsatz, Fahrten und Übersicht je Fahrer. Namen und Beträge sind Beispielwerte.'],
-      note: 'Echte Screenshots. In der Verwaltungsansicht sind Namen und Beträge Beispielwerte.',
+      captions: ['Verwaltungs-Dashboard: Tages- und Monatsübersicht, Fahrten der letzten 14 Tage, Hinweise, offene Punkte und die Aktivität jedes Fahrers.'],
+      note: 'Echter Screenshot. Namen und Beträge unkenntlich gemacht.',
       features: [
         ['Eigenes Erscheinungsbild', 'Masken im Design von Taxi 25 Muro.', 'live'],
         ['Benutzerzugänge', 'Eigener Zugang für jeden Fahrer und die Verwaltung; das Smartphone merkt sich die Anmeldung.', 'live'],
@@ -1954,6 +1972,7 @@ body { padding-top: var(--header-h); }
 /* proyecto */
 .gallery { display: grid; gap: 1.4rem; }
 @media (min-width: 900px) { .gallery { grid-template-columns: 1.6fr 1fr; align-items: start; } .gallery-portrait { grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center; } }
+.gallery > .gal-item:only-child { grid-column: 1 / -1; }
 .gal-item { margin: 0; }
 .gal-item img { border-radius: var(--radius); box-shadow: 0 20px 50px -30px rgba(8, 40, 32, .45), 0 0 0 1px rgba(15, 30, 26, .08); }
 .gal-item figcaption { font-size: var(--fs-small); color: var(--ink-3); margin-top: .7rem; }
@@ -2441,3 +2460,6 @@ Hoy la web usa fotogramas y clips documentales **licenciados** de Adobe Stock co
 
 Al recibir el material: pasarlo por `web/tools/media.py` (o generar los anchos 640/1280/1920 en AVIF, WebP y JPG), mantener el nombre de archivo y cambiar `kind` a `real` en `media.json`.
 
+---
+
+fin
