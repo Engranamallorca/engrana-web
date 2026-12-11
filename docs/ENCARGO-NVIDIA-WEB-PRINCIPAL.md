@@ -40,8 +40,17 @@ Jaume quiere que quede **increíble, pero creíble**. Una web que parezca escrit
 - WhatsApp de contacto: **+34 662 358 770** (`https://wa.me/34662358770`).
 - Correo: info@engrana-mallorca.com.
 
-### 1.3 El post / artículo del diario
-Jaume quiere añadir **«lo del post del diario, que ayuda mucho»**. **El enlace y el texto exacto te los pasará él** (ver «Lo que falta» al final). Prepara el bloque para recibirlo, pero **no inventes el medio, el titular, la fecha ni citas**: deja los campos como datos en `pages.mjs` (medio, titular, fecha, enlace, frase breve) y que el bloque no se muestre si están vacíos.
+### 1.3 El reportaje en prensa (Baleares en Línea)
+Engrana ha salido en un **reportaje del diario digital Baleares en Línea**. Jaume dice que «ayuda mucho» y quiere que se vea en la web. Datos confirmados:
+- **Medio:** Baleares en Línea
+- **Tipo:** Reportaje
+- **Titular:** «Engrana, tecnología aplicada a la automatización empresarial desde Muro, Mallorca»
+- **Enlace:** https://balearesenlinea.es/engrana-mallorca/
+- **Fecha:** no la tenemos. Deja el campo en los datos y, si está vacío, no muestres fecha. **No la inventes.**
+
+Jaume ya lo ha difundido en Instagram con una serie de imágenes de marca: «Engrana en los medios», «Prensa», el titular en cursiva sobre una tarjeta clara, el sello circular «En los medios · Baleares en Línea» con unas comillas en dorado, y «Gracias a Baleares en Línea por contar nuestra historia». **Ese estilo sobrio de recorte de prensa encaja con la web: tómalo como referencia visual** (tarjeta crema, nombre del medio en mayúsculas espaciadas, titular en Newsreader cursiva, enlace «Leer el reportaje →»).
+- **No copies** el logotipo ni la tipografía del periódico; el nombre del medio va en texto.
+- **No pongas citas** entre comillas como si fueran del artículo: no tenemos el texto literal. Sí puedes usar el titular, que es literal.
 
 ---
 
@@ -73,10 +82,15 @@ Ahora mismo la web publicada muestra **`[PENDIENTE]`** en titular, NIF y domicil
 - En el **pie**, columna Contacto, también.
 - Nada de botones flotantes.
 
-### 3.4 Bloque del artículo del diario (ver 1.2 y «Lo que falta»)
-- Ubicación propuesta: en la portada, dentro o justo después de «Sobre Engrana», o en la página «Sobre Engrana». Elige la que tenga más sentido y explícalo en una línea.
-- Formato sobrio: nombre del medio, titular del artículo, fecha y enlace «Leer el artículo» (con `rel="noopener"` y `target="_blank"`). Sin logotipo del periódico si no tenemos permiso; basta con el nombre en texto.
-- Si los datos están vacíos, el bloque **no se pinta**.
+### 3.4 Bloque «En los medios» (reportaje de Baleares en Línea)
+- **Datos** en `pages.mjs` (por ejemplo `PRESS = [{ medio, tipo, titular, url, fecha }]`), preparado para añadir más apariciones en el futuro. Titular y medio no se traducen: son literales. Lo que sí va en 3 idiomas son las etiquetas («En los medios» / «In the press» / «In den Medien», «Reportaje» / «Feature» / «Reportage», «Leer el reportaje» / «Read the feature» / «Reportage lesen») y una línea de contexto. En inglés y alemán, aclara que el artículo está en castellano.
+- **Dónde:**
+  - en la **portada**, un bloque corto justo antes o después de «Sobre Engrana», porque refuerza la confianza en el momento justo;
+  - en la página **Sobre Engrana**, una mención.
+  - Explica tu elección en una línea.
+- **Cómo:** la tarjeta de recorte de prensa descrita en 1.3. El enlace abre en otra pestaña con `target="_blank" rel="noopener"`. Nada de incrustar la web del diario ni cargar nada suyo: por las cookies y por velocidad.
+- Si la lista `PRESS` está vacía, no se pinta nada.
+- Opcional, si queda natural: añade en el JSON-LD de la organización `subjectOf` con un `NewsArticle` (headline, url, publisher Baleares en Línea), sin fecha si no la hay.
 
 ### 3.5 Datos estructurados
 En `orgLd()` (JSON-LD `ProfessionalService`), si encaja, añade `sameAs` con la URL de la web de productos. Nada más: no inventes valoraciones, horarios ni dirección distinta.
@@ -107,7 +121,8 @@ En `orgLd()` (JSON-LD `ProfessionalService`), si encaja, añade `sameAs` con la 
 
 ## Lo que falta (lo aporta Jaume)
 
-- **Artículo del diario:** nombre del medio, titular, fecha, enlace y, si quiere, una frase breve sobre qué cuenta. → *Jaume lo pegará aquí.*
+- **Fecha del reportaje:** si Jaume la da, se añade; si no, el bloque va sin fecha.
+- **Imágenes:** si quieres usar alguna imagen del reportaje o del carrusel de Instagram, dilo y Jaume la aportará. No uses fotos de bancos de imágenes con personas posando para ilustrar «el equipo»: Engrana es una sola persona y quedaría falso.
 
 ---
 
