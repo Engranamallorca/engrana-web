@@ -1,6 +1,6 @@
 # Para NVIDIA — Web principal engrana-mallorca.com: enlazar la web de productos y actualizarla con todo lo nuevo
 
-> Contexto: hasta ahora has construido la **web de productos** (`productos.engrana-mallorca.com`). Ya está **lanzada y funcionando en real**. Este encargo es sobre **otra web**: la principal de Engrana, `www.engrana-mallorca.com`. Tiene su propio código (carpeta `web/`), que no has visto todavía; abajo, en el anexo, tienes las partes que vas a tocar.
+> Contexto: hasta ahora has construido la **web de productos** (`productos.engrana-mallorca.com`). Ya está **lanzada y funcionando en real**. Este encargo es sobre **otra web**: la principal de Engrana, `www.engrana-mallorca.com`. Tiene su propio código (carpeta `web/`), que no has visto todavía. Al final tienes: **Anexo A**, quién es Engrana y todo lo hecho; **Anexo B**, cómo está montada la web principal; **Anexo C**, el código que vas a tocar.
 
 ---
 
@@ -111,7 +111,320 @@ En `orgLd()` (JSON-LD `ProfessionalService`), si encaja, añade `sameAs` con la 
 
 ---
 
-## ANEXO — Código actual de la web principal que vas a tocar
+## ANEXO A — Quién es Engrana (contexto completo, 10 de diciembre de 2026)
+
+> Escrito antes de lanzar la web de productos: lo que dice sobre ella o sobre «pendientes» puede estar superado por la sección 1 de este encargo, que es lo vigente. Úsalo para entender el tono, la historia, los proyectos reales y las normas de honestidad.
+
+#### 0. Resumen en 15 líneas
+
+- **Engrana** es una empresa unipersonal de «ingeniería digital» / tecnología aplicada fundada por **Jaume Moranta**, con base en **Muro** (Pla de Mallorca, Illes Balears, España). Web: `engrana-mallorca.com`. Correo: `info@engrana-mallorca.com`.
+- Lema: «Tu empresa no necesita trabajar más. Necesita que todo funcione mejor.» Claim del pie: «Ingeniería digital para empresas que quieren trabajar mejor.»
+- Ofrece 5 servicios: **automatización empresarial**, **sistemas comerciales/CRM a medida**, **IA aplicada**, **desarrollo de apps y webs**, **marketing digital**.
+- Jaume **no viene de una agencia ni de programar**: viene del **trabajo comercial B2B** en una distribuidora de suministro industrial (tornillería inoxidable) y de conocer **desde dentro un negocio familiar de distribución agrícola** en Mallorca.
+- Tiene **3 proyectos reales**: INOX-BRICO (CRM/pipeline comercial a medida, en uso diario), Gaspar Picó SL (digitalización de pedidos de una distribuidora agrícola de Mallorca, en curso) y Taxi 25 Muro (app web móvil para una empresa de taxi, base implementada).
+- Ha construido una **web trilingüe (ES/EN/DE)** muy cuidada (6 versiones en ~5 semanas), un **diagnóstico interactivo de automatización** como herramienta de captación, un **sistema de envíos de correo desde Google Sheets + Gmail** con panel propio y seguimiento de quién hace el test.
+- Ha producido una **serie de vídeo documental corta, «Lo que está cambiando»** (2 episodios de ~2:30 sobre IA en empresas), con voz clonada/sintética (ElevenLabs), metraje de Adobe Stock, 2 planos generados con IA (Runway) y un **motor de montaje propio en Python** (Skia + OpenCV + FFmpeg) que sustituye a After Effects/Premiere, más textos para Instagram, LinkedIn, Facebook y YouTube.
+- Habla **mallorquín/catalán, castellano, inglés y alemán** (y la web y el marketing están pensados para esos idiomas, clave en Mallorca por el turismo y los residentes extranjeros).
+- Principios: cercanía, trato directo, honestidad (nada de métricas infladas ni testimonios falsos), revisión humana en todo lo que tiene consecuencias, herramientas y datos propiedad del cliente, precio cerrado antes de empezar.
+- **Limitación reconocida por el propio Jaume (motivo de este documento)**: los proyectos de automatización en empresas requieren **mucho trabajo, mucho tiempo y mucha confianza** de la gente. Busca negocios **más sencillos de vender y ejecutar** en Mallorca (por ejemplo, contenido para Instagram/historias) donde pueda aprovechar todo lo que ya sabe hacer.
+
+---
+
+#### 1. Quién es Jaume y de dónde viene Engrana
+
+- **Fundador**: Jaume Moranta. Engrana es él: «cuando trabajas con Engrana, hablas directamente con quien diseña y construye la solución».
+- **Ubicación**: Muro, en el Pla de Mallorca (zona agrícola del interior-norte de la isla, cerca de la bahía de Alcúdia / Can Picafort / Playa de Muro, zona muy turística en verano). Trabaja en toda Mallorca en persona y también a distancia.
+- **Origen profesional** (texto de la web, «Sobre Engrana»):
+  - «Engrana no nace en una agencia: nace del trabajo comercial entre empresas en una distribuidora de suministro industrial y de conocer desde dentro un negocio familiar de distribución en Mallorca. Llamadas de prospección, solicitudes de precio, ofertas que dependen de un proveedor, seguimientos que se olvidan. De ese día a día salieron los primeros sistemas que hoy enseñamos como casos reales.»
+  - «Vemos cada día distribuidoras, talleres, comercios y empresas familiares que hacen un trabajo excelente pero pierden horas con papeles, llamadas y hojas de cálculo que nadie actualiza.»
+- **Identidad local**: bloque en mallorquín en la web: «Som d’aquí. Parlam clar.» — «Venim a veure’t» (vamos a tu empresa), «Sense paraules rares» (sin tecnicismos, en mallorquín, castellano, inglés o alemán), «Sense sorpreses» (precio antes de empezar), «Sempre a prop» (si algo falla, lo arreglamos).
+- **Filosofía**: «No se trata de incorporar tecnología por incorporarla. Se trata de conseguir que las empresas trabajen mejor.» Frase de marca: «Un engranaje no hace ruido: hace que todo gire.»
+- **Frases semanales publicadas** («Una idea a la semana», sección Filosofía):
+  - 01 (4 nov 2026): «Tu tiempo vale más que copiar y pegar.» — «No se trata de ir más rápido, sino de dejar de hacer lo que ya no necesitas hacer.»
+  - 02 (9 nov 2026): «Lo repetitivo, para las máquinas.» (en inglés: «Repetitive for the machines») — «Tu talento no está en copiar datos, sino en lo que solo tú sabes hacer.»
+- **Seis principios** de la portada: Cercanía · Capacidad técnica (desarrollamos nuestras propias herramientas) · Conocimiento comercial (venimos de vender, no solo de programar) · A medida (con vuestras fases y vuestro vocabulario) · Trato directo · Acompañamiento.
+- **Datos legales pendientes**: NIF, domicilio, titular, plazos de conservación… están marcados como PENDIENTE en la política de privacidad (bloqueo legal antes de hacer captación masiva).
+- **No hay foto del fundador** todavía en la web (se usa un monograma «JM»); está en la lista de grabaciones pendientes.
+
+---
+
+#### 2. Cronología de todo lo hecho (octubre–diciembre 2026)
+
+| Fecha | Qué se hizo |
+|---|---|
+| 27 oct – 4 nov | Primera web subida a mano a GitHub (HTML suelto): portada, automatización, correo profesional, marketing, sobre nosotros, artículo de blog «5 señales de que tu web te está haciendo perder clientes», logos claro/oscuro, plantilla de artículo, guía `COMO-EDITAR.md`. |
+| 4 nov | Primera frase de la sección Filosofía. |
+| 8 nov | Proyecto **Taxi 25 Muro** añadido. **Rediseño completo** (v2). |
+| 9 nov | Arquitectura de **páginas independientes con URLs limpias** y **SEO técnico** (sitemap, robots, redirecciones 301, datos estructurados). Frase de filosofía nº 02. |
+| 10 nov | Página `/ayuda/` sobre la **ayuda de digitalización 2027 de Baleares** («Ayuda de hasta 6.000 € para digitalizar tu empresa en Baleares»), con cuenta atrás y comprobador de requisitos. (Retirada después, en la v5.) |
+| 12 nov | **Rediseño v3**: nueva dirección de arte y composición propia por página; foto real de almacén de fertilizantes como fondo del sector distribución. |
+| 14 nov | **Rediseño v4**: nueva dirección visual, **capturas reales anonimizadas** de los proyectos, SEO técnico. |
+| 16 nov | **Diagnóstico de automatización interactivo** en `/diagnostico/` (8 preguntas, 3 minutos, resultado sin dar datos). Acceso desde la portada. **Sistema de envíos programados desde Google Sheets con panel de control** (Apps Script + Gmail). |
+| 17 nov | Seguimiento de **enlaces personales** (`?ref=E-XXXXXX`): el panel sabe quién abrió el enlace, quién hizo el test (y su resultado) y quién pidió revisión. Función serverless en Netlify que reenvía estos eventos. |
+| 20 nov | **Rediseño v5** hecho con la herramienta «Hallmark»: paleta clara (papel blanco, salvia, verde de marca, dorado), portada en formato **entrevista** (cada sección es una pregunta con su respuesta y su prueba), tipografías Bricolage Grotesque + Instrument Sans. Fotos reales de Muro (Wikimedia Commons, CC BY-SA 3.0). Retirada de `/ayuda/`. |
+| 25 nov | **Episodio 01** de «Lo que está cambiando»: «La inteligencia artificial ya no solo responde. Ahora empieza a trabajar» (agentes de IA). Guion, locución con voz clonada de Jaume, subtítulos, portadas, textos para redes, motor de montaje, XML de Premiere. |
+| 30 nov | **Episodio 02**: «La inteligencia artificial ya puede ver lo que tu empresa no ve» (visión artificial). Voz sintética femenina, 2 planos generados con Runway, fuentes verificadas, hoja de control de calidad. |
+| 1 dic | **Web v6**: rediseño integral **trilingüe ES/EN/DE** con **generador estático propio sin dependencias** (Node), **nuevo diagnóstico** (12 preguntas con estimación de horas y euros), 67 páginas, QA automatizado con Playwright, Lighthouse 96–100. |
+
+Toda la parte técnica se ha hecho trabajando con Claude (Claude Code) como copiloto de desarrollo y producción; Jaume dirige, decide, aporta el conocimiento del negocio y revisa.
+
+---
+
+#### 3. Los cinco servicios (cómo los explica Engrana)
+
+##### 3.1 Automatización empresarial
+- Promesa: «Que el trabajo administrativo deje de depender de la memoria de alguien.»
+- Qué: pedidos, presupuestos, avisos y tareas administrativas alrededor de las herramientas que ya usan (correo, WhatsApp, formularios, hojas de cálculo), sin cambiarlo todo de golpe.
+- Método: Entrada (todo en un registro único) → Preparación (reutilizar datos para presupuestos/albaranes) → Seguimiento (plazos y avisos) → Control (resumen diario/semanal).
+- Herramientas: Gmail, Outlook, WhatsApp Business, Excel, Google Sheets, formularios web, ERP, programas de facturación, **n8n**, **Make**, **Google Apps Script**.
+- Idea clave: «Se automatiza bien lo que consiste en mover, copiar, clasificar o recordar información. Lo que implica criterio se prepara para que una persona lo decida más rápido.»
+
+##### 3.2 Sistemas comerciales y CRM a medida
+- Promesa: «Que nadie tenga que preguntar en qué punto está cada oferta.»
+- Pipelines de solicitudes → ofertas → pedidos y paneles diarios por comercial, con las fases y el vocabulario del cliente (no al revés).
+- Por qué no un CRM genérico: «campos que nadie rellena, fases que no corresponden a cómo se vende… al final se vuelve a la hoja de cálculo».
+- Pensado para equipos de 1 a 10 comerciales que venden por solicitud y oferta. Funciona en móvil (aplicaciones web).
+
+##### 3.3 Inteligencia artificial aplicada
+- Promesa: «IA para el trabajo de verdad, no para el escaparate.»
+- Tareas acotadas: clasificar la bandeja compartida, extraer datos de pedidos en PDF, buscador sobre documentos propios, borradores de respuesta con el tono de la empresa.
+- Siempre con **revisión humana** en precios, pedidos, pagos y compromisos con clientes. Se mide la fiabilidad con datos reales del cliente antes de ponerlo en marcha.
+- «No vendemos chatbots genéricos ni prometemos sustituir a personas.»
+- Modelos: Claude, GPT…, con configuraciones empresariales donde los datos no se usan para entrenar.
+
+##### 3.4 Desarrollo de aplicaciones y webs
+- Promesa: «Cuando la herramienta que necesitas no existe, la construimos.»
+- Aplicaciones web (PWA) para móvil u ordenador, herramientas internas, webs rápidas y multilingües preparadas para Google.
+- Método: pantallas primero (con datos de ejemplo) → primera fase útil → puesta en marcha → siguientes fases solo si el uso real lo justifica.
+- El código y los datos son del cliente.
+
+##### 3.5 Marketing digital
+- Promesa: «Buenos clientes, poca visibilidad. Eso tiene arreglo.»
+- Perfil de Empresa de Google completo, **sistema de petición de reseñas** en el momento justo, plan mensual de publicaciones en redes (Instagram, Facebook, LinkedIn), correos y recordatorios a clientes recurrentes, Google Ads cuando tiene sentido.
+- En castellano, mallorquín/catalán, inglés y alemán. No compra reseñas ni seguidores.
+
+(En versiones anteriores de la web también existía «Correo profesional»: correo con dominio propio, configurado y ordenado.)
+
+##### Proceso de trabajo (igual para todo)
+1. Nos conocemos (en persona, videollamada o correo).
+2. Analizamos los procesos (por dónde entra el trabajo, qué se copia a mano, dónde se pierde información).
+3. Diseñamos y **demostramos con datos de ejemplo** antes de conectar, con alcance y precio cerrados.
+4. Implementamos por fases, formamos al equipo y acompañamos.
+
+---
+
+#### 4. Proyectos reales (con su estado honesto)
+
+##### 4.1 INOX-BRICO — sistema comercial a medida (EN USO)
+- Distribuidora de tornillería y fijaciones de **acero inoxidable** con sede en **Valencia** (calidades A2, A4, Duplex, Superduplex; normas DIN/ISO). Es el entorno comercial del que viene Jaume.
+- Problema: información repartida entre bandejas de correo, la hoja de contactos y notas de cada comercial; cada solicitud implica consultar proveedores, ofertar y hacer seguimiento. **Requisito: la hoja de contactos (Google Sheets) debía seguir siendo la base**, sin migrar a otro programa.
+- Construido (todo en uso diario):
+  1. **Pipeline comercial** por fases: pendiente → entrada → procesando → sondeo (proveedor) → ofertado → confirmado → enviado → entregado, con plazo por fase y avisos en rojo de vencimiento.
+  2. **Proveedores y tareas**: solicitudes que esperan a un proveedor, etiquetas de siguiente acción, filtro por comercial.
+  3. **Panel «Hoy»**: llamadas del día y de la semana, correos por atender, agenda, siguientes llamadas.
+  4. **Completar fichas**: cola de empresas sin web/teléfono/correo que se guarda en la hoja.
+  5. **Modo llamadas**: te sirve la siguiente empresa a llamar con su ficha (prospección telefónica).
+  6. **Registro de correos**: correos y envíos anotados automáticamente en la hoja de contactos.
+- Capturas reales anonimizadas en la web. Sin porcentajes de mejora publicados (no hay medición formal).
+
+##### 4.2 Gaspar Picó SL — digitalización de pedidos (EN CURSO)
+- **Empresa familiar de Mallorca** que distribuye **fertilizantes y productos para el campo** (mayorista, clientes de toda la isla). Es el «negocio familiar de distribución» que Jaume conoce desde dentro.
+- Problema: pedidos por teléfono, WhatsApp y correo, anotados a mano; difícil saber qué está pendiente/preparado; en temporada alta todo depende de que nadie olvide nada.
+- Plan: registro único de pedidos con estado (en desarrollo) · comunicaciones ordenadas por clientes/proveedores/administración (en desarrollo) · documentos digitales por pedido (previsto) · avisos de pedidos pendientes (previsto).
+- No se muestran capturas hasta que haya pantallas en uso.
+
+##### 4.3 Taxi 25 Muro — app web móvil (BASE IMPLEMENTADA)
+- Empresa de **taxi de Muro** con varios taxistas.
+- Problema: viajes, caja y gastos apuntados a mano; la administración tenía que reunirlo todo.
+- Implementado: identidad visual propia, acceso por usuario (taxistas + administración, sesión recordada en el móvil), resumen de administración (facturado hoy, viajes del día, resumen por taxista).
+- Previsto: reservas y hojas de ruta, caja y gastos por vehículo, facturación desde el móvil.
+
+---
+
+#### 5. La web de Engrana (lo técnico, porque demuestra capacidades)
+
+##### 5.1 Web v6 (la actual)
+- **Generador estático propio sin dependencias** (Node ≥ 18): los textos viven en módulos (`site`, `pages`, `services`, `projects`, `episodes`, `posts`, `diagnostic`, `legal`) con cada bloque en `es`, `en`, `de`; `build.mjs` genera plantillas, SEO, JSON-LD, sitemap, redirecciones y cabeceras en `dist/`, que publica **Netlify**.
+- **67 páginas** (22 por idioma + 404): portada de 10 bloques, Soluciones + 5 servicios (problema, hoy/con Engrana, por qué, cómo, beneficios, ejemplo, herramientas, FAQ), Proyectos + 3 casos, «Lo que está cambiando» + 2 episodios (vídeo, fuentes, notas, transcripción traducida), Sobre Engrana, Blog, Diagnóstico, Contacto, Gracias, Privacidad.
+- **Multilingüe de verdad**: URLs con slugs traducidos (`/es/soluciones/automatizacion-empresarial/`, `/en/solutions/business-automation/`, `/de/loesungen/prozessautomatisierung/`), selector que lleva a la página equivalente, `hreflang` + `x-default`, sitemap con alternativas, redirección por idioma del navegador.
+- **SEO**: canonical, Open Graph por idioma, JSON-LD (`ProfessionalService` en Muro, `Service` + `FAQPage`, `VideoObject`, `BlogPosting`, `BreadcrumbList`…), redirecciones 301 de todas las URLs antiguas.
+- **Calidad medida**: Lighthouse móvil rendimiento 96–98, accesibilidad 100, buenas prácticas 100, SEO 100; CLS ≈ 0. Rastreo automático con Playwright: sin errores de consola, sin enlaces rotos, un solo h1, alt en todas las imágenes, sin desbordamiento a 375 px. **43/43 pruebas** automáticas.
+- **Formularios**: Netlify Forms + validación en navegador (3 idiomas) + revalidación en servidor (función `submission-created`), honeypot antispam, reenvío opcional a webhook.
+- **Cookies/medición**: nada de Google se carga sin consentimiento; con él, etiqueta de Google Ads `AW-18540834573` (y GA4 opcional). Eventos: `generate_lead`, `contact_email_click`, `diagnostic_complete`.
+- **Medios**: imágenes en AVIF/WebP/JPG a 640/1280/1920 px; vídeo de fondo en portada (escritorio y móvil, sin audio, se pausa con «movimiento reducido» o ahorro de datos). Herramienta propia `media.py` regenera todo. Fotos reales de Muro, capturas reales anonimizadas, material de Adobe Stock licenciado como provisional (sin personas generadas por IA).
+- **Identidad v6**: verde profundo `#082820`/`#103D33`, crema `#F5F3EC`, oro `#E5A52F` en acentos; tipografías Manrope + Newsreader cursiva (autoalojadas); logotipo original con un engranaje.
+- **Plan de vuelta atrás** documentado (despliegue anterior en Netlify y web antigua intacta en el repositorio).
+
+##### 5.2 Pendientes de la web (según el informe del 1 de diciembre)
+- Completar datos legales (NIF, domicilio…).
+- Revisar textos EN/DE y la historia de «Sobre Engrana».
+- Verificar en un despliegue real que los formularios llegan al correo.
+- Grabar material propio (lista en `GRABACIONES.md`): vídeo de portada en una nave/almacén real, retrato de Jaume en Muro, fotos de Gaspar Picó, taxista usando la app, presentación de Jaume a cámara para futuros episodios…
+
+---
+
+#### 6. Herramientas de captación construidas
+
+##### 6.1 Diagnóstico de automatización (versión 1, `/diagnostico/`)
+- 8 preguntas, ~3 minutos, **resultado al instante sin pedir datos**. 4 dimensiones (solicitudes, presupuestos, seguimiento, información), puntuación 0–24, niveles, «oportunidad principal» y recomendaciones; contexto según sector y tamaño.
+- Formulario opcional para pedir una revisión, con consentimiento registrado (fecha, texto, versión de la política), casilla de comunicaciones comerciales opcional y desmarcada.
+- Parámetros `utm_*` para medir campañas. 27 pruebas automáticas.
+
+##### 6.2 Diagnóstico v2 (en la web v6)
+- 12 preguntas progresivas (sector, tamaño, personas en oficina, solicitudes/semana, canales, cómo se hacen presupuestos, cuántos, seguimiento, horas en Excel, CRM, tareas administrativas repetidas, herramientas usadas).
+- Informe visual: **rango de horas recuperables por semana y año**, coste en € (editable), equivalente en personas a jornada completa, margen por áreas, madurez digital, prioridades y conexiones posibles con sus herramientas.
+- **Supuestos visibles y editables** con recálculo instantáneo y fórmula explicada; tope de prudencia del 35 % de las horas de oficina; aviso de que no es una promesa de ahorro. Guardar como PDF. Todo se calcula en el navegador (sin IA simulada).
+
+##### 6.3 Panel de envíos (Google Sheets + Gmail + Apps Script)
+- Panel visual dentro de Google Sheets (también a pantalla completa como web app): contactos, plantillas con variables (`{{Nombre}}`, `{{Empresa}}`…), vista previa, modo prueba, **envío programado** en tandas pequeñas (lunes–viernes, 9–18 h, límite diario), **un único seguimiento en el mismo hilo** a quien no responde, detección de respuestas y de «BAJA», lista de bajas.
+- Solo se envía a contactos que **han pedido la información o aceptado recibirla** (campo obligatorio de cómo lo autorizaron). Respeta RGPD/LOPDGDD/art. 21 LSSI.
+- Conectado con la web: cada contacto lleva un enlace personal `ref=E-XXXXXX`; el panel registra **abrió el enlace / hizo el test (con resultado) / pidió revisión**. Función serverless `diagnostico-evento` en Netlify que valida y reenvía sin exponer claves.
+
+##### 6.4 Mensajes de captación redactados
+- LinkedIn (primer mensaje pidiendo permiso, nota de conexión corta, cuando piden el enlace, un único recordatorio), email para quien lo pidió, publicación en LinkedIn, respuesta tras una solicitud de revisión proponiendo llamada de 20 minutos.
+- Ejemplo de gancho: «¿Cuánto tiempo pierde tu empresa en tareas que podrían funcionar solas? Pedidos que llegan por WhatsApp, correo y teléfono. Presupuestos que se rehacen desde cero. Seguimientos que dependen de que alguien se acuerde.»
+
+---
+
+#### 7. Producción audiovisual: serie «Lo que está cambiando»
+
+Serie de **documentales breves (~2:30)** sobre IA, automatización y transformación de empresas: «Ideas, descubrimientos y aplicaciones reales… con fuentes verificadas y transcripción completa.» Firma final: «Esto es Engrana. Y esto es lo que está cambiando.»
+
+##### Episodio 01 — «La inteligencia artificial ya no solo responde. Ahora empieza a trabajar» (25 nov 2026, 2:35)
+- Tema: de asistentes que contestan a **agentes que ejecutan tareas**. Ejemplo: en una distribuidora industrial, un agente lee el correo del cliente, extrae los datos, consulta otros sistemas, prepara respuesta, registra en el CRM y deja tarea al comercial; precios, pedidos, pagos y compromisos los aprueba una persona.
+- Fuentes: Anthropic «Building effective agents», guía práctica de agentes de OpenAI, guardrails y aprobaciones humanas de OpenAI, Model Context Protocol.
+- Voz: **voz clonada de Jaume en ElevenLabs** (multilingual v2), una sola toma, 364/364 palabras verificadas con transcripción automática.
+- 14 clips de Adobe Stock en 4K + música de Adobe Stock; diseño sonoro sintetizado por código.
+
+##### Episodio 02 — «La inteligencia artificial ya puede ver lo que tu empresa no ve» (30 nov 2026, 2:26)
+- Tema: **visión artificial**. Caso Hitachi (prueba de concepto con Google Cloud en la fábrica de Omika, Japón, inspección de terminales crimpados, ~100 imágenes de muestra, 13 % de falsos avisos), LG Electronics (inspección visual con IA en producción), aplicaciones posibles en almacenes (mercancía, embalajes dañados), flujo cámara → alerta → incidencia → revisión humana, y límites (luz, ángulos, datos).
+- Voz: la clonada fue rechazada por cambio de plan de ElevenLabs → voz de biblioteca femenina «Francesca Dari – Warm & Natural», editada (pausas, +5 % de velocidad sin cambiar tono).
+- **2 planos generados con Runway** (Kling 3.0 Pro) que no existían en Adobe Stock; 15 clips de Stock en 4K.
+- Honestidad editorial: rótulos de «Recreación con imágenes de archivo» y «Aplicaciones posibles»; matriz de verificación de cada afirmación.
+
+##### Cómo se producen (capacidad diferencial)
+- **Motor de montaje propio** en Python (Skia para grafismo vectorial, OpenCV, FFmpeg): motion graphics, Ken Burns, etalonaje, grano, recuadros de detección que siguen objetos, subtítulos palabra a palabra, composición y exportación. Sustituye a After Effects/Premiere.
+- Salidas: máster **vertical 1080×1920** (Reels/TikTok/Shorts) y **horizontal 1920×1080** (YouTube/LinkedIn), 30 fps, −14 LUFS; versiones ligeras para redes; portadas 9:16, 4:5 y 16:9; SRT; **XML para Premiere Pro** con pistas separadas (metraje, capa de grafismo con alfa, voz, música, efectos) para que un editor humano pueda retocar.
+- Textos listos para **Instagram (Reel), LinkedIn, Facebook y YouTube** (descripción, hashtags, primer comentario con fuentes, aviso de contenido con IA).
+- Control de calidad con hojas de fotogramas.
+- Herramientas conectadas: ElevenLabs (voz, transcripción), Adobe Stock, Runway, y disponibles también Canva, Adobe Express, HeyGen/HyperFrames.
+
+---
+
+#### 8. Inventario de conocimientos y habilidades demostradas
+
+**Negocio y venta**
+- Venta B2B por solicitud/oferta, prospección telefónica, seguimiento comercial, trato con proveedores.
+- Conocimiento interno de distribución industrial (inoxidable) y distribución agrícola familiar en Mallorca.
+- Redacción comercial clara, sin tecnicismos, en 4 idiomas; mensajes de captación respetuosos y legales.
+
+**Tecnología**
+- Webs estáticas rápidas, multilingües, con SEO técnico serio, accesibilidad y rendimiento de 96–100.
+- Netlify (despliegues, Forms, funciones serverless, redirecciones, cabeceras).
+- Google Workspace como plataforma: Google Sheets como base de datos/CRM, Apps Script, Gmail automatizado, paneles web dentro de Sheets.
+- Aplicaciones web móviles (PWA) con accesos por usuario.
+- Automatización con n8n / Make / Apps Script; webhooks.
+- IA aplicada: agentes, clasificación y extracción de datos, borradores, visión artificial (a nivel divulgativo y de diseño de soluciones), criterios de revisión humana y privacidad.
+- Pruebas automatizadas, QA con Playwright, Lighthouse.
+
+**Contenido y medios**
+- Guion de vídeo divulgativo breve, verificación de fuentes.
+- Voz con IA (clonación de voz propia, voces de biblioteca), transcripción y subtítulos sincronizados.
+- Vídeo generado con IA (Runway/Kling) integrado con metraje real.
+- Motion graphics y montaje programático; formatos vertical y horizontal; portadas.
+- Copywriting para Instagram, LinkedIn, Facebook, YouTube.
+- Fotografía/imagen web optimizada, anonimización de capturas, licencias (Adobe Stock, Creative Commons).
+- Marketing local: Perfil de Empresa de Google, reseñas, Google Ads con consentimiento.
+
+**Valores y estilo**
+- Honestidad radical (estado real de cada funcionalidad, nada inventado), trato cercano, local («Som d’aquí»), precio cerrado, propiedad de datos para el cliente, cumplimiento legal (RGPD, LSSI).
+
+---
+
+## ANEXO B — Cómo está hecha la web principal (README de `web/`)
+
+Generador estático **sin dependencias** (Node ≥ 18). Los textos viven en `web/content/`, los recursos en `web/assets/` y el resultado se genera en `dist/`, que es lo único que publica Netlify.
+
+```bash
+npm run build      # node web/build.mjs  → dist/
+npm test           # pruebas del motor del diagnóstico y de la función de formularios (43)
+npm run qa         # build + rastreo con Playwright: enlaces, consola, h1, alt, hreflang, desbordamiento móvil
+node web/tools/og.mjs      # regenera las imágenes para redes (og-es/en/de.jpg)
+python3 web/tools/media.py # regenera imágenes y vídeos de portada (necesita las fuentes originales, ver abajo)
+```
+
+Para verla en local: `npm run build && cd dist && python3 -m http.server 8765` → http://127.0.0.1:8765/es/
+(las redirecciones de `_redirects` solo funcionan en Netlify).
+
+#### Estructura
+
+| Ruta | Qué es |
+|---|---|
+| `web/content/site.mjs` | Datos de empresa, idiomas, **rutas por idioma** (`ROUTES`) y textos de interfaz (menú, pie, formularios, cookies). |
+| `web/content/pages.mjs` | Portada (10 bloques), Sobre Engrana, índices, contacto, gracias, ideas de la semana. |
+| `web/content/services.mjs` | Las 5 soluciones (problema, hoy/con Engrana, por qué, cómo, beneficios, ejemplo, herramientas, FAQ). |
+| `web/content/projects.mjs` | Proyectos reales con el estado de cada funcionalidad: `live`, `dev`, `planned`. |
+| `web/content/episodes.mjs` | «Lo que está cambiando»: vídeo, fuentes, notas de producción y transcripción en 3 idiomas. |
+| `web/content/posts.mjs` | Blog. |
+| `web/content/diagnostic.mjs` | Preguntas e informe del diagnóstico. |
+| `web/content/legal.mjs` | Privacidad y cookies (con datos **PENDIENTES**). |
+| `web/build.mjs` | Plantillas, SEO, JSON-LD, sitemap, `_redirects`, `_headers`, robots. |
+| `web/assets/css/site.css` | Sistema de diseño completo (tokens en `:root`). |
+| `web/assets/js/site.js` | Menú, cabecera, animaciones, vídeo de portada, formularios, cookies. |
+| `web/assets/js/diag-engine.mjs` | Motor del diagnóstico (puro, probado en `tests/diagnostico-v2`). |
+| `web/assets/js/diagnostico.js` | Interfaz paso a paso e informe. |
+| `web/assets/media.json` | Manifiesto de imágenes (tamaños, tipo: `real`, `captura`, `propio`, `archivo-licenciado`). |
+
+##### Tareas habituales
+
+- **Cambiar un texto**: edítalo en `web/content/*.mjs` (cada bloque tiene `es`, `en`, `de`). En los titulares, `*palabra*` sale en cursiva dorada/verde.
+- **Añadir un artículo**: añade la ruta en `ROUTES` (site.mjs) con su slug en los 3 idiomas y el artículo en `posts.mjs`.
+- **Añadir un episodio**: vídeo en `web/assets/video/`, portada en `web/assets/img/` (vía `media.py` o a mano con los 3 formatos y anchos del manifiesto), ruta en `ROUTES` y entrada en `episodes.mjs`.
+- **Añadir un proyecto**: ruta + entrada en `projects.mjs`. Marca cada funcionalidad como `live`, `dev` o `planned`. No pongas métricas que no se puedan demostrar.
+- **Sustituir una imagen de archivo por una propia**: genera los anchos con `media.py` (o con cualquier herramienta) con el mismo nombre y cambia `kind` a `real` en `media.json`.
+
+#### Idiomas y SEO
+
+- URLs `/es/`, `/en/`, `/de/` con slugs traducidos. El selector `ES | EN | DE` lleva a la **página equivalente**.
+- Cada página tiene canonical, `hreflang` (es, en, de y `x-default` → español), Open Graph con `og:locale` y alternativas, y JSON-LD: `ProfessionalService` (solo localidad Muro, sin calle inventada), `BreadcrumbList`, `Service` + `FAQPage` en soluciones, `VideoObject` en episodios, `BlogPosting`, `ContactPage`, `AboutPage`.
+- `sitemap.xml` con alternativas `xhtml:link` por idioma.
+- `/` redirige a `/en/` o `/de/` según el idioma del navegador y, si no, a `/es/` (301).
+- Todas las URLs antiguas redirigen con 301 a su equivalente (`_redirects` generado en `build.mjs`, función `redirects()`).
+
+#### Formularios
+
+Todos los formularios de la web nueva usan **el mismo formulario de Netlify, `diagnostico`** (el que ya recibía mensajes en la web anterior), con estos campos: `nombre, empresa, correo, telefono, sector, mensaje, privacidad, servicio, pagina-origen, idioma, tipo, informe` + honeypot `empresa-web`.
+
+- `tipo=contacto` → página de contacto (envío normal y página de gracias por idioma).
+- `tipo=informe-diagnostico` → solicitud del informe desde el diagnóstico (envío AJAX); `informe` lleva el resumen del cálculo, las respuestas y los supuestos, para que una persona lo revise.
+- Validación en el navegador (mensajes en 3 idiomas) y **revalidación en servidor** en `netlify/functions/submission-created.js` (`validarContacto`). Netlify Forms aplica además su filtro antispam y el honeypot.
+- Si se define `CONTACTO_WEBHOOK_URL` en Netlify, los envíos válidos se reenvían también allí (sin claves en el navegador).
+- **Verificación pendiente (humana)**: en Netlify → Forms → `diagnostico` → *Form notifications*, comprobar que el aviso por correo va a `info@engrana-mallorca.com`, y hacer un envío real desde la vista previa del despliegue. La API disponible no permite leer esa configuración.
+
+La herramienta de diagnóstico **anterior** (`/diagnostico/`, formulario `diagnostico-automatizacion` con reenvío a Google Apps Script) se conserva intacta y se sigue publicando, porque puede estar enlazada desde campañas. Cuando la nueva esté validada, se puede redirigir `/diagnostico/` → `/es/diagnostico/` añadiendo una línea forzada (`301!`) en `redirects()`.
+
+#### Cookies y medición
+
+Sin consentimiento no se carga nada de Google. Al pulsar «Aceptar» se carga la etiqueta `AW-18540834573` (y GA4 si se rellena `SITE.ga4`). La elección se guarda en `localStorage` (`cookies-engrana`, la misma clave que la web anterior) y se puede cambiar desde «Configurar cookies» en el pie. Eventos: `generate_lead`, `contact_email_click`, `diagnostic_complete`.
+
+#### Medios
+
+- **Fotografías reales**: Muro (aérea y vista), almacén de fertilizantes (contexto sectorial), tarjetas de ideas.
+- **Capturas reales anonimizadas**: INOX-BRICO (pipeline, panel «Hoy»), Taxi 25 Muro (acceso, administración).
+- **Material propio**: portadas y vídeos de los episodios 01 y 02.
+- **Archivo licenciado (provisional)**: los fotogramas `st-*` y el vídeo de portada proceden de clips documentales de Adobe Stock licenciados (sin personas generadas por IA). Se usan dentro de la web, no se redistribuyen sueltos. Sustitúyelos por grabación propia (ver `docs/web-v6/GRABACIONES.md`).
+- Vídeo de portada: `portada-escritorio.mp4` (1600×900, 3,1 MB, 18,8 s) y `portada-movil.mp4` (720×1280, 1,9 MB), sin audio, con póster AVIF/WebP/JPG; no se reproduce con *reduced motion* ni con ahorro de datos, y tiene botón de pausa.
+- `web/tools/media.py` reconstruye todo desde las carpetas originales (`ENGRANA_EPISODIO_0X`, clips de Stock fuera del repositorio).
+
+#### Plan de vuelta atrás
+
+1. La web anterior sigue entera en la raíz del repositorio (no se ha borrado ningún archivo) y en el historial de Git.
+2. Despliegue de producción anterior a este cambio en Netlify: **`6b00a4dfbb927938de6d9301`**. Para volver en un minuto: Netlify → Deploys → ese despliegue → *Publish deploy*.
+3. Para volver por código: borrar `netlify.toml` (Netlify vuelve a publicar la raíz tal como estaba).
+
+---
+
+## ANEXO C — Código actual de la web principal que vas a tocar
 
 ### `web/build.mjs` — `header()`
 ```javascript
