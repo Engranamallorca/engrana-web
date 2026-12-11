@@ -140,7 +140,12 @@
       let total = 0; const desglose = [];
       if (state.ceremonia) { const c = precios.ceremonia || 0; total += c; desglose.push({ label: ui.ceremonia, valor: c }); }
       if (state.menu) { const m = (precios.menuPorPersona || 0) * state.invitados; total += m; desglose.push({ label: `${ui.menu} (${state.invitados})`, valor: m }); }
-      if (state.barraHoras > 0) { const b = (precios.barraLibreHora || 0) * state.barraHoras; total += b; desglose.push({ label: `${ui.barraHoras} (${state.barraHoras}h)`, valor: b }); }
+      if (state.barraHoras > 0) { 
+  const precio = precios.barraLibrePorInvitadoHora || 0; 
+  const b = precio * state.invitados * state.barraHoras; 
+  total += b; 
+  desglose.push({ label: `${ui.barraHoras} (${state.invitados} × ${state.barraHoras}h)`, valor: b }); 
+}
       if (state.habitaciones > 0) { const a = (precios.alojamientoPorHabitacion || 0) * state.habitaciones; total += a; desglose.push({ label: `${ui.habitaciones} (${state.habitaciones})`, valor: a }); }
       for (const [k, v] of Object.entries(state.extras)) { if (v && precios.extras?.[k]) { const val = precios.extras[k]; total += val; desglose.push({ label: ui.extrasLabels?.[k] || k.charAt(0).toUpperCase()+k.slice(1), valor: val }); } }
       const conFactor = Math.round(total * t.factor);

@@ -22,7 +22,7 @@
       "problema": {
         "es": "Tu huésped te escribe a las 23 h en alemán: «¿Dónde compramos pan sin gluten?», «Taxi al aeropuerto a las 5», «¿Ruta bici para niños?». Tú duermes. La recepción está cerrada. Mañana igual.",
         "en": "Your guest messages at 11 PM in German: «Where to buy gluten-free bread?», «Taxi to airport at 5», «Bike route for kids?». You're asleep. Reception closed. Same tomorrow.",
-        "de": "Dein Gast schreibt um 23 Uhr auf Deutsch: «Wo gibt's glutenfreies Brot?», «Taxi zum Flughafen um 5», «Fahrradroute für Kinder?». Du schläfst. Rezeption geschlossen. Morgen das Gleiche."
+        "de": "Ihr Gast schreibt um 23 Uhr auf Deutsch: „Wo gibt’s glutenfreies Brot?“, „Taxi zum Flughafen um 5“, „Fahrradroute für Kinder?“. Sie schlafen. Rezeption geschlossen. Morgen das Gleiche."
       },
       "precioPiloto": {
         "setup": 450,
@@ -288,7 +288,7 @@
       "icono": "💍",
       "problema": {
         "es": "Parejas internacionales piden presupuesto a 10 fincas. Reciben PDFs genéricos, no entienden qué incluye cada euro, y dejan de responder. Pierdes la boda antes de enseñar la finca.",
-        "en": "International couples request quotes from 10 venues. They get generic PDFs, don't understand what each euro includes, and ghost you. You lose the wedding before showing the venue.",
+        "en": "International couples request quotes from 10 venues. They get generic PDFs, don't understand what each euro includes, and stop replying. You lose the wedding before showing the venue.",
         "de": "Internationale Paare fragen 10 Locations an. Sie erhalten generische PDFs, verstehen nicht, was jeder Euro beinhaltet, und melden sich nicht mehr. Sie verlieren die Hochzeit, bevor Sie die Location zeigen."
       },
       "precioPiloto": {
@@ -381,7 +381,7 @@
         "preciosBase": {
           "ceremonia": 800,
           "menuPorPersona": 120,
-          "barraLibreHora": 15,
+          "barraLibrePorInvitadoHora": 8,
           "alojamientoPorHabitacion": 180,
           "extras": {
             "foto": 1200,
