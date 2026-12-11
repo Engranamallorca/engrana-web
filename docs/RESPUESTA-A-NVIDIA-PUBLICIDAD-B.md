@@ -17,7 +17,7 @@ Lo mismo en el folleto del bloque E: «(3 primeros, 6 meses, después 900 € + 
 
 3. MENSAJES 1 A 1 DE LINKEDIN (sección 4) — LSSI
 Aceptar una invitación no es aceptar mensajes comerciales. Cambia la sección 4 así:
-- Nota de invitación: sin venta. Ejemplo: «Hola [Nombre], soy Jaume, de Engrana (Muro). Trabajo con negocios turísticos de Mallorca y me gustaría seguir lo que publicáis. Un saludo.» Nada de producto, demo ni llamada.
+- Nota de invitación: sin venta. Ejemplo: «Hola [Nombre], soy Jaume, de Engrana (Muro). Hago herramientas para negocios turísticos de Mallorca y me gustaría seguir lo que publicáis. Un saludo.» Nada de producto, demo ni llamada.
 - Quita 4.2 (mensaje con enlace tras aceptar) y 4.3 (seguimiento a 7 días).
 - Añade 4.2 nuevo: «Si te escriben ellos, o comentan un post preguntando, respondes con el enlace de la demo con su ref». Mantén ahí los textos de enlace ES/EN/DE.
 - La venta directa sigue siendo llamada o visita (bloque E).
@@ -36,7 +36,7 @@ Usa los de la web: EN «WhatsApp Concierge», «Wedding Budget Calculator», «C
 - 2.1 ES: «sin setup» → «sin puesta en marcha».
 
 7. CARRUSELES
-- Nada de personas posando en fotos de stock: quita «ciclista con casco mirando papel confundido» (rutas 1) y «mano sosteniendo móvil» solo si se ve la cara; manos sí valen. Para rutas 1 usa «[STOCK: mostrador de recepción con mapa de papel y casco de bici encima]».
+- Nada de personas posando en fotos de stock: quita «ciclista con casco mirando papel confundido» (rutas 1). Manos sin cara sí valen (la del móvil con el PDF está bien). Para rutas 1 usa «[STOCK: mostrador de recepción con mapa de papel y casco de bici encima]».
 - Duplicadas: concierge 6 y 9 (precio) y rutas 3 y 6 (alternativa tramuntana). Deja una de cada y usa el hueco para algo útil (por ejemplo, concierge: «Te llevas tu guía en un documento si lo dejas»; rutas: las 4 rutas de la demo: bahía, interior, Formentor, Lluc).
 - Capturas: pide solo pantallas que existen en la demo. Las haré yo con la demo real. Concierge 3: escribe «Captura real demo: aviso al móvil del propietario» sin inventar el texto del aviso. Rutas: «Captura real demo: ruta alternativa para tramuntana o lluvia» (en la demo es una ruta recomendada, no un botón).
 - Donde salga «Finca Son Oliver», añade «(negocio de ejemplo)».
