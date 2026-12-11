@@ -3,6 +3,7 @@
 // En los titulares, *palabra* se muestra en cursiva editorial.
 // =====================================================================
 
+
 export const HOME = {
   es: {
     seoTitle: 'Engrana · Automatización, CRM e IA para empresas en Mallorca',
@@ -38,6 +39,36 @@ export const HOME = {
       ],
     },
     solutions: { eyebrow: 'Soluciones', title: 'Cinco especialidades. Un mismo objetivo: *que todo funcione*.', problemLabel: 'Resuelve', examplesLabel: 'Ejemplos' },
+    products: {
+      eyebrow: 'Productos listos',
+      title: 'Tres herramientas *ya hechas* para empresas de Mallorca.',
+      text: 'No son desarrollos a medida: tienen precio cerrado, demo interactiva sin registro y se activan en días. El precio piloto (−50 % para los 3 primeros de cada uno) existe porque son productos nuevos: todavía no tienen clientes. A cambio de 6 meses al 50 %, pedimos opinión mensual y permiso para contarlo como caso real si les parece bien.',
+      cards: [
+        {
+          sector: 'Alojamiento y bodas',
+          name: 'Concierge de WhatsApp para alojamientos',
+          slug: 'concierge',
+          hook: 'Tu huésped te escribe a las 23 h en alemán: «¿Dónde compramos pan sin gluten?», «Taxi al aeropuerto a las 5». Tú duermes. La recepción está cerrada.',
+          price: '450 € puesta en marcha + 60 €/mes',
+        },
+        {
+          sector: 'Bodas y fincas',
+          name: 'Simulador de presupuesto de boda',
+          slug: 'simulador',
+          hook: 'Parejas internacionales piden presupuesto a 10 fincas. Reciben PDFs genéricos, no entienden qué incluye cada euro, y dejan de responder.',
+          price: '600 € + 50 €/mes',
+        },
+        {
+          sector: 'Hoteles bike-friendly y alquiler',
+          name: 'Rutas ciclistas para hoteles',
+          slug: 'rutas',
+          hook: 'Ciclistas alemanes y británicos preguntan en recepción por una ruta de 80 km, 1.000 m de desnivel, buen café y poco tráfico. Recepción imprime un PDF genérico.',
+          price: '75 €/mes, sin puesta en marcha',
+        },
+      ],
+      pilotNote: 'Precio piloto para los 3 primeros de cada producto, durante 6 meses. Después: 900 € + 120 €/mes, 1.200 € + 100 €/mes y 150 €/mes.',
+      cta: 'Ver los 3 productos',
+    },
     projects: { eyebrow: 'Proyectos reales', title: 'Tecnología que ya está trabajando en *empresas reales*.', text: 'Sin métricas infladas ni testimonios de catálogo: lo que está en uso, lo que está en desarrollo y lo que está previsto.', all: 'Ver todos los proyectos' },
     changing: { eyebrow: 'Lo que está cambiando', title: 'La tecnología está cambiando *las reglas*.', text: 'Ideas, descubrimientos y aplicaciones reales que están transformando las empresas. Documentales breves, con fuentes.', all: 'Ver todos los episodios' },
     about: {
@@ -96,6 +127,36 @@ export const HOME = {
       ],
     },
     solutions: { eyebrow: 'Solutions', title: 'Five specialities. One goal: *making things work*.', problemLabel: 'Solves', examplesLabel: 'Examples' },
+    products: {
+      eyebrow: 'Ready-to-use products',
+      title: 'Three *ready-made* tools for Mallorca businesses.',
+      text: 'Not custom development: fixed price, interactive demo without sign-up, live in days. The pilot price (−50 % for the first 3 of each) exists because these are new products: no clients yet. In exchange for 6 months at 50 %, we ask for monthly feedback and permission to share as a real case if they agree.',
+      cards: [
+        {
+          sector: 'Lodging & weddings',
+          name: 'WhatsApp Concierge for Lodging',
+          slug: 'concierge',
+          hook: 'Your guest messages at 11 PM in German: «Where to buy gluten-free bread?», «Taxi to airport at 5». You’re asleep. Reception closed.',
+          price: '€450 setup + €60/month',
+        },
+        {
+          sector: 'Weddings & venues',
+          name: 'Wedding Budget Calculator',
+          slug: 'wedding-calculator',
+          hook: 'International couples request quotes from 10 venues. They get generic PDFs, don’t understand what each euro includes, and stop replying.',
+          price: '€600 setup + €50/month',
+        },
+        {
+          sector: 'Bike-friendly hotels & rental',
+          name: 'Cycling Routes for Hotels',
+          slug: 'cycling-routes',
+          hook: 'German and British cyclists ask at reception for an 80 km, 1,000 m elevation route with good coffee and low traffic. Reception prints a generic PDF.',
+          price: '€75/month, no setup fee',
+        },
+      ],
+      pilotNote: 'Pilot price for the first 3 of each product, for 6 months. Then: €900 + €120/month, €1,200 + €100/month and €150/month.',
+      cta: 'See the 3 products',
+    },
     projects: { eyebrow: 'Real projects', title: 'Technology already at work in *real companies*.', text: 'No inflated metrics or stock testimonials: what is in use, what is in development and what is planned.', all: 'See all projects' },
     changing: { eyebrow: 'What is changing', title: 'Technology is changing *the rules*.', text: 'Ideas, discoveries and real applications that are transforming companies. Short documentaries, with sources.', all: 'See all episodes' },
     about: {
@@ -154,6 +215,36 @@ export const HOME = {
       ],
     },
     solutions: { eyebrow: 'Lösungen', title: 'Fünf Schwerpunkte. Ein Ziel: *dass alles funktioniert*.', problemLabel: 'Löst', examplesLabel: 'Beispiele' },
+    products: {
+      eyebrow: 'Fertige Produkte',
+      title: 'Drei *fertige* Tools für Unternehmen auf Mallorca.',
+      text: 'Keine Individualentwicklung: fester Preis, interaktive Demo ohne Registrierung, in Tagen startklar. Der Pilotpreis (−50 % für die ersten 3 je Produkt) existiert, weil die Produkte neu sind: noch keine Kunden. Gegen 6 Monate zum halben Preis bitten wir um monatliches Feedback und Erlaubnis, es als echten Fall zu zeigen, wenn sie einverstanden sind.',
+      cards: [
+        {
+          sector: 'Beherbergung & Hochzeiten',
+          name: 'WhatsApp Concierge für Beherbergung',
+          slug: 'concierge',
+          hook: 'Ihr Gast schreibt um 23 Uhr auf Deutsch: «Wo gibt’s glutenfreies Brot?», «Taxi zum Flughafen um 5». Sie schlafen. Rezeption geschlossen.',
+          price: '450 € Einrichtung + 60 €/Monat',
+        },
+        {
+          sector: 'Hochzeiten & Locations',
+          name: 'Hochzeitsbudget-Rechner',
+          slug: 'hochzeits-rechner',
+          hook: 'Internationale Paare fragen 10 Locations an. Sie erhalten generische PDFs, verstehen nicht, was jeder Euro beinhaltet, und melden sich nicht mehr.',
+          price: '600 € Einrichtung + 50 €/Monat',
+        },
+        {
+          sector: 'Fahrradfreundliche Hotels & Verleih',
+          name: 'Fahrradrouten für Hotels',
+          slug: 'fahrradrouten',
+          hook: 'Radfahrer aus Deutschland und Großbritannien fragen an der Rezeption: «80 km, 1.000 Hm, gutes Café, wenig Verkehr». Rezeption druckt ein Standard-PDF.',
+          price: '75 €/Monat, ohne Einrichtungsgebühr',
+        },
+      ],
+      pilotNote: 'Pilotpreis für die ersten 3 je Produkt, für 6 Monate. Danach: 900 € + 120 €/Monat, 1.200 € + 100 €/Monat und 150 €/Monat.',
+      cta: 'Die 3 Produkte ansehen',
+    },
     projects: { eyebrow: 'Echte Projekte', title: 'Technologie, die bereits in *echten Unternehmen* arbeitet.', text: 'Keine geschönten Kennzahlen, keine Katalog-Testimonials: was im Einsatz ist, was entwickelt wird und was geplant ist.', all: 'Alle Projekte ansehen' },
     changing: { eyebrow: 'Was sich verändert', title: 'Technologie verändert *die Spielregeln*.', text: 'Ideen, Entdeckungen und echte Anwendungen, die Unternehmen verändern. Kurze Dokumentationen, mit Quellen.', all: 'Alle Folgen ansehen' },
     about: {
@@ -267,9 +358,9 @@ export const PAGES = {
     },
   },
   contact: {
-    es: { seoTitle: 'Contacto: hablemos de tu empresa', meta: 'Escríbenos y cuéntanos cómo trabajáis. Respondemos en menos de 48 horas. Engrana, Muro, Mallorca.', h1: 'Hablemos de *tu empresa*.', intro: 'Cuéntanos a qué os dedicáis y qué os gustaría mejorar. Te respondemos en menos de 48 horas, sin compromiso.', altTitle: '¿Prefieres empezar por los números?', altText: 'El diagnóstico gratuito te da una primera estimación en unos minutos.', emailLabel: 'Correo', whereLabel: 'Dónde', responseLabel: 'Respuesta' },
-    en: { seoTitle: 'Contact: let’s talk about your company', meta: 'Write to us and tell us how you work. We reply within 48 hours. Engrana, Muro, Mallorca.', h1: 'Let’s talk about *your company*.', intro: 'Tell us what you do and what you would like to improve. We will reply within 48 hours, with no obligation.', altTitle: 'Prefer to start with numbers?', altText: 'The free assessment gives you a first estimate in a few minutes.', emailLabel: 'Email', whereLabel: 'Where', responseLabel: 'Response' },
-    de: { seoTitle: 'Kontakt: Sprechen wir über Ihr Unternehmen', meta: 'Schreiben Sie uns, wie Sie arbeiten. Wir antworten innerhalb von 48 Stunden. Engrana, Muro, Mallorca.', h1: 'Sprechen wir über *Ihr Unternehmen*.', intro: 'Erzählen Sie uns, was Sie machen und was Sie verbessern möchten. Wir antworten innerhalb von 48 Stunden, unverbindlich.', altTitle: 'Lieber zuerst mit Zahlen beginnen?', altText: 'Die kostenlose Analyse liefert in wenigen Minuten eine erste Einschätzung.', emailLabel: 'E-Mail', whereLabel: 'Wo', responseLabel: 'Antwort' },
+    es: { seoTitle: 'Contacto: hablemos de tu empresa', meta: 'Escríbenos y cuéntanos cómo trabajáis. Respondemos en menos de 48 horas. Engrana, Muro, Mallorca.', h1: 'Hablemos de *tu empresa*.', intro: 'Cuéntanos a qué os dedicáis y qué os gustaría mejorar. Te respondemos en menos de 48 horas, sin compromiso.', altTitle: '¿Prefieres empezar por los números?', altText: 'El diagnóstico gratuito te da una primera estimación en unos minutos.', emailLabel: 'Correo', whatsappLabel: 'WhatsApp', whatsappText: 'Hola, os escribo desde la web de Engrana.', whereLabel: 'Dónde', responseLabel: 'Respuesta' },
+    en: { seoTitle: 'Contact: let’s talk about your company', meta: 'Write to us and tell us how you work. We reply within 48 hours. Engrana, Muro, Mallorca.', h1: 'Let’s talk about *your company*.', intro: 'Tell us what you do and what you would like to improve. We will reply within 48 hours, with no obligation.', altTitle: 'Prefer to start with numbers?', altText: 'The free assessment gives you a first estimate in a few minutes.', emailLabel: 'Email', whatsappLabel: 'WhatsApp', whatsappText: 'Hello, I’m writing from the Engrana website.', whereLabel: 'Where', responseLabel: 'Response' },
+    de: { seoTitle: 'Kontakt: Sprechen wir über Ihr Unternehmen', meta: 'Schreiben Sie uns, wie Sie arbeiten. Wir antworten innerhalb von 48 Stunden. Engrana, Muro, Mallorca.', h1: 'Sprechen wir über *Ihr Unternehmen*.', intro: 'Erzählen Sie uns, was Sie machen und was Sie verbessern möchten. Wir antworten innerhalb von 48 Stunden, unverbindlich.', altTitle: 'Lieber zuerst mit Zahlen beginnen?', altText: 'Die kostenlose Analyse liefert in wenigen Minuten eine erste Einschätzung.', emailLabel: 'E-Mail', whatsappLabel: 'WhatsApp', whatsappText: 'Hallo, ich schreibe Ihnen über die Engrana-Website.', whereLabel: 'Wo', responseLabel: 'Antwort' },
   },
   thanks: {
     es: { seoTitle: 'Mensaje recibido', meta: 'Hemos recibido tu mensaje. Te responderemos en menos de 48 horas desde Engrana, en Muro (Mallorca).', h1: 'Gracias. *Mensaje recibido.*', intro: 'Te responderemos en menos de 48 horas. Mientras tanto, puedes ver cómo trabajamos en empresas reales.' },
@@ -278,8 +369,16 @@ export const PAGES = {
   },
 };
 
-// Ideas de la semana (antigua sección Filosofía). Añade la más nueva arriba.
 export const IDEAS = [
   { num: '02', date: '2026-11-09', image: 'idea-02', en: 'Repetitive for the machines.', es: 'Lo repetitivo, para las máquinas.', de: 'Das Repetitive den Maschinen.', meaning: { es: 'Tu talento no está en copiar datos, sino en lo que solo tú sabes hacer.', en: 'Your talent is not in copying data, but in what only you can do.', de: 'Ihr Talent liegt nicht im Abtippen, sondern in dem, was nur Sie können.' } },
   { num: '01', date: '2026-11-04', image: 'idea-01', en: 'Your time is worth more than copy-paste.', es: 'Tu tiempo vale más que copiar y pegar.', de: 'Ihre Zeit ist mehr wert als Kopieren und Einfügen.', meaning: { es: 'No se trata de ir más rápido, sino de dejar de hacer lo que ya no necesitas hacer.', en: 'It is not about going faster, but about no longer doing what you no longer need to do.', de: 'Es geht nicht darum, schneller zu sein, sondern darum, nicht mehr zu tun, was nicht mehr nötig ist.' } },
+];
+
+export const PRESS = [
+  {
+    medio: 'Baleares en Línea',
+    titular: 'Engrana, tecnología aplicada a la automatización empresarial desde Muro, Mallorca',
+    url: 'https://balearesenlinea.es/engrana-mallorca/',
+    fecha: '2026-12-11',
+  },
 ];

@@ -11,7 +11,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 import { SITE, LANGS, DEFAULT_LANG, LOCALE, LANG_NAME, ROUTES, path as route, UI } from './content/site.mjs';
-import { HOME, PAGES, IDEAS } from './content/pages.mjs';
+import { HOME, PAGES, IDEAS, PRESS } from './content/pages.mjs';
 import { SERVICES, TOOL_I18N } from './content/services.mjs';
 import { PROJECTS, STATUS } from './content/projects.mjs';
 import { EPISODES } from './content/episodes.mjs';
@@ -88,6 +88,7 @@ function orgLd(lang) {
     address: { '@type': 'PostalAddress', addressLocality: SITE.locality, addressRegion: 'Illes Balears', addressCountry: SITE.country },
     areaServed: [{ '@type': 'Place', name: 'Mallorca' }, { '@type': 'Country', name: 'España' }],
     knowsLanguage: ['es', 'ca', 'en', 'de'],
+    sameAs: [ 'https://productos.engrana-mallorca.com/' ],
   };
 }
 
@@ -110,6 +111,7 @@ function header(lang, key, altMap, theme) {
         <li class="has-sub"><a href="${route('solutions', lang)}"${cur('solutions')}>${esc(n.solutions)}</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="mega-${lang}"><span class="sr">${esc(n.solutions)}</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
           <div class="mega" id="mega-${lang}"><ul>${mega}</ul><a class="mega-all" href="${route('solutions', lang)}">${esc(u.allSolutions)} ${ARROW}</a></div></li>
         <li><a href="${route('projects', lang)}"${cur('projects')}>${esc(n.projects)}</a></li>
+        <li><a href="https://productos.engrana-mallorca.com/${lang}/"${cur('products')}>${esc(n.products)}</a></li>
         <li><a href="${route('changing', lang)}"${cur('changing')}>${esc(n.changing)}</a></li>
         <li><a href="${route('about', lang)}"${cur('about')}>${esc(n.about)}</a></li>
         <li><a href="${route('contact', lang)}"${cur('contact')}>${esc(n.contact)}</a></li>
@@ -135,12 +137,14 @@ function footer(lang, altMap) {
       <nav class="foot-col" aria-label="${esc(f.solutions)}"><h2>${esc(f.solutions)}</h2><ul>${SERVICES.map((s) => `<li><a href="${route(s.key, lang)}">${esc(s[lang].name)}</a></li>`).join('')}</ul></nav>
       <nav class="foot-col" aria-label="${esc(f.company)}"><h2>${esc(f.company)}</h2><ul>
         <li><a href="${route('projects', lang)}">${esc(u.nav.projects)}</a></li>
+        <li><a href="https://productos.engrana-mallorca.com/${lang}/">${esc(u.nav.products)}</a></li>
         <li><a href="${route('changing', lang)}">${esc(u.nav.changing)}</a></li>
         <li><a href="${route('about', lang)}">${esc(u.nav.about)}</a></li>
         <li><a href="${route('blog', lang)}">${esc(u.nav.blog)}</a></li>
         <li><a href="${route('diagnostic', lang)}">${esc(u.cta)}</a></li></ul></nav>
       <div class="foot-col"><h2>${esc(f.contact)}</h2><ul>
         <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
+        <li><a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">${esc(f.whatsapp)}</a></li>
         <li>${esc(f.where)}</li><li>${esc(f.response)}</li>
         <li><a href="${route('contact', lang)}">${esc(u.nav.contact)} ${ARROW}</a></li></ul></div>
     </div>
@@ -221,11 +225,39 @@ function diagCta(lang, variant = '') {
 </section>`;
 }
 
+function shot(name, alt, opts = {}) {
+  return `<div class="app-frame"><div class="app-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>${img(name, alt, opts)}</div>`;
+}
+
+function pressCard(lang) {
+  const press = PRESS[0];
+  if (!press) return '';
+  const u = UI[lang];
+  const dateStr = new Intl.DateTimeFormat(
+    { es: 'es-ES', en: 'en-GB', de: 'de-DE' }[lang],
+    { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }
+  ).format(new Date(press.fecha + 'T00:00:00Z'));
+  const pressTitleId = `press-t-${lang}`;
+  return `
+  <section class="section paper press-home" aria-labelledby="${pressTitleId}">
+    <div class="wrap">
+      <div class="sec-head reveal"><p class="eyebrow">${esc(u.pressEyebrow)}</p></div>
+      <article class="press-card reveal" style="max-width:640px;">
+        <div class="press-meta"><span class="press-badge">${esc(u.pressType)}</span><span class="press-outlet">${esc(press.medio)}</span><time datetime="${esc(press.fecha)}">${esc(dateStr)}</time></div>
+        <h3 id="${pressTitleId}" class="press-title">${esc(press.titular)}${esc(u.pressLangNote)}</h3>
+        <a class="press-link" href="${esc(press.url)}" target="_blank" rel="noopener">${esc(u.pressRead)} ${ARROW}</a>
+      </article>
+    </div>
+  </section>`;
+}
+
 function projectCard(p, lang, { sizes = '(min-width: 900px) 33vw, 100vw' } = {}) {
   const t = p[lang];
+  const pic = (n, alt, o) => (MEDIA[n].kind === 'captura' ? shot : img)(n, alt, o);
+  const mediaHtml = pic(p.cover, t.captions?.[0] || p.name, { sizes, fit: p.cover.startsWith('taxi') ? 'top' : '' });
   return `<article class="pcard reveal">
   <a class="pcard-link" href="${route(p.key, lang)}">
-    <div class="pcard-media">${img(p.cover, t.captions?.[0] || p.name, { sizes, fit: p.cover.startsWith('taxi') ? 'top' : '' })}<span class="badge badge-${p.overall}">${esc(STATUS[lang][p.overall])}</span></div>
+    <div class="pcard-media">${mediaHtml}<span class="badge badge-${p.overall}">${esc(STATUS[lang][p.overall])}</span></div>
     <div class="pcard-body"><p class="pcard-meta">${esc(p.name)} · ${esc(t.location)}</p><h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p><span class="more">${esc(UI[lang].viewProject)} ${ARROW}</span></div>
   </a>
 </article>`;
@@ -282,7 +314,6 @@ function pageHome(lang) {
   const h = HOME[lang];
   const u = UI[lang];
   const N = h.connect.nodes;
-  // Diagrama de conexión: nodos alrededor de un registro común (SVG accesible)
   const cx = 300, cy = 250, rx = 230, ry = 180;
   const nodes = N.map((label, i) => {
     const a = -Math.PI / 2 + (i * 2 * Math.PI) / N.length;
@@ -294,6 +325,31 @@ function pageHome(lang) {
   <g class="cx-center"><circle cx="${cx}" cy="${cy}" r="62" class="cx-core-ring"/><circle cx="${cx}" cy="${cy}" r="50" class="cx-core"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" class="cx-core-t">${esc(h.connect.center)}</text></g>
   <g class="cx-nodes">${nodes.map((n, i) => { const w = Math.max(84, n.label.length * 9 + 30); return `<g class="cx-node" style="--i:${i}"><rect x="${n.x - w / 2}" y="${n.y - 19}" width="${w}" height="38" rx="19"/><text x="${n.x}" y="${n.y + 5}" text-anchor="middle">${esc(n.label)}</text></g>`; }).join('')}</g>
 </svg>`;
+
+  // Bloque Productos con tarjetas .pcard-link
+  const p = h.products;
+  const productsUrl = `https://productos.engrana-mallorca.com/${lang}/`;
+  const productsHtml = `
+<section class="section paper products-home" aria-labelledby="pd-t">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="eyebrow">${esc(p.eyebrow)}</p><h2 id="pd-t" class="h1">${em(p.title)}</h2><p class="lead">${esc(p.text)}</p></div>
+    <div class="pgrid pgrid-3">
+      ${p.cards.map((c) => `
+        <article class="pcard reveal"><a class="pcard-link" href="https://productos.engrana-mallorca.com/${lang}/${c.slug}/">
+          <div class="pcard-body">
+            <p class="pcard-meta">${esc(c.sector)}</p>
+            <h3>${esc(c.name)}</h3>
+            <p>${esc(c.hook)}</p>
+            <p class="pcard-price"><strong>${esc(c.price)}</strong> ${esc(u.vat)}</p>
+            <span class="more">${esc(u.tryDemo)} ${ARROW}</span>
+          </div>
+        </a></article>
+      `).join('')}
+    </div>
+    <p class="pilot-note reveal">${esc(p.pilotNote)}</p>
+    <div class="btn-row reveal">${btn(productsUrl, u.allProducts, 'btn btn-line-dark')}</div>
+  </div>
+</section>`;
 
   const body = `
 <section class="hero" aria-labelledby="hero-t">
@@ -339,6 +395,8 @@ function pageHome(lang) {
   </div>
 </section>
 
+${productsHtml}
+
 <section class="section projects-home" aria-labelledby="pr-t">
   <div class="wrap">
     <div class="sec-head sec-head-row reveal"><div><p class="eyebrow">${esc(h.projects.eyebrow)}</p><h2 id="pr-t" class="h1">${em(h.projects.title)}</h2><p class="lead">${esc(h.projects.text)}</p></div>${btn(route('projects', lang), h.projects.all, 'btn btn-line-dark')}</div>
@@ -346,12 +404,16 @@ function pageHome(lang) {
   </div>
 </section>
 
+${pressCard(lang)}
+
 <section class="section dark changing-home" aria-labelledby="ch-t">
   <div class="wrap">
     <div class="sec-head sec-head-row reveal"><div><p class="eyebrow">${esc(h.changing.eyebrow)}</p><h2 id="ch-t" class="h1">${em(h.changing.title)}</h2><p class="lead">${esc(h.changing.text)}</p></div>${btn(route('changing', lang), h.changing.all, 'btn btn-line')}</div>
     <div class="egrid">${EPISODES.map((e) => episodeCard(e, lang)).join('')}</div>
   </div>
 </section>
+
+${pressCard(lang)}
 
 <section class="section about-home" aria-labelledby="ab-t">
   <div class="wrap about-in">
@@ -472,8 +534,14 @@ function pageProject(p, lang) {
     crumbItems: [[u.nav.projects, route('projects', lang)], [p.name, route(p.key, lang)]],
     aside: `<dl class="facts"><div><dt>${esc(u.sector)}</dt><dd>${esc(t.sector)}</dd></div><div><dt>${esc(u.location)}</dt><dd>${esc(t.location)}</dd></div><div><dt>${esc(u.format)}</dt><dd>${esc(t.format)}</dd></div><div><dt>${esc(u.status)}</dt><dd><span class="badge badge-${p.overall}">${esc(t.statusText)}</span></dd></div>${p.url ? `<div><dt>Web</dt><dd><a href="${p.url}" rel="noopener" target="_blank">${esc(p.url.replace('https://', ''))}</a></dd></div>` : ''}</dl>`,
   });
-  const portrait = (n) => MEDIA[n].h > MEDIA[n].w;
-  const gallery = p.gallery.map((g, i) => `<figure class="gal-item${portrait(g) ? ' portrait' : ''} reveal">${img(g, t.captions[i] || p.name, { sizes: portrait(g) ? '(min-width: 900px) 30vw, 80vw' : '(min-width: 900px) 70vw, 100vw' })}<figcaption>${esc(t.captions[i] || '')}</figcaption></figure>`).join('');
+  const portrait = (n) => MEDIA[n] && MEDIA[n].h > MEDIA[n].w;
+  const pic = (n, alt, o) => (MEDIA[n].kind === 'captura' ? shot : img)(n, alt, o);
+
+  const gallery = p.gallery.map((g, i) => {
+    const mediaHtml = pic(g, t.captions[i] || p.name, { sizes: portrait(g) ? '(min-width: 900px) 30vw, 80vw' : '(min-width: 900px) 70vw, 100vw' });
+    return `<figure class="gal-item${portrait(g) ? ' portrait' : ''} reveal">${mediaHtml}<figcaption>${esc(t.captions[i] || '')}</figcaption></figure>`;
+  }).join('');
+
   const others = PROJECTS.filter((o) => o.key !== p.key);
   const body = `${ph.html}
 <section class="section tight"><div class="wrap"><div class="gallery${p.gallery.every(portrait) ? ' gallery-portrait' : ''}">${gallery}</div><p class="note">${esc(t.note)}</p></div></section>
@@ -539,6 +607,7 @@ function pageAbout(lang) {
   const h = HOME[lang];
   const u = UI[lang];
   const ph = pageHead(lang, { h1: t.h1, intro: t.intro, crumbItems: [[u.nav.about, route('about', lang)]] });
+  
   const body = `${ph.html}
 <div class="wrap"><figure class="svc-hero-img reveal">${img('muro-aerea', t.local.caption, { sizes: '100vw' })}<figcaption class="cap">${esc(t.local.caption)}</figcaption></figure></div>
 <section class="section"><div class="wrap two-col">
@@ -553,6 +622,7 @@ function pageAbout(lang) {
   <div class="founder-mark" aria-hidden="true">JM</div>
   <div><p class="eyebrow">${esc(t.founder.title)}</p><h2 class="h2">${esc(t.founder.name)}</h2><p class="founder-role">${esc(t.founder.role)}</p><p class="lead">${esc(t.founder.text)}</p></div>
 </div></section>
+${pressCard(lang)}
 <section class="section dark"><div class="wrap about-in">
   <figure class="about-photo reveal">${img('muro-vista', t.local.caption, { sizes: '(min-width: 900px) 45vw, 100vw' })}</figure>
   <div class="reveal"><h2 class="h1">${em(t.local.title)}</h2><p class="lead">${esc(t.local.text)}</p>
@@ -622,6 +692,8 @@ function pageContact(lang) {
   const t = PAGES.contact[lang];
   const u = UI[lang];
   const ph = pageHead(lang, { h1: t.h1, intro: t.intro, crumbItems: [[u.nav.contact, route('contact', lang)]] });
+  const waDisplay = (n) => `+${n.slice(0, 2)} ${n.slice(2, 5)} ${n.slice(5, 8)} ${n.slice(8)}`;
+  const waUrl = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(t.whatsappText)}`;
   const body = `${ph.html}
 <section class="section tight"><div class="wrap contact-in">
   <form class="form" name="diagnostico" method="POST" action="${route('thanks', lang)}" data-netlify="true" netlify-honeypot="empresa-web" data-form ${formMessagesAttr(lang)}>
@@ -629,7 +701,7 @@ function pageContact(lang) {
     <div class="field field-full form-foot"><button class="btn btn-gold" type="submit"><span>${esc(u.form.send)}</span>${ARROW}</button><p class="form-status" role="status" data-form-status></p></div>
   </form>
   <aside class="contact-aside">
-    <dl class="facts"><div><dt>${esc(t.emailLabel)}</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd></div><div><dt>${esc(t.whereLabel)}</dt><dd>${esc(u.footer.where)}</dd></div><div><dt>${esc(t.responseLabel)}</dt><dd>${esc(u.footer.response)}</dd></div></dl>
+    <dl class="facts"><div><dt>${esc(t.emailLabel)}</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd></div><div><dt>${esc(t.whatsappLabel)}</dt><dd><a href="${esc(waUrl)}" target="_blank" rel="noopener">${esc(waDisplay(SITE.whatsapp))}</a></dd></div><div><dt>${esc(t.whereLabel)}</dt><dd>${esc(u.footer.where)}</dd></div><div><dt>${esc(t.responseLabel)}</dt><dd>${esc(u.footer.response)}</dd></div></dl>
     <div class="aside-card"><h2 class="h3">${esc(t.altTitle)}</h2><p>${esc(t.altText)}</p>${btn(route('diagnostic', lang), u.cta, 'btn btn-gold btn-sm')}</div>
   </aside>
 </div></section>`;

@@ -1,7 +1,3 @@
-// =====================================================================
-// ENGRANA · configuración global del sitio, rutas y textos de interfaz
-// Para añadir una página: añade su clave a ROUTES con la ruta en cada idioma.
-// =====================================================================
 
 export const SITE = {
   url: 'https://www.engrana-mallorca.com',
@@ -11,8 +7,9 @@ export const SITE = {
   locality: 'Muro',
   region: 'Mallorca, Illes Balears',
   country: 'ES',
-  googleAds: 'AW-18540834573', // se carga solo tras aceptar cookies
-  ga4: '',                     // opcional: G-XXXXXXX
+  googleAds: 'AW-18540834573',
+  ga4: '',
+  whatsapp: '34662358770', // NUEVO
 };
 
 export const LANGS = ['es', 'en', 'de'];
@@ -20,7 +17,6 @@ export const DEFAULT_LANG = 'es';
 export const LOCALE = { es: 'es_ES', en: 'en_GB', de: 'de_DE' };
 export const LANG_NAME = { es: 'Español', en: 'English', de: 'Deutsch' };
 
-// Ruta (sin el prefijo de idioma) de cada página en cada idioma
 export const ROUTES = {
   home: { es: '', en: '', de: '' },
   solutions: { es: 'soluciones', en: 'solutions', de: 'loesungen' },
@@ -54,19 +50,28 @@ export function path(key, lang) {
 export const UI = {
   es: {
     skip: 'Saltar al contenido', menu: 'Menú', close: 'Cerrar', home: 'Inicio',
-    nav: { solutions: 'Soluciones', projects: 'Proyectos', changing: 'Lo que está cambiando', about: 'Sobre Engrana', contact: 'Contacto', blog: 'Blog' },
+    nav: { solutions: 'Soluciones', products: 'Productos', projects: 'Proyectos', changing: 'Lo que está cambiando', about: 'Sobre Engrana', contact: 'Contacto', blog: 'Blog' },
     cta: 'Diagnóstico gratuito', allSolutions: 'Ver todas las soluciones', langLabel: 'Idioma',
     tagline: 'Tecnología aplicada · Mallorca · España',
     footer: {
       claim: 'Ingeniería digital para empresas que quieren trabajar mejor.',
       solutions: 'Soluciones', company: 'Empresa', contact: 'Contacto',
       where: 'Muro, Mallorca · y a distancia', response: 'Respuesta en menos de 48 horas',
+      whatsapp: 'WhatsApp', // NUEVO
       privacy: 'Privacidad y cookies', cookies: 'Configurar cookies', rights: 'Todos los derechos reservados.',
     },
     breadcrumb: 'Ruta de navegación', readMore: 'Leer más', viewProject: 'Ver el proyecto', viewEpisode: 'Ver el episodio',
     learnMore: 'Conocer la solución', status: 'Estado', sector: 'Sector', location: 'Ubicación', format: 'Formato', clients: 'Clientes',
     minutes: 'min', episode: 'Episodio', duration: 'Duración', published: 'Publicado', sources: 'Fuentes', transcript: 'Transcripción',
     play: 'Reproducir', pause: 'Pausar vídeo', playBg: 'Reproducir vídeo', related: 'Sigue explorando',
+    // NUEVOS para prensa y productos
+    pressEyebrow: 'En los medios',
+    pressType: 'Reportaje',
+    pressRead: 'Leer el reportaje',
+    pressLangNote: '',
+    tryDemo: 'Probar la demo',
+    vat: '+ IVA',
+    allProducts: 'Ver todos los productos',
     cookies: {
       text: 'Usamos cookies de medición de Google solo si las aceptas. Sin ellas, la web funciona igual.',
       accept: 'Aceptar', reject: 'Rechazar', more: 'Política de cookies',
@@ -85,19 +90,27 @@ export const UI = {
   },
   en: {
     skip: 'Skip to content', menu: 'Menu', close: 'Close', home: 'Home',
-    nav: { solutions: 'Solutions', projects: 'Projects', changing: 'What is changing', about: 'About Engrana', contact: 'Contact', blog: 'Blog' },
+    nav: { solutions: 'Solutions', products: 'Products', projects: 'Projects', changing: 'What is changing', about: 'About Engrana', contact: 'Contact', blog: 'Blog' },
     cta: 'Free assessment', allSolutions: 'See all solutions', langLabel: 'Language',
     tagline: 'Applied technology · Mallorca · Spain',
     footer: {
       claim: 'Digital engineering for companies that want to work better.',
       solutions: 'Solutions', company: 'Company', contact: 'Contact',
       where: 'Muro, Mallorca · and remotely', response: 'We reply within 48 hours',
+      whatsapp: 'WhatsApp',
       privacy: 'Privacy and cookies', cookies: 'Cookie settings', rights: 'All rights reserved.',
     },
     breadcrumb: 'Breadcrumb', readMore: 'Read more', viewProject: 'View the project', viewEpisode: 'Watch the episode',
     learnMore: 'Explore the solution', status: 'Status', sector: 'Sector', location: 'Location', format: 'Format', clients: 'Customers',
     minutes: 'min', episode: 'Episode', duration: 'Duration', published: 'Published', sources: 'Sources', transcript: 'Transcript',
     play: 'Play', pause: 'Pause video', playBg: 'Play video', related: 'Keep exploring',
+    pressEyebrow: 'In the press',
+    pressType: 'Feature',
+    pressRead: 'Read the feature',
+    pressLangNote: ' (article in Spanish)',
+    tryDemo: 'Try the demo',
+    vat: '+ VAT',
+    allProducts: 'See all products',
     cookies: {
       text: 'We only use Google measurement cookies if you accept them. The site works the same without them.',
       accept: 'Accept', reject: 'Decline', more: 'Cookie policy',
@@ -116,19 +129,27 @@ export const UI = {
   },
   de: {
     skip: 'Zum Inhalt springen', menu: 'Menü', close: 'Schließen', home: 'Start',
-    nav: { solutions: 'Lösungen', projects: 'Projekte', changing: 'Was sich verändert', about: 'Über Engrana', contact: 'Kontakt', blog: 'Blog' },
+    nav: { solutions: 'Lösungen', products: 'Produkte', projects: 'Projekte', changing: 'Was sich verändert', about: 'Über Engrana', contact: 'Kontakt', blog: 'Blog' },
     cta: 'Kostenlose Analyse', allSolutions: 'Alle Lösungen ansehen', langLabel: 'Sprache',
     tagline: 'Angewandte Technologie · Mallorca · Spanien',
     footer: {
       claim: 'Digitales Engineering für Unternehmen, die besser arbeiten wollen.',
       solutions: 'Lösungen', company: 'Unternehmen', contact: 'Kontakt',
       where: 'Muro, Mallorca · und remote', response: 'Antwort innerhalb von 48 Stunden',
+      whatsapp: 'WhatsApp',
       privacy: 'Datenschutz und Cookies', cookies: 'Cookie-Einstellungen', rights: 'Alle Rechte vorbehalten.',
     },
     breadcrumb: 'Brotkrumennavigation', readMore: 'Weiterlesen', viewProject: 'Zum Projekt', viewEpisode: 'Folge ansehen',
     learnMore: 'Zur Lösung', status: 'Status', sector: 'Branche', location: 'Standort', format: 'Format', clients: 'Kunden',
     minutes: 'Min.', episode: 'Folge', duration: 'Dauer', published: 'Veröffentlicht', sources: 'Quellen', transcript: 'Transkript',
     play: 'Abspielen', pause: 'Video pausieren', playBg: 'Video abspielen', related: 'Weiter entdecken',
+    pressEyebrow: 'In den Medien',
+    pressType: 'Reportage',
+    pressRead: 'Reportage lesen',
+    pressLangNote: ' (Artikel auf Spanisch)',
+    tryDemo: 'Demo testen',
+    vat: '+ MwSt.',
+    allProducts: 'Alle Produkte ansehen',
     cookies: {
       text: 'Messcookies von Google setzen wir nur mit Ihrer Zustimmung. Die Website funktioniert auch ohne sie.',
       accept: 'Akzeptieren', reject: 'Ablehnen', more: 'Cookie-Richtlinie',

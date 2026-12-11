@@ -8,7 +8,7 @@
   var d = document, w = window, root = d.documentElement;
   root.classList.add('js');
   var reduce = w.matchMedia('(prefers-reduced-motion: reduce)');
-  var desktop = w.matchMedia('(min-width: 1081px)');
+  var desktop = w.matchMedia('(min-width: 1181px)');
 
   /* ---------- Medición (solo si se ha aceptado) ---------- */
   var ADS = root.getAttribute('data-ads') || '';
