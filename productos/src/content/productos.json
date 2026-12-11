@@ -565,21 +565,21 @@
         "es": [
           "Widget marca blanca para tu web + QR en recepción: elige perfil (llano, suave, puerto, épico) → ruta curada al instante",
           "Mapa interactivo (MapLibre + OpenFreeMap) + perfil de elevación + tiempo estimado según ritmo",
-          "Ruta alternativa recomendada para tramontana o lluvia, elegida por recepción",
+          "Ruta alternativa recomendada para días de viento de tramuntana o lluvia, elegida por recepción",
           "Descarga .gpx para Garmin, Wahoo, móvil",
           "Estadísticas de uso mensuales: cuántas rutas, qué perfiles, qué idiomas"
         ],
         "en": [
           "White-label widget for your web + QR at reception: choose profile (flat, rolling, mountain, epic) → curated route instantly",
           "Interactive map (MapLibre + OpenFreeMap) + elevation profile + estimated time by pace",
-          "Recommended alternative route for tramontana or rain, chosen by reception",
+          "Recommended alternative route for days of tramuntana wind or rain, chosen by reception",
           "Download .gpx for Garmin, Wahoo, phone",
           "Monthly usage stats: routes generated, profiles, languages"
         ],
         "de": [
           "White-Label-Widget für Ihre Web + QR an Rezeption: Profil wählen (flach, wellig, bergig, episch) → kuratierte Route sofort",
           "Interaktive Karte (MapLibre + OpenFreeMap) + Höhenprofil + geschätzte Zeit nach Tempo",
-          "Empfohlene Alternativroute bei Tramontana oder Regen, von der Rezeption gewählt",
+          "Empfohlene Alternativroute bei Tramuntana-Wind oder Regen, von der Rezeption gewählt",
           "Download .gpx für Garmin, Wahoo, Handy",
           "Monatliche Nutzungsstatistiken: generierte Routen, Profile, Sprachen"
         ]
@@ -661,9 +661,9 @@
         ],
         "planB": {
           "tramontana": {
-            "es": "Días de tramontana fuerte: ruta por el interior (Pla) más resguardada, evita costa norte y cabos expuestos.",
-            "en": "Strong tramontana days: inland route (Pla) more sheltered, avoids north coast and exposed capes.",
-            "de": "Starke Tramontana-Tage: Inlandroute (Pla) windgeschützter, meidet Nordküste und exponierte Kaps."
+            "es": "Días de tramuntana fuerte: ruta por el interior (Pla) más resguardada, evita costa norte y cabos expuestos.",
+            "en": "Strong tramuntana wind days: inland route (Pla) more sheltered, avoids north coast and exposed capes.",
+            "de": "Starke Tramuntana-Tage: Inlandroute (Pla) windgeschützter, meidet Nordküste und exponierte Kaps."
           },
           "lluvia": {
             "es": "Lluvia prevista: ruta más corta por pueblos con cafeterías cubiertas, evita descensos técnicos mojados.",
