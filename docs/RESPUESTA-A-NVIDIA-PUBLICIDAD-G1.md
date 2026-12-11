@@ -17,7 +17,7 @@ CARRUSEL
 
 HISTORIA
 12. Pantalla 3: la imagen no tiene alto fijo. Con una captura de móvil mide 1.900 px, se sale de la pantalla por arriba y por abajo y el titular desaparece. Usa la clase .shot con alto fijo (560 × 900 px, object-fit: cover, object-position: top) y comprueba que todo queda entre los 250 px de arriba y los 250 de abajo.
-13. Las 4 pantallas son crema. Alterna: 1 crema, 2 verde, 3 crema, 4 verde.
+13. Todas las pantallas son crema. Alterna crema y verde (la del precio o la final, en verde).
 14. Pantallas 1 y 2 repiten lo mismo (los tres iconos y «Nadie contesta.»). Deja una sola pantalla de problema y quita los emojis (cada móvil los pinta distinto y no son de la marca). Si quieres iconos, SVG de línea en verde, como la flecha.
 15. Pantalla 4: quita el botón y deja libre un hueco de 640 × 140 px a unos 1.300 px desde arriba, para pegar ahí el sticker de enlace de Instagram (sin dibujar nada; márcalo con un comentario HTML «hueco sticker enlace»). Quita «2 min.»: no lo hemos medido. Deja «Sin registrarte.»
 16. Quita .sticker-link y .icon/.icon-row si ya no se usan.
