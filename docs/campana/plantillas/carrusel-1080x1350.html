@@ -17,7 +17,6 @@
     --tinta: #0F1E1A;
     --tinta-clara: #5E6B66;
     --blanco: #FFFFFF;
-    --radio: 16px;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,15 +42,7 @@
     color: var(--crema);
   }
 
-  .slide::before {
-    content: attr(data-name);
-    position: absolute;
-    top: 20px; left: 40px;
-    font-size: 16px; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 0.08em;
-    color: var(--tinta-clara);
-    font-family: 'Manrope', sans-serif;
-  }
+  /* NO .slide::before con attr(data-name) */
 
   h1 {
     font-family: 'Manrope', sans-serif;
@@ -70,19 +61,10 @@
     font-size: inherit;
   }
 
-  h2 {
-    font-family: 'Manrope', sans-serif;
-    font-weight: 700;
-    font-size: 36px;
-    line-height: 1.2;
-    margin-bottom: 16px;
-    max-width: 880px;
-  }
-
   p {
     font-size: 34px;
     line-height: 1.5;
-    max-width: 800px;
+    max-width: 880px;
     margin: 0 auto 24px;
   }
 
@@ -94,64 +76,63 @@
     max-width: 800px;
   }
 
+  .slide.dark .lead { color: #E5A52F; }
+
   .eyebrow {
     font-size: 20px;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--verde-claro);
     margin-bottom: 16px;
     display: flex; align-items: center; gap: 12px;
   }
-  .eyebrow::before {
-    content: ''; width: 28px; height: 3px; background: #E5A52F; flex: none;
-  }
+  .slide .eyebrow { color: var(--verde-claro); }
+  .slide.dark .eyebrow { color: #E5A52F; }
+  .eyebrow::before { content: ''; width: 28px; height: 3px; background: #E5A52F; flex: none; }
 
   .shot {
-    width: 100%;
-    max-width: 900px;
-    height: auto;
-    aspect-ratio: 16/10;
+    width: 560px;
+    height: 700px;
     object-fit: cover;
+    object-position: top;
     border-radius: 16px;
     margin: 24px auto 0;
     box-shadow: 0 20px 50px -30px rgba(8,40,32,0.45);
   }
 
   .price-box {
-    background: #103D33;
-    color: #F5F3EC;
+    background: var(--crema);
+    color: var(--tinta);
     border-radius: 24px;
     padding: 32px 48px;
     margin: 24px auto 0;
     max-width: 720px;
     text-align: center;
+    box-shadow: 0 4px 24px rgba(8,40,32,0.12);
   }
   .price-box .label {
     font-size: 24px; color: #E5A52F; font-weight: 600;
     letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
   }
   .price-box .amount {
-    font-family: 'Newsreader', serif;
-    font-style: italic;
-    font-weight: 400;
-    font-size: 52px; color: #F5F3EC;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 48px;
+    color: var(--tinta);
+    line-height: 1.2;
   }
+  .price-box .amount span { white-space: nowrap; }
   .price-box .detail {
-    font-size: 22px; color: #EDEAE0; margin-top: 8px;
+    font-size: 28px; color: var(--tinta-clara); margin-top: 12px;
   }
 
-  .cta {
-    display: inline-flex; align-items: center; gap: 12px;
-    margin-top: 40px; padding: 18px 40px;
-    background: #103D33; color: #F5F3EC;
-    border-radius: 999px; font-size: 30px; font-weight: 700;
-    text-decoration: none;
+  .cta-text {
+    font-size: 28px;
+    color: var(--verde-claro);
+    margin-top: 40px;
+    font-weight: 600;
   }
-  .cta .arrow { width: 28px; height: 28px; }
-
-  .qr { position: absolute; bottom: 80px; left: 80px; width: 160px; height: 160px; }
-  .qr img { width: 100%; height: 100%; object-fit: contain; }
+  .slide.dark .cta-text { color: #E5A52F; }
 
   .logo { position: absolute; bottom: 60px; right: 60px; width: 140px; height: auto; }
   .logo img { width: 100%; height: auto; display: block; }
@@ -163,34 +144,37 @@
 <body>
 
 <!-- SLIDE 1: PORTADA -->
-<section class="slide" data-name="portada">
+<section class="slide" data-name="portada"><!-- portada -->
   <div class="eyebrow">Concierge de WhatsApp</div>
-  <h1>Tu huésped pregunta a las 23 h.<br>Tú duermes.</h1>
+  <h1>Tu huésped pregunta a las 23 h.<br>Tú <em>duermes</em>.</h1>
   <p class="lead">El asistente responde con tu guía. Lo que no sabe, te avisa.</p>
-  <a href="#" class="cta">Prueba la demo <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l6 7-6 7"/></svg></a>
+  <p class="cta-text">Enlace en la bio</p>
   <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
 </section>
 
-<!-- SLIDE 2: DEMO (con captura) -->
-<section class="slide" data-name="demo">
+<!-- SLIDE 2: DEMO -->
+<section class="slide" data-name="demo"><!-- demo -->
   <div class="eyebrow">Demo real</div>
-  <h1>La demo usa la guía de<br><em>Finca Son Oliver</em> (negocio de ejemplo).</h1>
+  <h1>La demo usa una <em>guía</em> de ejemplo: Finca Son Oliver.</h1>
   <p>Pregunta «pan sin gluten», «taxi aeropuerto», «¿hay reembolso si cancelo?»</p>
   <img class="shot" src="./capturas/demo-concierge-chat.png" alt="Demo chat respondiendo en alemán">
   <p class="lead" style="margin-top:24px;">Lo que no sabe, te avisa al móvil. Tú decides.</p>
+  <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
 </section>
 
-<!-- SLIDE 3: PRECIO + QR -->
-<section class="slide dark" data-name="precio">
+<!-- SLIDE 3: PRECIO -->
+<section class="slide dark" data-name="precio"><!-- precio -->
   <div class="eyebrow">Precio piloto</div>
-  <h1>3 primeras plazas.</div>
+  <h1>3 primeras <em>plazas</em>.</h1>
   <div class="price-box">
     <div class="label">Precio piloto para los 3 primeros</div>
-    <div class="amount">450 € puesta en marcha + 60 €/mes + IVA</div>
+    <div class="amount">
+      <span>450 € puesta en marcha</span><br>
+      <span>60 €/mes + IVA</span>
+    </div>
     <div class="detail">Durante 6 meses; después, 120 €/mes + IVA. Sin permanencia.</div>
   </div>
-  <a href="#" class="cta">Prueba la demo <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l6 7-6 7"/></svg></a>
-  <div class="qr"><img src="./img/qr-concierge.png" alt="QR demo"></div>
+  <p class="cta-text">Enlace en la bio</p>
   <div class="logo"><img src="./img/logo-engrana-claro-480.png" alt="Engrana"></div>
 </section>
 
