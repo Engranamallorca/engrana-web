@@ -67,11 +67,13 @@
   .banner.dark .eyebrow { color: #E5A52F; }
   .eyebrow::before { content: ''; width: 20px; height: 2px; background: #E5A52F; flex: none; }
 
+  .shot-v { width: 300px; height: 520px; object-fit: cover; object-position: top; border-radius: 12px; }
+  .shot-h { width: 520px; height: 325px; object-fit: cover; object-position: top; border-radius: 12px; }
+
   .cta-text { font-size: 22px; color: var(--verde-claro); margin-top: 24px; font-weight: 600; }
   .banner.dark .cta-text { color: #E5A52F; }
 
-  .banner-img { width: 100%; max-width: 520px; height: auto; border-radius: 12px; box-shadow: 0 20px 50px -30px rgba(8,40,32,0.45); }
-  .logo { position: absolute; bottom: 24px; right: 40px; width: 80px; height: auto; }
+  .logo { position: absolute; bottom: 32px; left: 80px; width: 80px; height: auto; }
   .logo img { width: 100%; height: auto; display: block; }
 
   .gold { color: #E5A52F; }
@@ -86,34 +88,31 @@
     <div class="eyebrow">Concierge de WhatsApp</div>
     <h1>Tu recepción 24/7<br>sin estar <em>despierto</em>.</h1>
     <p>Tu guía responde por ti. Lo que no sabe, te avisa.</p>
-    <p class="cta-text">Enlace en la bio</p>
     <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
   </div>
-  <div class="right"><img src="./capturas/demo-concierge-chat.png" alt="Demo chat" class="banner-img"></div>
+  <div class="right"><img src="./capturas/demo-concierge-chat.png" alt="Demo chat" class="shot-v"></div>
 </div>
 
 <!-- SIMULADOR -->
 <div class="banner" data-name="horizontal-simulador"><!-- simulador -->
   <div class="left">
     <div class="eyebrow">Simulador de presupuesto de boda</div>
-    <h1>La pareja entiende<br>el precio en <em>30 s</em>.</h1>
-    <p>Calculadora con tu marca. Total, precio por invitado, calendario, PDF nativo.</p>
-    <p class="cta-text">Enlace en la bio</p>
+    <h1>La pareja calcula su <em>boda</em> en tu web.</h1>
+    <p>Calculadora con tu marca: total, precio por invitado y calendario.</p>
     <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
   </div>
-  <div class="right"><img src="./capturas/demo-simulador-calc.png" alt="Demo calculadora" class="banner-img"></div>
+  <div class="right"><img src="./capturas/demo-simulador-calc.png" alt="Demo calculadora" class="shot-h"></div>
 </div>
 
 <!-- RUTAS -->
 <div class="banner" data-name="horizontal-rutas"><!-- rutas -->
   <div class="left">
     <div class="eyebrow">Rutas ciclistas</div>
-    <h1>El ciclista sale con<br>la ruta en su <em>Garmin</em>.</h1>
-    <p>Widget + QR. 4 perfiles, mapa, elevación, .gpx, alternativa tramuntana.</p>
-    <p class="cta-text">Enlace en la bio</p>
+    <h1>El ciclista sale con<br>la ruta en su <em>GPS</em>.</h1>
+    <p>Widget + QR. 4 perfiles, mapa, elevación y&nbsp;.gpx.</p>
     <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
   </div>
-  <div class="right"><img src="./capturas/demo-rutas-widget.png" alt="Demo widget rutas" class="banner-img"></div>
+  <div class="right"><img src="./capturas/demo-rutas-widget.png" alt="Demo widget rutas" class="shot-h"></div>
 </div>
 
 </body>
