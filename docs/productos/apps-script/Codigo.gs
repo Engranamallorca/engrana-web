@@ -63,6 +63,33 @@ function appendFormulario(ss, data) {
   });
 
   sh.appendRow(row);
+  avisarPorCorreo(data);
+}
+
+// ——— AVISO POR CORREO ———
+// Manda un correo a info@ cada vez que llega un formulario.
+// Si el correo falla, la fila ya está guardada y la web sigue funcionando.
+function avisarPorCorreo(data) {
+  try {
+    const nombres = { alta: 'Alta', llamada: 'Te llamamos', waitlist: 'Lista de espera' };
+    const tipo = nombres[data.formulario] || data.formulario;
+    const campos = ['producto', 'producto_interes', 'nombre', 'email', 'telefono', 'horario', 'web', 'negocio', 'notas'];
+    const lineas = campos
+      .filter(c => data[c])
+      .map(c => c + ': ' + data[c]);
+    MailApp.sendEmail({
+      to: 'info@engrana-mallorca.com',
+      subject: 'Nuevo formulario en productos: ' + tipo + (data.nombre ? ' — ' + data.nombre : ''),
+      body: lineas.join('\n') + '\n\nEstá guardado en la hoja, pestaña correspondiente.'
+    });
+  } catch (err) {
+    console.log('Aviso por correo no enviado: ' + err);
+  }
+}
+
+// Ejecútala una vez a mano desde el editor para dar permiso de correo.
+function probarCorreo() {
+  avisarPorCorreo({ formulario: 'llamada', nombre: 'Prueba', producto: 'concierge', email: 'prueba@ejemplo.com' });
 }
 
 function seguro(v) {
