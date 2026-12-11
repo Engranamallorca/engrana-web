@@ -3,3 +3,4 @@
 
 # Salida del generador de la web v6 (la crea Netlify al desplegar)
 dist/
+__pycache__/
