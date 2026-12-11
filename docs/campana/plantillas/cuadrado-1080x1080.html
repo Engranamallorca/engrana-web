@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cuadrado Engrana 1080×1080 — Plantilla</title>
+<style>
+  @font-face { font-family: 'Manrope'; src: url('./fonts/manrope-latin-wght-normal.woff2') format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Manrope'; src: url('./fonts/manrope-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Newsreader'; src: url('./fonts/newsreader-latin-wght-italic.woff2') format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Newsreader'; src: url('./fonts/newsreader-latin-ext-wght-italic.woff2') format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+  :root {
+    --crema: #F5F3EC;
+    --verde: #103D33;
+    --verde-claro: #2C6E5C;
+    --oro: #E5A52F;
+    --tinta: #0F1E1A;
+    --tinta-clara: #5E6B66;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Manrope', sans-serif; background: var(--crema); color: var(--tinta); line-height: 1.5; }
+
+  .card {
+    width: 1080px;
+    height: 1080px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 80px;
+    text-align: center;
+    page-break-after: always;
+    position: relative;
+    background: var(--crema);
+    color: var(--tinta);
+  }
+
+  .card.dark { background: var(--verde); color: var(--crema); }
+
+  h1 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    max-width: 800px;
+  }
+  h1 em { font-family: 'Newsreader', serif; font-style: italic; font-weight: 400; color: #E5A52F; font-size: inherit; }
+  .card.dark h1 { color: var(--crema); }
+  .card.dark h1 em { color: #E5A52F; }
+
+  p { font-size: 30px; line-height: 1.5; color: var(--tinta); max-width: 720px; margin: 0 auto 20px; }
+  .card.dark p { color: var(--crema); }
+
+  .lead { font-size: 34px; color: var(--verde-claro); margin-bottom: 24px; max-width: 720px; }
+  .card.dark .lead { color: #E5A52F; }
+
+  .eyebrow { font-size: 20px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--verde-claro); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .card.dark .eyebrow { color: #E5A52F; }
+  .eyebrow::before { content: ''; width: 24px; height: 3px; background: #E5A52F; flex: none; }
+
+  .shot { width: 100%; max-width: 800px; height: auto; aspect-ratio: 16/10; object-fit: cover; border-radius: 16px; margin: 20px auto 0; box-shadow: 0 20px 50px -30px rgba(8,40,32,0.45); }
+
+  .cta-text { font-size: 26px; color: var(--verde-claro); margin-top: 32px; font-weight: 600; }
+  .card.dark .cta-text { color: #E5A52F; }
+
+  .logo { position: absolute; bottom: 30px; right: 40px; width: 100px; height: auto; }
+  .logo img { width: 100%; height: auto; display: block; }
+
+  .gold { color: #E5A52F; }
+  .green { color: #103D33; }
+</style>
+</head>
+<body>
+
+<!-- CONCIERGE -->
+<div class="card" data-name="cuadrado-concierge"><!-- concierge -->
+  <div class="eyebrow">Concierge de WhatsApp</div>
+  <h1>Tu huésped pregunta a las 23 h.<br>Tú <em>duermes</em>.</h1>
+  <p class="lead">El asistente responde con tu guía. Lo que no sabe, te avisa.</p>
+  <img src="./capturas/demo-concierge-chat.png" alt="Demo chat" class="shot">
+  <p class="cta-text">Enlace en la bio</p>
+  <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
+</div>
+
+<!-- SIMULADOR -->
+<div class="card" data-name="cuadrado-simulador"><!-- simulador -->
+  <div class="eyebrow">Simulador de presupuesto de boda</div>
+  <h1>El PDF no se lee<br>en el móvil.</h1>
+  <p class="lead">La calculadora muestra total, precio por invitado y calendario al instante.</p>
+  <img src="./capturas/demo-simulador-calc.png" alt="Demo calculadora" class="shot">
+  <p class="cta-text">Enlace en la bio</p>
+  <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
+</div>
+
+<!-- RUTAS -->
+<div class="card" data-name="cuadrado-rutas"><!-- rutas -->
+  <div class="eyebrow">Rutas ciclistas</div>
+  <h1>El ciclista sale con la ruta<br>en su <em>Garmin</em> en 1 clic.</h1>
+  <p class="lead">Widget + QR. 4 perfiles, mapa, elevación, .gpx.</p>
+  <img src="./capturas/demo-rutas-widget.png" alt="Demo widget rutas" class="shot">
+  <p class="cta-text">Enlace en la bio</p>
+  <div class="logo"><img src="./img/logo-engrana-oscuro-480.png" alt="Engrana"></div>
+</div>
+
+</body>
+</html>
