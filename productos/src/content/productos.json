@@ -577,7 +577,7 @@
           "Monthly usage stats: routes generated, profiles, languages"
         ],
         "de": [
-          "White-Label-Widget für Ihre Web + QR an Rezeption: Profil wählen (flach, wellig, bergig, episch) → kuratierte Route sofort",
+          "White-Label-Widget für Ihre Website + QR an Rezeption: Profil wählen (flach, wellig, bergig, episch) → kuratierte Route sofort",
           "Interaktive Karte (MapLibre + OpenFreeMap) + Höhenprofil + geschätzte Zeit nach Tempo",
           "Empfohlene Alternativroute bei Tramuntana-Wind oder Regen, von der Rezeption gewählt",
           "Download .gpx für Garmin, Wahoo, Handy",
@@ -597,7 +597,7 @@
         ],
         "de": [
           "Definieren Sie Ihre Basiszone (z.B. Playa de Muro) und 4 kuratierte Masterrouten (Bucht, Inland, Formentor, Lluc)",
-          "Widget in Ihre Web einbinden (ein <script>) und QR an Rezeption platzieren",
+          "Widget in Ihre Website einbinden (ein <script>) und QR an Rezeption platzieren",
           "Monatliche Statistiken geliefert; neue Routen in Stunden hinzufügbar"
         ]
       },
